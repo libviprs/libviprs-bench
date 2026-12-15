@@ -75,7 +75,10 @@ fn no_hook_gate_script_or_workflow_calls_a_timed_entry_point() {
             }
         }
     }
-    assert!(offenders.is_empty(), "timed entry points in gates: {offenders:#?}");
+    assert!(
+        offenders.is_empty(),
+        "timed entry points in gates: {offenders:#?}"
+    );
 }
 
 #[test]
@@ -88,8 +91,14 @@ fn an_ignored_run_in_a_workflow_names_a_count_test_and_has_no_schedule() {
         if !runs_ignored {
             continue;
         }
-        if lines.iter().any(|l| l.starts_with("schedule:") || l.contains("cron:")) {
-            offenders.push(format!("{} runs ignored tests on a schedule", path.display()));
+        if lines
+            .iter()
+            .any(|l| l.starts_with("schedule:") || l.contains("cron:"))
+        {
+            offenders.push(format!(
+                "{} runs ignored tests on a schedule",
+                path.display()
+            ));
         }
         for line in lines.iter().filter(|l| l.contains("--ignored")) {
             if !counted.iter().any(|name| line.contains(name)) {

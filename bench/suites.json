@@ -1,0 +1,1241 @@
+{
+  "schema": 1,
+  "repos": {
+    "libviprs/pvec": {
+      "rev": "4601a4e9fee8e6bb298fdee3dc56ce9e376bd1ee"
+    },
+    "libviprs/libviprs": {
+      "rev": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e"
+    },
+    "libviprs/libviprs-bench": {
+      "rev": "4052bbdad5df54ed60eff83e7e4d138858182cb3"
+    }
+  },
+  "suites": [
+    {
+      "id": "pvec.layout",
+      "repo": "libviprs/pvec",
+      "harness": "crates/pvec-bench layout",
+      "drivers": [
+        "crates/pvec-bench/benches/layout.rs",
+        "tools/layout-bench.sh"
+      ],
+      "fixtures": [
+        "pvec.layout/pathological-1e3",
+        "pvec.layout/architectural-1e3",
+        "pvec.layout/architectural-1e5",
+        "pvec.layout/mep-1e5",
+        "pvec.layout/industrial-1e5",
+        "pvec.layout/huge-coordinate-1e5",
+        "pvec.layout/spline-heavy-1e5",
+        "pvec.layout/architectural-1e6",
+        "pvec.layout/spline-heavy-1e6"
+      ],
+      "arms": [
+        "pvec"
+      ],
+      "metrics": [
+        {
+          "name": "entities_per_s",
+          "unit": "entities/s",
+          "direction": "higher",
+          "kind": "time"
+        },
+        {
+          "name": "pass_s_p95",
+          "unit": "s",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "pass_s_p99",
+          "unit": "s",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "bytes_total",
+          "unit": "bytes",
+          "direction": "exact",
+          "kind": "bytes"
+        },
+        {
+          "name": "ranges_total",
+          "unit": "ranges",
+          "direction": "exact",
+          "kind": "count"
+        },
+        {
+          "name": "index_bytes",
+          "unit": "bytes",
+          "direction": "exact",
+          "kind": "bytes"
+        }
+      ],
+      "queueJobPrefix": "libviprs-g-pvec-layout"
+    },
+    {
+      "id": "pvec.geometry",
+      "repo": "libviprs/pvec",
+      "harness": "crates/pvec-bench geometry",
+      "drivers": [
+        "crates/pvec-bench/benches/geometry.rs",
+        "tools/geometry-bench.sh"
+      ],
+      "fixtures": [
+        "pvec.geometry/circle",
+        "pvec.geometry/ellipse",
+        "pvec.geometry/trimmed",
+        "pvec.geometry/bezier",
+        "pvec.geometry/bspline3",
+        "pvec.geometry/bspline7",
+        "pvec.geometry/nurbs"
+      ],
+      "arms": [
+        "pvec"
+      ],
+      "metrics": [
+        {
+          "name": "point_at_ns",
+          "unit": "ns",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "derivative_ns",
+          "unit": "ns",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "bounds_ns",
+          "unit": "ns",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "ns_per_tess",
+          "unit": "ns",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "curve_build_ns",
+          "unit": "ns",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "allocs_per_tess",
+          "unit": "allocations",
+          "direction": "exact",
+          "kind": "count"
+        }
+      ],
+      "queueJobPrefix": "libviprs-g-pvec-geometry"
+    },
+    {
+      "id": "pvec.progressive",
+      "repo": "libviprs/pvec",
+      "harness": "crates/pvec-bench progressive",
+      "drivers": [
+        "crates/pvec-bench/benches/progressive.rs",
+        "tools/progressive-bench.sh"
+      ],
+      "fixtures": [
+        "pvec.progressive/pathological-1e3",
+        "pvec.progressive/architectural-1e3",
+        "pvec.progressive/architectural-1e5",
+        "pvec.progressive/mep-1e5",
+        "pvec.progressive/industrial-1e5",
+        "pvec.progressive/huge-coordinate-1e5",
+        "pvec.progressive/spline-heavy-1e5",
+        "pvec.progressive/architectural-1e6",
+        "pvec.progressive/spline-heavy-1e6",
+        "pvec.progressive/architectural-1e6+r10"
+      ],
+      "arms": [
+        "link-5mbit-100ms",
+        "link-25mbit-50ms",
+        "link-100mbit-20ms"
+      ],
+      "metrics": [
+        {
+          "name": "tier0_s",
+          "unit": "s",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "refine_first_s",
+          "unit": "s",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "refine_full_s",
+          "unit": "s",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "bytes_per_tier",
+          "unit": "bytes",
+          "direction": "exact",
+          "kind": "bytes"
+        },
+        {
+          "name": "ranges_per_tier",
+          "unit": "ranges",
+          "direction": "exact",
+          "kind": "count"
+        }
+      ],
+      "queueJobPrefix": "libviprs-g-pvec-progressive"
+    },
+    {
+      "id": "pvec.step",
+      "repo": "libviprs/pvec",
+      "harness": "crates/pvec-bench vs_step",
+      "drivers": [
+        "crates/pvec-bench/benches/vs_step.rs",
+        "tools/step-compare.sh"
+      ],
+      "fixtures": [
+        "pvec.step/arc-seam-001",
+        "pvec.step/bezier-d3-001",
+        "pvec.step/bspline-d3-001",
+        "pvec.step/bspline-d5-001",
+        "pvec.step/bulge-arc-001",
+        "pvec.step/bulge-arc-neg-001",
+        "pvec.step/circle-001",
+        "pvec.step/closed-by-endpoint-001",
+        "pvec.step/closed-periodic-001",
+        "pvec.step/ellipse-001",
+        "pvec.step/elliptical-arc-001",
+        "pvec.step/large-coords-001",
+        "pvec.step/layer-state-001",
+        "pvec.step/line-001",
+        "pvec.step/lwpolyline-closed-001",
+        "pvec.step/nonunit-weight-001",
+        "pvec.step/nurbs-d2-offconic-001",
+        "pvec.step/nurbs-d3-001",
+        "pvec.step/polyline-001",
+        "pvec.step/polyline2d-001",
+        "pvec.step/repeated-knot-c0-001",
+        "pvec.step/tiny-radius-001",
+        "pvec.step/pathological-1e3",
+        "pvec.step/architectural-1e3",
+        "pvec.step/architectural-1e5",
+        "pvec.step/mep-1e5",
+        "pvec.step/industrial-1e5",
+        "pvec.step/huge-coordinate-1e5",
+        "pvec.step/spline-heavy-1e5"
+      ],
+      "arms": [
+        "pvec",
+        "step-hdf"
+      ],
+      "metrics": [
+        {
+          "name": "viewport_p50_ms",
+          "unit": "ms",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "viewport_p95_ms",
+          "unit": "ms",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "cold_open_ms",
+          "unit": "ms",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "wasm_gz_bytes",
+          "unit": "bytes",
+          "direction": "lower",
+          "kind": "bytes"
+        }
+      ],
+      "queueJobPrefix": "libviprs-g-pvec-step"
+    },
+    {
+      "id": "pvec.tier0-cost",
+      "repo": "libviprs/pvec",
+      "harness": "crates/pvec-bench tier0_cost",
+      "drivers": [
+        "crates/pvec-bench/benches/tier0_cost.rs",
+        "tools/tier0-cost-bench.sh"
+      ],
+      "fixtures": [
+        "pvec.tier0-cost/corpus"
+      ],
+      "arms": [
+        "pvec"
+      ],
+      "metrics": [
+        {
+          "name": "tier0_ms",
+          "unit": "ms",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "tier0_bytes",
+          "unit": "bytes",
+          "direction": "exact",
+          "kind": "bytes"
+        }
+      ],
+      "queueJobPrefix": "libviprs-g-pvec-tier0-cost"
+    },
+    {
+      "id": "pvec.prefetch",
+      "repo": "libviprs/pvec",
+      "harness": "crates/pvec-bench prefetch_bench",
+      "drivers": [
+        "crates/pvec-bench/src/prefetch_bench.rs"
+      ],
+      "fixtures": [
+        "pvec.prefetch/corpus"
+      ],
+      "arms": [
+        "pvec"
+      ],
+      "metrics": [
+        {
+          "name": "prefetch_ms",
+          "unit": "ms",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "ranges",
+          "unit": "ranges",
+          "direction": "exact",
+          "kind": "count"
+        }
+      ],
+      "queueJobPrefix": "libviprs-g-pvec-prefetch"
+    },
+    {
+      "id": "pvec.raster",
+      "repo": "libviprs/pvec",
+      "harness": "crates/pvec-bench raster_bench",
+      "drivers": [
+        "crates/pvec-bench/src/raster_bench.rs"
+      ],
+      "fixtures": [
+        "pvec.raster/corpus"
+      ],
+      "arms": [
+        "pvec"
+      ],
+      "metrics": [
+        {
+          "name": "raster_ms",
+          "unit": "ms",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "raster_bytes",
+          "unit": "bytes",
+          "direction": "exact",
+          "kind": "bytes"
+        }
+      ],
+      "queueJobPrefix": "libviprs-g-pvec-raster"
+    },
+    {
+      "id": "pvec.identity",
+      "repo": "libviprs/pvec",
+      "harness": "identity rows",
+      "drivers": [
+        "crates/pvec-bench/tests/issue_e38_identity_counts.rs"
+      ],
+      "fixtures": [
+        "pvec.identity/corpus"
+      ],
+      "arms": [
+        "pvec"
+      ],
+      "metrics": [
+        {
+          "name": "identity_counts",
+          "unit": "entities",
+          "direction": "exact",
+          "kind": "count"
+        },
+        {
+          "name": "identity_ms",
+          "unit": "ms",
+          "direction": "lower",
+          "kind": "time"
+        }
+      ],
+      "queueJobPrefix": "libviprs-g-pvec-identity"
+    },
+    {
+      "id": "pvec.leaf",
+      "repo": "libviprs/pvec",
+      "harness": "rejudge and leaf sweep",
+      "drivers": [
+        "tools/leaf-sweep-bench.sh",
+        "crates/pvec-bench/tests/issue_e34_rejudge.rs"
+      ],
+      "fixtures": [
+        "pvec.leaf/gate-entries"
+      ],
+      "arms": [
+        "leaf",
+        "no-leaf"
+      ],
+      "metrics": [
+        {
+          "name": "bytes_per_viewport",
+          "unit": "bytes",
+          "direction": "lower",
+          "kind": "bytes"
+        },
+        {
+          "name": "ranges_per_viewport",
+          "unit": "ranges",
+          "direction": "lower",
+          "kind": "count"
+        },
+        {
+          "name": "viewport_ms",
+          "unit": "ms",
+          "direction": "lower",
+          "kind": "time"
+        }
+      ],
+      "queueJobPrefix": "libviprs-g-pvec-leaf"
+    },
+    {
+      "id": "pvec.profiles",
+      "repo": "libviprs/pvec",
+      "harness": "baseline profile",
+      "drivers": [
+        "tools/baseline.sh"
+      ],
+      "fixtures": [
+        "pvec.profiles/default",
+        "pvec.profiles/fat",
+        "pvec.profiles/fat-cgu1",
+        "pvec.profiles/fat-cgu1-opts",
+        "pvec.profiles/wasm",
+        "pvec.profiles/wasm-simd128"
+      ],
+      "arms": [
+        "pvec"
+      ],
+      "metrics": [
+        {
+          "name": "codec_mib_per_s",
+          "unit": "MiB/s",
+          "direction": "higher",
+          "kind": "time"
+        },
+        {
+          "name": "ns_per_tess",
+          "unit": "ns",
+          "direction": "lower",
+          "kind": "time"
+        }
+      ],
+      "queueJobPrefix": "libviprs-g-pvec-profiles"
+    },
+    {
+      "id": "libviprs.pvec-convert",
+      "repo": "libviprs/libviprs",
+      "harness": "ignored tests pvec_*_bench",
+      "drivers": [
+        "tests/pvec_generation_bench.rs",
+        "tests/pvec_normalization_bench.rs",
+        "tests/pvec_provider_bench.rs",
+        "tests/common/pvec_bench.rs"
+      ],
+      "fixtures": [
+        "libviprs.pvec-convert/simple",
+        "libviprs.pvec-convert/block_heavy",
+        "libviprs.pvec-convert/spline_heavy",
+        "libviprs.pvec-convert/paper_space",
+        "libviprs.pvec-convert/large_industrial",
+        "libviprs.pvec-convert/malformed"
+      ],
+      "arms": [
+        "libviprs"
+      ],
+      "metrics": [
+        {
+          "name": "extraction_ms",
+          "unit": "ms",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "normalization_ms",
+          "unit": "ms",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "generation_ms",
+          "unit": "ms",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "artifact_bytes",
+          "unit": "bytes",
+          "direction": "exact",
+          "kind": "bytes"
+        },
+        {
+          "name": "peak_bytes_by_stage",
+          "unit": "bytes",
+          "direction": "lower",
+          "kind": "peak"
+        }
+      ],
+      "queueJobPrefix": "libviprs-g-libviprs-pvec-convert"
+    },
+    {
+      "id": "libviprs.pmtiles",
+      "repo": "libviprs/libviprs",
+      "harness": "pmtiles_benchmarks",
+      "drivers": [
+        "tests/pmtiles_benchmarks.rs"
+      ],
+      "fixtures": [
+        "libviprs.pmtiles/doc-cells"
+      ],
+      "arms": [
+        "libviprs"
+      ],
+      "metrics": [
+        {
+          "name": "generation_ms",
+          "unit": "ms",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "cold_open_ms",
+          "unit": "ms",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "reads_per_s",
+          "unit": "reads/s",
+          "direction": "higher",
+          "kind": "time"
+        },
+        {
+          "name": "thread_ladder_ms",
+          "unit": "ms",
+          "direction": "lower",
+          "kind": "time"
+        }
+      ],
+      "queueJobPrefix": "libviprs-g-libviprs-pmtiles"
+    },
+    {
+      "id": "libviprs.conv-fixed",
+      "repo": "libviprs/libviprs",
+      "harness": "conv_fixed_row",
+      "drivers": [
+        "examples/conv_fixed_row.rs"
+      ],
+      "fixtures": [
+        "libviprs.conv-fixed/rgb8-4096x4096-gauss_s1.4",
+        "libviprs.conv-fixed/rgb8-4096x4096-box5"
+      ],
+      "arms": [
+        "integer",
+        "fixed"
+      ],
+      "metrics": [
+        {
+          "name": "integer_ms",
+          "unit": "ms",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "fixed_ms",
+          "unit": "ms",
+          "direction": "lower",
+          "kind": "time"
+        }
+      ],
+      "queueJobPrefix": "libviprs-g-libviprs-conv-fixed"
+    },
+    {
+      "id": "libviprs.instanced-viewport",
+      "repo": "libviprs/libviprs",
+      "harness": "model test of libviprs/libviprs#1912",
+      "drivers": [],
+      "driverPending": "libviprs/libviprs#1912",
+      "fixtures": [
+        "libviprs.instanced-viewport/byte-model-drawings"
+      ],
+      "arms": [
+        "model"
+      ],
+      "metrics": [
+        {
+          "name": "modelled_viewport_ms",
+          "unit": "ms",
+          "direction": "lower",
+          "kind": "time"
+        }
+      ],
+      "queueJobPrefix": "libviprs-g-libviprs-instanced-viewport"
+    },
+    {
+      "id": "bench.storage",
+      "repo": "libviprs/libviprs-bench",
+      "harness": "storage, pvec-sink, pmtiles-writer",
+      "drivers": [
+        "src/storage_main.rs",
+        "src/pvec_sink_main.rs",
+        "src/pmtiles_writer_main.rs"
+      ],
+      "fixtures": [
+        "bench.storage/2048x2048@256+gradient",
+        "bench.storage/4096x6256@46+gradient",
+        "bench.storage/8192x8192@256+gradient",
+        "bench.storage/8192x8192@64+gradient",
+        "bench.storage/18720x13240@256+gradient"
+      ],
+      "arms": [
+        "pmtiles",
+        "directory",
+        "pvec"
+      ],
+      "metrics": [
+        {
+          "name": "wall_s",
+          "unit": "s",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "peak_rss_bytes",
+          "unit": "bytes",
+          "direction": "lower",
+          "kind": "peak"
+        },
+        {
+          "name": "heap_peak_bytes",
+          "unit": "bytes",
+          "direction": "lower",
+          "kind": "peak"
+        },
+        {
+          "name": "output_bytes",
+          "unit": "bytes",
+          "direction": "exact",
+          "kind": "bytes"
+        }
+      ],
+      "queueJobPrefix": "libviprs-g-bench-storage"
+    },
+    {
+      "id": "bench.engines",
+      "repo": "libviprs/libviprs-bench",
+      "harness": "scalability, engines",
+      "drivers": [
+        "src/scalability.rs",
+        "src/engines_main.rs"
+      ],
+      "fixtures": [
+        "bench.engines/ci",
+        "bench.engines/full",
+        "bench.engines/xl"
+      ],
+      "arms": [
+        "libviprs",
+        "libvips"
+      ],
+      "metrics": [
+        {
+          "name": "wall_s",
+          "unit": "s",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "throughput_px_per_s",
+          "unit": "px/s",
+          "direction": "higher",
+          "kind": "time"
+        },
+        {
+          "name": "peak_rss_bytes",
+          "unit": "bytes",
+          "direction": "lower",
+          "kind": "peak"
+        }
+      ],
+      "queueJobPrefix": "libviprs-g-bench-engines"
+    },
+    {
+      "id": "bench.format",
+      "repo": "libviprs/libviprs-bench",
+      "harness": "format",
+      "drivers": [
+        "src/format_main.rs"
+      ],
+      "fixtures": [
+        "bench.format/fidelity"
+      ],
+      "arms": [
+        "libviprs",
+        "libvips"
+      ],
+      "metrics": [
+        {
+          "name": "wall_s",
+          "unit": "s",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "throughput_px_per_s",
+          "unit": "px/s",
+          "direction": "higher",
+          "kind": "time"
+        },
+        {
+          "name": "peak_rss_bytes",
+          "unit": "bytes",
+          "direction": "lower",
+          "kind": "peak"
+        }
+      ],
+      "queueJobPrefix": "libviprs-g-bench-format"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "pvec.layout/pathological-1e3",
+      "suite": "pvec.layout",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.layout/architectural-1e3",
+      "suite": "pvec.layout",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.layout/architectural-1e5",
+      "suite": "pvec.layout",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.layout/mep-1e5",
+      "suite": "pvec.layout",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.layout/industrial-1e5",
+      "suite": "pvec.layout",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.layout/huge-coordinate-1e5",
+      "suite": "pvec.layout",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.layout/spline-heavy-1e5",
+      "suite": "pvec.layout",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.layout/architectural-1e6",
+      "suite": "pvec.layout",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.layout/spline-heavy-1e6",
+      "suite": "pvec.layout",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.geometry/circle",
+      "suite": "pvec.geometry",
+      "pinnedBy": "crates/pvec-bench/src/geometry_bench.rs",
+      "digestRule": "synthetic: generated by the pinned source file, the blob sha at the pinned revision is the digest"
+    },
+    {
+      "id": "pvec.geometry/ellipse",
+      "suite": "pvec.geometry",
+      "pinnedBy": "crates/pvec-bench/src/geometry_bench.rs",
+      "digestRule": "synthetic: generated by the pinned source file, the blob sha at the pinned revision is the digest"
+    },
+    {
+      "id": "pvec.geometry/trimmed",
+      "suite": "pvec.geometry",
+      "pinnedBy": "crates/pvec-bench/src/geometry_bench.rs",
+      "digestRule": "synthetic: generated by the pinned source file, the blob sha at the pinned revision is the digest"
+    },
+    {
+      "id": "pvec.geometry/bezier",
+      "suite": "pvec.geometry",
+      "pinnedBy": "crates/pvec-bench/src/geometry_bench.rs",
+      "digestRule": "synthetic: generated by the pinned source file, the blob sha at the pinned revision is the digest"
+    },
+    {
+      "id": "pvec.geometry/bspline3",
+      "suite": "pvec.geometry",
+      "pinnedBy": "crates/pvec-bench/src/geometry_bench.rs",
+      "digestRule": "synthetic: generated by the pinned source file, the blob sha at the pinned revision is the digest"
+    },
+    {
+      "id": "pvec.geometry/bspline7",
+      "suite": "pvec.geometry",
+      "pinnedBy": "crates/pvec-bench/src/geometry_bench.rs",
+      "digestRule": "synthetic: generated by the pinned source file, the blob sha at the pinned revision is the digest"
+    },
+    {
+      "id": "pvec.geometry/nurbs",
+      "suite": "pvec.geometry",
+      "pinnedBy": "crates/pvec-bench/src/geometry_bench.rs",
+      "digestRule": "synthetic: generated by the pinned source file, the blob sha at the pinned revision is the digest"
+    },
+    {
+      "id": "pvec.progressive/pathological-1e3",
+      "suite": "pvec.progressive",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.progressive/architectural-1e3",
+      "suite": "pvec.progressive",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.progressive/architectural-1e5",
+      "suite": "pvec.progressive",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.progressive/mep-1e5",
+      "suite": "pvec.progressive",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.progressive/industrial-1e5",
+      "suite": "pvec.progressive",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.progressive/huge-coordinate-1e5",
+      "suite": "pvec.progressive",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.progressive/spline-heavy-1e5",
+      "suite": "pvec.progressive",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.progressive/architectural-1e6",
+      "suite": "pvec.progressive",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.progressive/spline-heavy-1e6",
+      "suite": "pvec.progressive",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.progressive/architectural-1e6+r10",
+      "suite": "pvec.progressive",
+      "pinnedBy": "crates/pvec-bench/src/progressive_bench.rs",
+      "digestRule": "the corpus.lock.json digest of architectural-1e6 plus the refine rule the pinned file names"
+    },
+    {
+      "id": "pvec.step/arc-seam-001",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/bezier-d3-001",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/bspline-d3-001",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/bspline-d5-001",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/bulge-arc-001",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/bulge-arc-neg-001",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/circle-001",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/closed-by-endpoint-001",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/closed-periodic-001",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/ellipse-001",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/elliptical-arc-001",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/large-coords-001",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/layer-state-001",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/line-001",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/lwpolyline-closed-001",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/nonunit-weight-001",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/nurbs-d2-offconic-001",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/nurbs-d3-001",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/polyline-001",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/polyline2d-001",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/repeated-knot-c0-001",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/tiny-radius-001",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/pathological-1e3",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/architectural-1e3",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/architectural-1e5",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/mep-1e5",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/industrial-1e5",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/huge-coordinate-1e5",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.step/spline-heavy-1e5",
+      "suite": "pvec.step",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.tier0-cost/corpus",
+      "suite": "pvec.tier0-cost",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.prefetch/corpus",
+      "suite": "pvec.prefetch",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.raster/corpus",
+      "suite": "pvec.raster",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.identity/corpus",
+      "suite": "pvec.identity",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.leaf/gate-entries",
+      "suite": "pvec.leaf",
+      "pinnedBy": "docs/bench/LEAF-GATE.md",
+      "digestRule": "the seven entries are corpus.lock.json entries, each with the sha256 the lock carries"
+    },
+    {
+      "id": "pvec.profiles/default",
+      "suite": "pvec.profiles",
+      "pinnedBy": "docs/bench/PROFILES.md",
+      "digestRule": "a profile cell is a cargo profile string, its id is its own digest"
+    },
+    {
+      "id": "pvec.profiles/fat",
+      "suite": "pvec.profiles",
+      "pinnedBy": "docs/bench/PROFILES.md",
+      "digestRule": "a profile cell is a cargo profile string, its id is its own digest"
+    },
+    {
+      "id": "pvec.profiles/fat-cgu1",
+      "suite": "pvec.profiles",
+      "pinnedBy": "docs/bench/PROFILES.md",
+      "digestRule": "a profile cell is a cargo profile string, its id is its own digest"
+    },
+    {
+      "id": "pvec.profiles/fat-cgu1-opts",
+      "suite": "pvec.profiles",
+      "pinnedBy": "docs/bench/PROFILES.md",
+      "digestRule": "a profile cell is a cargo profile string, its id is its own digest"
+    },
+    {
+      "id": "pvec.profiles/wasm",
+      "suite": "pvec.profiles",
+      "pinnedBy": "docs/bench/PROFILES.md",
+      "digestRule": "a profile cell is a cargo profile string, its id is its own digest"
+    },
+    {
+      "id": "pvec.profiles/wasm-simd128",
+      "suite": "pvec.profiles",
+      "pinnedBy": "docs/bench/PROFILES.md",
+      "digestRule": "a profile cell is a cargo profile string, its id is its own digest"
+    },
+    {
+      "id": "libviprs.pvec-convert/simple",
+      "suite": "libviprs.pvec-convert",
+      "pinnedBy": "tests/fixtures/pvec_bench_corpus.json",
+      "digestRule": "cells.<id>.sha256 in the pinned file"
+    },
+    {
+      "id": "libviprs.pvec-convert/block_heavy",
+      "suite": "libviprs.pvec-convert",
+      "pinnedBy": "tests/fixtures/pvec_bench_corpus.json",
+      "digestRule": "cells.<id>.sha256 in the pinned file"
+    },
+    {
+      "id": "libviprs.pvec-convert/spline_heavy",
+      "suite": "libviprs.pvec-convert",
+      "pinnedBy": "tests/fixtures/pvec_bench_corpus.json",
+      "digestRule": "cells.<id>.sha256 in the pinned file"
+    },
+    {
+      "id": "libviprs.pvec-convert/paper_space",
+      "suite": "libviprs.pvec-convert",
+      "pinnedBy": "tests/fixtures/pvec_bench_corpus.json",
+      "digestRule": "cells.<id>.sha256 in the pinned file"
+    },
+    {
+      "id": "libviprs.pvec-convert/large_industrial",
+      "suite": "libviprs.pvec-convert",
+      "pinnedBy": "tests/fixtures/pvec_bench_corpus.json",
+      "digestRule": "cells.<id>.sha256 in the pinned file"
+    },
+    {
+      "id": "libviprs.pvec-convert/malformed",
+      "suite": "libviprs.pvec-convert",
+      "pinnedBy": "tests/fixtures/pvec_bench_corpus.json",
+      "digestRule": "cells.<id>.sha256 in the pinned file"
+    },
+    {
+      "id": "libviprs.pmtiles/doc-cells",
+      "suite": "libviprs.pmtiles",
+      "pinnedBy": "docs/pmtiles-benchmarks.md",
+      "digestRule": "generated: the cell table in the doc names the cells, the pinned test file blob sha is the digest"
+    },
+    {
+      "id": "libviprs.conv-fixed/rgb8-4096x4096-gauss_s1.4",
+      "suite": "libviprs.conv-fixed",
+      "pinnedBy": "examples/conv_fixed_row.rs",
+      "digestRule": "generated: the pinned example builds the image, its blob sha is the digest"
+    },
+    {
+      "id": "libviprs.conv-fixed/rgb8-4096x4096-box5",
+      "suite": "libviprs.conv-fixed",
+      "pinnedBy": "examples/conv_fixed_row.rs",
+      "digestRule": "generated: the pinned example builds the image, its blob sha is the digest"
+    },
+    {
+      "id": "libviprs.instanced-viewport/byte-model-drawings",
+      "suite": "libviprs.instanced-viewport",
+      "pinnedBy": "libviprs/libviprs#1912",
+      "digestRule": "the drawings of the byte model table, pinned by that issue before this suite runs"
+    },
+    {
+      "id": "bench.storage/2048x2048@256+gradient",
+      "suite": "bench.storage",
+      "pinnedBy": "src/storage/cells.rs",
+      "digestRule": "the cell string is the id, the source is generated from a fixed seed, and the archive carries the four digests"
+    },
+    {
+      "id": "bench.storage/4096x6256@46+gradient",
+      "suite": "bench.storage",
+      "pinnedBy": "src/storage/cells.rs",
+      "digestRule": "the cell string is the id, the source is generated from a fixed seed, and the archive carries the four digests"
+    },
+    {
+      "id": "bench.storage/8192x8192@256+gradient",
+      "suite": "bench.storage",
+      "pinnedBy": "src/storage/cells.rs",
+      "digestRule": "the cell string is the id, the source is generated from a fixed seed, and the archive carries the four digests"
+    },
+    {
+      "id": "bench.storage/8192x8192@64+gradient",
+      "suite": "bench.storage",
+      "pinnedBy": "src/storage/cells.rs",
+      "digestRule": "the cell string is the id, the source is generated from a fixed seed, and the archive carries the four digests"
+    },
+    {
+      "id": "bench.storage/18720x13240@256+gradient",
+      "suite": "bench.storage",
+      "pinnedBy": "src/storage/cells.rs",
+      "digestRule": "the cell string is the id, the source is generated from a fixed seed, and the archive carries the four digests"
+    },
+    {
+      "id": "bench.engines/ci",
+      "suite": "bench.engines",
+      "pinnedBy": "src/engines/cells.rs",
+      "digestRule": "the profile name is the id, its cell list is the pinned source file"
+    },
+    {
+      "id": "bench.engines/full",
+      "suite": "bench.engines",
+      "pinnedBy": "src/engines/cells.rs",
+      "digestRule": "the profile name is the id, its cell list is the pinned source file"
+    },
+    {
+      "id": "bench.engines/xl",
+      "suite": "bench.engines",
+      "pinnedBy": "src/engines/cells.rs",
+      "digestRule": "the profile name is the id, its cell list is the pinned source file"
+    },
+    {
+      "id": "bench.format/fidelity",
+      "suite": "bench.format",
+      "pinnedBy": "src/format/fidelity.rs",
+      "digestRule": "generated: the pinned source file builds the cells, its blob sha is the digest"
+    }
+  ]
+}

@@ -29,7 +29,10 @@ fn text<'a>(value: &'a Value, key: &str) -> &'a str {
 fn the_inventory_parses_and_suite_ids_are_unique() {
     let doc = inventory();
     let suites = list(&doc, "suites");
-    assert!(suites.len() >= 13, "the EPIC inventory names at least 13 suites");
+    assert!(
+        suites.len() >= 13,
+        "the EPIC inventory names at least 13 suites"
+    );
     let mut seen = HashSet::new();
     for suite in suites {
         let id = text(suite, "id");
@@ -54,7 +57,10 @@ fn the_inventory_parses_and_suite_ids_are_unique() {
         "bench.engines",
         "bench.format",
     ] {
-        assert!(seen.contains(expected), "suite {expected} is not in the inventory");
+        assert!(
+            seen.contains(expected),
+            "suite {expected} is not in the inventory"
+        );
     }
 }
 
@@ -115,9 +121,15 @@ fn every_suite_names_a_driver_that_exists_at_its_pinned_revision() {
         for driver in drivers {
             let path = driver.as_str().expect("driver is not a string");
             if repo == "libviprs/libviprs-bench" {
-                assert!(root().join(path).exists(), "{id} driver {path} is not in this repo");
+                assert!(
+                    root().join(path).exists(),
+                    "{id} driver {path} is not in this repo"
+                );
             } else {
-                assert!(!path.is_empty() && !path.starts_with('/'), "{id} driver {path}");
+                assert!(
+                    !path.is_empty() && !path.starts_with('/'),
+                    "{id} driver {path}"
+                );
             }
         }
     }
@@ -147,7 +159,10 @@ fn every_fixture_id_resolves_to_a_pinned_file_and_a_digest_rule() {
         assert!(!wanted.is_empty(), "{id} has no fixtures");
         for fixture in wanted {
             let name = fixture.as_str().expect("fixture is not a string");
-            assert!(known.contains(name), "{id} names fixture {name} with no table row");
+            assert!(
+                known.contains(name),
+                "{id} names fixture {name} with no table row"
+            );
         }
     }
 }
@@ -165,7 +180,10 @@ fn the_rulebook_carries_every_rule_the_epic_lists() {
         "## Benchmarks come last",
         "## Never in a hook, a gate or a workflow",
     ] {
-        assert!(book.contains(heading), "rulebook has no {heading:?} section");
+        assert!(
+            book.contains(heading),
+            "rulebook has no {heading:?} section"
+        );
     }
     assert!(book.contains("libviprs/pvec#492"));
     assert!(book.contains("docs/bench/p8/"));
