@@ -1,0 +1,317 @@
+{
+  "schema": "bench-run",
+  "schemaVersion": 1,
+  "family": "bench-run",
+  "suite": "libviprs.pmtiles-benchmarks",
+  "role": "history",
+  "startedAt": "2026-12-14T05:55:47Z",
+  "finishedAt": null,
+  "legacy": true,
+  "disturbed": false,
+  "source": {
+    "repo": "libviprs/libviprs",
+    "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+    "path": "docs/pmtiles-benchmarks.md",
+    "rows": 4,
+    "startedAtFrom": "the commit date of the source commit, not a measured start",
+    "measuredCommit": false,
+    "cleanTree": "unrecorded",
+    "hostFrom": "the heading of the section the table sits in, or the nearest heading above it that names a host",
+    "why": null
+  },
+  "provenance": {
+    "hostName": "MERCURY",
+    "os": "linux",
+    "arch": "aarch64",
+    "cpuModel": "unrecorded",
+    "ncpu": null,
+    "kernel": "unrecorded",
+    "containerLimits": null,
+    "emulated": false,
+    "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+    "dirty": false,
+    "allowDirty": false,
+    "library": {
+      "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+      "dirty": false
+    },
+    "pvec": null,
+    "node": {
+      "rustc": "unrecorded",
+      "cargo": "unrecorded",
+      "buildProfile": "release",
+      "buildFlags": "",
+      "rustflags": "",
+      "debugAssertions": false,
+      "features": []
+    },
+    "lockfileHash": "unrecorded"
+  },
+  "load": null,
+  "harness": {
+    "name": "pvec-bench",
+    "version": "unrecorded",
+    "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+    "driver": "unrecorded",
+    "queueJob": null,
+    "ticket": null
+  },
+  "fixtures": [
+    {
+      "id": "libviprs.pmtiles-benchmarks/corpus",
+      "digest": "unrecorded"
+    }
+  ],
+  "corpusLockDigest": null,
+  "protocol": {
+    "warmups": null,
+    "runs": null,
+    "statistic": "median"
+  },
+  "rows": [
+    {
+      "metric": "wall_median_s",
+      "kind": "time",
+      "value": 14.79,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Raster sink generation on arm64 (mercury, #1849)",
+        "tableLine": 894,
+        "backend": "pvec"
+      }
+    },
+    {
+      "metric": "wall_min_s",
+      "kind": "time",
+      "value": 14.22,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Raster sink generation on arm64 (mercury, #1849)",
+        "tableLine": 894,
+        "backend": "pvec"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 760528896,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Raster sink generation on arm64 (mercury, #1849)",
+        "tableLine": 894,
+        "backend": "pvec"
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 587611589,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Raster sink generation on arm64 (mercury, #1849)",
+        "tableLine": 894,
+        "backend": "pvec"
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 111570160,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Raster sink generation on arm64 (mercury, #1849)",
+        "tableLine": 894,
+        "backend": "pvec"
+      }
+    },
+    {
+      "metric": "wall_median_s",
+      "kind": "time",
+      "value": 14.98,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Raster sink generation on arm64 (mercury, #1849)",
+        "tableLine": 894,
+        "backend": "pmtiles"
+      }
+    },
+    {
+      "metric": "wall_min_s",
+      "kind": "time",
+      "value": 14.58,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Raster sink generation on arm64 (mercury, #1849)",
+        "tableLine": 894,
+        "backend": "pmtiles"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 649531392,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Raster sink generation on arm64 (mercury, #1849)",
+        "tableLine": 894,
+        "backend": "pmtiles"
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 378279392,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Raster sink generation on arm64 (mercury, #1849)",
+        "tableLine": 894,
+        "backend": "pmtiles"
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 109605291,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Raster sink generation on arm64 (mercury, #1849)",
+        "tableLine": 894,
+        "backend": "pmtiles"
+      }
+    },
+    {
+      "metric": "wall_median_s",
+      "kind": "time",
+      "value": 4.95,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Raster sink generation on arm64 (mercury, #1849)",
+        "tableLine": 894,
+        "backend": "gdal-cog"
+      }
+    },
+    {
+      "metric": "wall_min_s",
+      "kind": "time",
+      "value": 4.71,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Raster sink generation on arm64 (mercury, #1849)",
+        "tableLine": 894,
+        "backend": "gdal-cog"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 424644608,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Raster sink generation on arm64 (mercury, #1849)",
+        "tableLine": 894,
+        "backend": "gdal-cog"
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 5674192,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Raster sink generation on arm64 (mercury, #1849)",
+        "tableLine": 894,
+        "backend": "gdal-cog"
+      }
+    },
+    {
+      "metric": "wall_median_s",
+      "kind": "time",
+      "value": 2.26,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Raster sink generation on arm64 (mercury, #1849)",
+        "tableLine": 894,
+        "backend": "libvips-zip"
+      }
+    },
+    {
+      "metric": "wall_min_s",
+      "kind": "time",
+      "value": 2.1,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Raster sink generation on arm64 (mercury, #1849)",
+        "tableLine": 894,
+        "backend": "libvips-zip"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 358088704,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Raster sink generation on arm64 (mercury, #1849)",
+        "tableLine": 894,
+        "backend": "libvips-zip"
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 3785992,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Raster sink generation on arm64 (mercury, #1849)",
+        "tableLine": 894,
+        "backend": "libvips-zip"
+      }
+    }
+  ],
+  "notTaken": [
+    {
+      "metric": "heap_peak_bytes",
+      "cell": {
+        "section": "Raster sink generation on arm64 (mercury, #1849)",
+        "tableLine": 894,
+        "backend": "gdal-cog"
+      },
+      "note": "not reported"
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "cell": {
+        "section": "Raster sink generation on arm64 (mercury, #1849)",
+        "tableLine": 894,
+        "backend": "libvips-zip"
+      },
+      "note": "not reported"
+    }
+  ],
+  "outOfPlainRange": [],
+  "combinedAt": "2026-12-15T06:17:08.188Z",
+  "integrity": {
+    "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "document": "sha256:a650e3767ceab5fa9d5e9cf35404194e5a1d7fc0d5fbdc920fde2f27e07264b6"
+  }
+}

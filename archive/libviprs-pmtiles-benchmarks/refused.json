@@ -1,0 +1,295 @@
+{
+  "schema": "refused",
+  "schemaVersion": 1,
+  "suite": "libviprs.pmtiles-benchmarks",
+  "refused": [
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 45,
+        "section": "The cold row, split",
+        "rows": 6
+      },
+      "reason": "the section heading \"The cold row, split\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 274,
+        "section": "Where the numbers came from",
+        "rows": 22
+      },
+      "reason": "the section heading \"Where the numbers came from\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 318,
+        "section": "The numbers, as measured",
+        "rows": 5
+      },
+      "reason": "the section heading \"The numbers, as measured\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 340,
+        "section": "Generation, native arm64",
+        "rows": 10
+      },
+      "reason": "the section heading \"Generation, native arm64\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 355,
+        "section": "Generation, native x86_64",
+        "rows": 10
+      },
+      "reason": "the section heading \"Generation, native x86_64\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 382,
+        "section": "What generation actually costs, and what this document used to claim",
+        "rows": 5
+      },
+      "reason": "the section heading \"What generation actually costs, and what this document used to claim\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 409,
+        "section": "Reads, native arm64",
+        "rows": 20
+      },
+      "reason": "the section heading \"Reads, native arm64\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 434,
+        "section": "Reads, native x86_64",
+        "rows": 20
+      },
+      "reason": "the section heading \"Reads, native x86_64\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 476,
+        "section": "The ramp, measured to its peak",
+        "rows": 5
+      },
+      "reason": "the section heading \"The ramp, measured to its peak\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 501,
+        "section": "The cold open, phase by phase",
+        "rows": 5
+      },
+      "reason": "the section heading \"The cold open, phase by phase\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 511,
+        "section": "The cold open, phase by phase",
+        "rows": 5
+      },
+      "reason": "the section heading \"The cold open, phase by phase\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 585,
+        "section": "The thread ladder, and where it knees",
+        "rows": 5
+      },
+      "reason": "the section heading \"The thread ladder, and where it knees\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 595,
+        "section": "The thread ladder, and where it knees",
+        "rows": 5
+      },
+      "reason": "the section heading \"The thread ladder, and where it knees\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 629,
+        "section": "Which cells have leaf directories",
+        "rows": 5
+      },
+      "reason": "the section heading \"Which cells have leaf directories\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 684,
+        "section": "What an unhelpful filesystem does to this",
+        "rows": 4
+      },
+      "reason": "the section heading \"What an unhelpful filesystem does to this\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 715,
+        "section": "The optimisation pass, and what the measurement asked for",
+        "rows": 5
+      },
+      "reason": "the section heading \"The optimisation pass, and what the measurement asked for\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 753,
+        "section": "The size is a step, not a slope",
+        "rows": 5
+      },
+      "reason": "the section heading \"The size is a step, not a slope\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 883,
+        "section": "The PVec sink (issue #1331)",
+        "rows": 2
+      },
+      "reason": "the section heading \"The PVec sink (issue #1331)\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    }
+  ]
+}

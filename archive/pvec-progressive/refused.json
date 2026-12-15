@@ -30,6 +30,48 @@
         "bench-run-field",
         "row-host"
       ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/pvec",
+        "commit": "eebaea55d3642e3278f6e928a974c710c40d9506",
+        "committedAt": "2026-12-13T06:25:44Z",
+        "path": "docs/bench/e14/aa/linux-aarch64/progressive.rows.csv",
+        "rows": 6413
+      },
+      "reason": "the file names a platform (linux-aarch64) and a network arm, and no host column, so it cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/pvec",
+        "commit": "eebaea55d3642e3278f6e928a974c710c40d9506",
+        "committedAt": "2026-12-13T06:25:44Z",
+        "path": "docs/bench/e14/aa/linux-aarch64/run2/progressive.rows.csv",
+        "rows": 6413
+      },
+      "reason": "the file names a platform (linux-aarch64) and a network arm, and no host column, so it cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/pvec",
+        "commit": "6103d9fded257327a54338c36a1903efc6340dff",
+        "committedAt": "2026-12-14T06:34:20Z",
+        "path": "docs/bench/e14/baseline/linux-aarch64/progressive.rows.csv",
+        "rows": 6413
+      },
+      "reason": "the file names a platform (linux-aarch64) and a network arm, and no host column, so it cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
     }
   ]
 }

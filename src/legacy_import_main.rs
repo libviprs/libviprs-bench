@@ -353,27 +353,222 @@ fn import_baseline(entry: &Value, source: &str) -> Result<Value, String> {
     Ok(doc)
 }
 
+fn slug(name: &str) -> String {
+    let spaced = name.to_lowercase().replace("/s", " per s");
+    spaced
+        .split(|c: char| !c.is_ascii_alphanumeric())
+        .filter(|part| !part.is_empty())
+        .collect::<Vec<_>>()
+        .join("_")
+}
+
+fn split_row(line: &str) -> Vec<String> {
+    let inner = line.trim().trim_start_matches('|').trim_end_matches('|');
+    inner.split('|').map(|cell| cell.trim().to_string()).collect()
+}
+
+struct MdTable<'a> {
+    line: usize,
+    headings: Vec<String>,
+    rows: Vec<&'a str>,
+}
+
+fn import_md_tables(entry: &Value, source: &str) -> Result<Vec<(String, Value)>, String> {
+    let id = text(entry, "id").ok_or("a source has no id")?;
+    let suite = text(entry, "suite").ok_or_else(|| format!("{id}: no suite"))?;
+    let cell_columns: Vec<&str> = entry["cellColumns"]
+        .as_array()
+        .map(|names| names.iter().filter_map(Value::as_str).collect())
+        .unwrap_or_default();
+    let unit_of = |name: &str| -> Option<(String, String)> {
+        let pair = entry["columnUnits"].get(name)?.as_array()?;
+        Some((pair.first()?.as_str()?.to_string(), pair.get(1)?.as_str()?.to_string()))
+    };
+
+    let mut chain: Vec<(usize, String)> = Vec::new();
+    let mut fenced = false;
+    let mut tables: Vec<MdTable> = Vec::new();
+    let mut open: Option<MdTable> = None;
+    for (index, line) in source.lines().enumerate() {
+        if line.starts_with("```") {
+            fenced = !fenced;
+        }
+        if !fenced && line.starts_with('|') {
+            open.get_or_insert_with(|| MdTable {
+                line: index + 1,
+                headings: chain.iter().map(|(_, t)| t.clone()).collect(),
+                rows: Vec::new(),
+            })
+            .rows
+            .push(line);
+            continue;
+        }
+        tables.extend(open.take());
+        let depth = line.bytes().take_while(|b| *b == b'#').count();
+        if !fenced && depth > 0 && line.as_bytes().get(depth) == Some(&b' ') {
+            while chain.last().is_some_and(|(d, _)| *d >= depth) {
+                chain.pop();
+            }
+            chain.push((depth, line[depth + 1..].to_string()));
+        }
+    }
+    tables.extend(open.take());
+
+    let mut refused = Vec::new();
+    let mut by_host: Vec<(&'static str, Vec<MdTable>)> = Vec::new();
+    for table in tables {
+        let MdTable { line, headings, rows } = &table;
+        let line = *line;
+        let data_rows = rows.len().saturating_sub(2);
+        let named: Vec<&'static str> = headings
+            .iter()
+            .rev()
+            .map(|heading| {
+                let tokens = slug(heading);
+                let tokens: Vec<&str> = tokens.split('_').collect();
+                ["MERCURY", "MARS", "NAS"]
+                    .into_iter()
+                    .filter(|host| tokens.contains(&host.to_lowercase().as_str()))
+                    .collect::<Vec<_>>()
+            })
+            .find(|hosts| !hosts.is_empty())
+            .unwrap_or_default();
+        let section = headings.last().cloned().unwrap_or_default();
+        let reason = match named.as_slice() {
+            [host] => {
+                match by_host.iter_mut().find(|(seen, _)| seen == host) {
+                    Some((_, group)) => group.push(table),
+                    None => by_host.push((host, vec![table])),
+                }
+                continue;
+            }
+            [] => format!(
+                "the section heading \"{section}\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported"
+            ),
+            _ => format!("the section heading \"{section}\" names more than one host, so the table cannot say which machine each number came from"),
+        };
+        refused.push(json!({
+            "source": {
+                "repo": text(entry, "repo"),
+                "commit": text(entry, "commit"),
+                "committedAt": text(entry, "committedAt"),
+                "path": text(entry, "path"),
+                "line": line,
+                "section": section,
+                "rows": data_rows,
+            },
+            "reason": reason,
+            "codes": ["bench-run-field", "row-host"],
+        }));
+    }
+
+    let mut documents = Vec::new();
+    for (host, group) in by_host {
+        let arch = match host {
+            "MERCURY" => "aarch64",
+            _ => "x86_64",
+        };
+        let mut scoped = entry.clone();
+        scoped["host"] = json!(host);
+        scoped["arch"] = json!(arch);
+        let mut rows = Vec::new();
+        let mut not_taken = Vec::new();
+        let mut out_of_range = Vec::new();
+        let mut source_rows = 0usize;
+        for MdTable { line, headings, rows: table } in group {
+            let header = split_row(table[0]);
+            let section = headings.last().cloned().unwrap_or_default();
+            for row_line in &table[2..] {
+                let fields = split_row(row_line);
+                if fields.len() != header.len() {
+                    return Err(format!(
+                        "{id}: table at line {line} has a row of {} fields, the header has {}",
+                        fields.len(),
+                        header.len()
+                    ));
+                }
+                source_rows += 1;
+                let mut cell = Map::new();
+                cell.insert("section".to_string(), json!(section));
+                cell.insert("tableLine".to_string(), json!(line));
+                let mut note = "";
+                for (name, field) in header.iter().zip(&fields) {
+                    if cell_columns.contains(&name.as_str()) {
+                        cell.insert(name.clone(), json!(field));
+                    } else if name == "note" {
+                        note = field;
+                    }
+                }
+                for (name, raw) in header.iter().zip(&fields) {
+                    if cell_columns.contains(&name.as_str()) || name == "note" {
+                        continue;
+                    }
+                    let metric = slug(name);
+                    let cleaned = raw.replace(',', "");
+                    let cleaned = cleaned.trim_end_matches('%');
+                    let number = serde_json::from_str::<Value>(cleaned).ok().filter(Value::is_number);
+                    let Some(value) = number else {
+                        let why = if note.is_empty() { raw.as_str() } else { note };
+                        not_taken.push(json!({"metric": metric, "cell": cell, "note": why}));
+                        continue;
+                    };
+                    if !plain_range(cleaned) {
+                        out_of_range.push(json!({"metric": metric, "cell": cell, "raw": raw}));
+                        continue;
+                    }
+                    let (kind, unit) = unit_of(&metric)
+                        .unwrap_or_else(|| {
+                            let (kind, unit) = kind_and_unit(&metric);
+                            (kind.to_string(), unit.to_string())
+                        });
+                    rows.push(json!({
+                        "metric": metric,
+                        "kind": kind,
+                        "value": value,
+                        "unit": unit,
+                        "host": host,
+                        "cell": cell,
+                    }));
+                }
+            }
+        }
+        scoped["id"] = json!(format!("{id}-{}", host.to_lowercase()));
+        let mut doc = document(&scoped, source_rows, rows, not_taken, out_of_range, &Map::new())?;
+        let commit = doc["source"]["commit"].clone();
+        doc["provenance"]["pvec"] = json!(null);
+        doc["provenance"]["library"] = json!({"commit": commit, "dirty": false});
+        documents.push((format!("{id}-{}.json", host.to_lowercase()), doc));
+    }
+    documents.push((
+        format!("{id}.refused.json"),
+        json!({"schema": "refused", "schemaVersion": 1, "suite": suite, "refused": refused}),
+    ));
+    Ok(documents)
+}
+
 fn import_all(manifest: &Path, root: &Path) -> Result<Vec<(String, Value)>, String> {
     let read = |path: &Path| {
         std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))
     };
     let manifest: Value = serde_json::from_str(&read(manifest)?).map_err(|e| e.to_string())?;
     let sources = manifest["sources"].as_array().ok_or("the manifest has no sources")?;
-    sources
-        .iter()
-        .map(|entry| {
+    let mut documents = Vec::new();
+    for entry in sources {
+        let imported: Result<Vec<(String, Value)>, String> = (|| {
             let repo = text(entry, "repo").ok_or("a source has no repo")?;
             let name = repo.rsplit('/').next().unwrap_or(repo);
             let path = text(entry, "path").ok_or("a source has no path")?;
             let csv = read(&root.join(name).join(path))?;
-            let doc = if text(entry, "format") == Some("baseline-json") {
-                import_baseline(entry, &csv)?
-            } else {
-                import_source(entry, &csv)?
-            };
-            Ok((format!("{}.json", text(entry, "id").unwrap_or("unknown")), doc))
-        })
-        .collect()
+            let file = format!("{}.json", text(entry, "id").unwrap_or("unknown"));
+            match text(entry, "format") {
+                Some("baseline-json") => Ok(vec![(file, import_baseline(entry, &csv)?)]),
+                Some("md-tables") => import_md_tables(entry, &csv),
+                _ => Ok(vec![(file, import_source(entry, &csv)?)]),
+            }
+        })();
+        documents.extend(imported?);
+    }
+    Ok(documents)
 }
 
 fn main() -> ExitCode {

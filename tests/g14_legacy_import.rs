@@ -615,7 +615,6 @@ fn the_committed_refused_lists_are_what_the_importer_writes() {
         let committed: Value =
             serde_json::from_str(&std::fs::read_to_string(&path).expect("refused.json")).expect("json");
         assert_eq!(&committed, md_refused(&docs, id), "{dir}");
-        assert!(!path.with_file_name("index.json").exists(), "{dir}: nothing refused was admitted");
     }
 }
 
