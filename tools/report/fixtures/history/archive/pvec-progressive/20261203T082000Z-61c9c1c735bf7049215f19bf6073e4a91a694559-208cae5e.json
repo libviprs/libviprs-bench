@@ -98,65 +98,45 @@
   },
   "rows": [
     {
-      "metric": "tier0_s",
+      "metric": "tier-ladder/tier0_s",
       "kind": "time",
       "value": 0.0416869,
       "unit": "s",
-      "host": "MERCURY",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.progressive/tier-ladder"
-      }
+      "host": "MERCURY"
     },
     {
-      "metric": "refine_first_s",
+      "metric": "tier-ladder/refine_first_s",
       "kind": "time",
       "value": 0.119361,
       "unit": "s",
-      "host": "MERCURY",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.progressive/tier-ladder"
-      }
+      "host": "MERCURY"
     },
     {
-      "metric": "refine_full_s",
+      "metric": "tier-ladder/refine_full_s",
       "kind": "time",
       "value": 0.757386,
       "unit": "s",
-      "host": "MERCURY",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.progressive/tier-ladder"
-      }
+      "host": "MERCURY"
     },
     {
-      "metric": "bytes_per_tier",
+      "metric": "tier-ladder/bytes_per_tier",
       "kind": "bytes",
       "value": 262144,
       "unit": "bytes",
-      "host": "MERCURY",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.progressive/tier-ladder"
-      }
+      "host": "MERCURY"
     },
     {
-      "metric": "ranges_per_tier",
+      "metric": "tier-ladder/ranges_per_tier",
       "kind": "count",
       "value": 48,
       "unit": "ranges",
-      "host": "MERCURY",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.progressive/tier-ladder"
-      }
+      "host": "MERCURY"
     }
   ],
   "integrity": {
     "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
     "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
     "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-    "document": "sha256:bf29d72432734d7ad841e7ec38d5a53647b81376198bbf8f8e053be9562fbc18"
+    "document": "sha256:8caeef9cf06cbe3c4f0931608c5e88178afc5471f9696a0648a057c6b5b56e4f"
   }
 }

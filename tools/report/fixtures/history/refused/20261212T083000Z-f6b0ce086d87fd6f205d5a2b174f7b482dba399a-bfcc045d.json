@@ -98,54 +98,38 @@
   },
   "rows": [
     {
-      "metric": "tier0_s",
+      "metric": "tier-ladder/tier0_s",
       "kind": "time",
       "value": 0.041203,
       "unit": "s",
-      "host": "HIGARA",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.progressive/tier-ladder"
-      }
+      "host": "HIGARA"
     },
     {
-      "metric": "refine_first_s",
+      "metric": "tier-ladder/refine_first_s",
       "kind": "time",
       "value": 0.117905,
       "unit": "s",
-      "host": "HIGARA",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.progressive/tier-ladder"
-      }
+      "host": "HIGARA"
     },
     {
-      "metric": "bytes_per_tier",
+      "metric": "tier-ladder/bytes_per_tier",
       "kind": "bytes",
       "value": 262144,
       "unit": "bytes",
-      "host": "HIGARA",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.progressive/tier-ladder"
-      }
+      "host": "HIGARA"
     },
     {
-      "metric": "ranges_per_tier",
+      "metric": "tier-ladder/ranges_per_tier",
       "kind": "count",
       "value": 48,
       "unit": "ranges",
-      "host": "HIGARA",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.progressive/tier-ladder"
-      }
+      "host": "HIGARA"
     }
   ],
   "integrity": {
     "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
     "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
     "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-    "document": "sha256:7b4afd7a72d1012ac1df4225aabd8897259b62865243c4ac40b7e07d75634347"
+    "document": "sha256:7989408191ee2ba9d8e0b70aec9d48479f81d78ff880923e1f7806bc9e5257f4"
   }
 }

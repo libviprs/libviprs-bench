@@ -77,7 +77,7 @@
       "benchmarkId": "pvec.step/viewport_p50_ms",
       "baseRunId": "20261204T070000Z-7231beaf1598c75d3e8c6e82bf0e3f442f42c10c-208cae5e",
       "runId": "20261210T070000Z-134ec4ae166209314997fd809f7f4ce0e0295e08-208cae5e",
-      "metric": "viewport_p50_ms",
+      "metric": "cold-open/viewport_p50_ms",
       "expectedVerdict": "regressed",
       "expectedRefusal": null
     },
@@ -87,7 +87,7 @@
       "benchmarkId": "pvec.step/viewport_p95_ms",
       "baseRunId": "20261204T070000Z-7231beaf1598c75d3e8c6e82bf0e3f442f42c10c-208cae5e",
       "runId": "20261210T070000Z-134ec4ae166209314997fd809f7f4ce0e0295e08-208cae5e",
-      "metric": "viewport_p95_ms",
+      "metric": "cold-open/viewport_p95_ms",
       "expectedVerdict": "within-noise",
       "expectedRefusal": null
     },
@@ -97,7 +97,7 @@
       "benchmarkId": "pvec.step/cold_open_ms",
       "baseRunId": "20261204T070000Z-7231beaf1598c75d3e8c6e82bf0e3f442f42c10c-208cae5e",
       "runId": "20261210T070000Z-134ec4ae166209314997fd809f7f4ce0e0295e08-208cae5e",
-      "metric": "cold_open_ms",
+      "metric": "cold-open/cold_open_ms",
       "expectedVerdict": "improved",
       "expectedRefusal": null
     },
@@ -107,7 +107,7 @@
       "benchmarkId": "pvec.layout/pass_s_p95",
       "baseRunId": "20261203T060000Z-431c72fa01eac861c0da8c8101375b849495e13e-208cae5e",
       "runId": "20261209T060000Z-466ed7a24c635319809ea02aaee6e27dec0a1fbe-208cae5e",
-      "metric": "pass_s_p95",
+      "metric": "architectural-1e5/pass_s_p95",
       "expectedVerdict": "improved",
       "expectedRefusal": null
     },
@@ -117,7 +117,7 @@
       "benchmarkId": "pvec.layout/pass_s_p99",
       "baseRunId": "20261203T060000Z-431c72fa01eac861c0da8c8101375b849495e13e-208cae5e",
       "runId": "20261209T060000Z-466ed7a24c635319809ea02aaee6e27dec0a1fbe-208cae5e",
-      "metric": "pass_s_p99",
+      "metric": "architectural-1e5/pass_s_p99",
       "expectedVerdict": "unarmed",
       "expectedRefusal": null
     },
@@ -127,7 +127,7 @@
       "benchmarkId": "pvec.layout/ranges_total",
       "baseRunId": "20261203T060000Z-431c72fa01eac861c0da8c8101375b849495e13e-208cae5e",
       "runId": "20261209T060000Z-466ed7a24c635319809ea02aaee6e27dec0a1fbe-208cae5e",
-      "metric": "ranges_total",
+      "metric": "architectural-1e5/ranges_total",
       "expectedVerdict": "regressed",
       "expectedRefusal": null
     },
@@ -137,7 +137,7 @@
       "benchmarkId": "pvec.layout/entities_per_s",
       "baseRunId": "20261203T060000Z-431c72fa01eac861c0da8c8101375b849495e13e-208cae5e",
       "runId": "20261209T060000Z-466ed7a24c635319809ea02aaee6e27dec0a1fbe-208cae5e",
-      "metric": "entities_per_s",
+      "metric": "architectural-1e5/entities_per_s",
       "expectedVerdict": "improved",
       "expectedRefusal": null
     },
@@ -147,7 +147,7 @@
       "benchmarkId": "pvec.progressive/refine_full_s",
       "baseRunId": "20261205T080000Z-61c9c1c735bf7049215f19bf6073e4a91a694559-208cae5e",
       "runId": "20261211T080000Z-dccc7a7039cc361e6108ba95f78ec5369266763e-bfcc045d",
-      "metric": "refine_full_s",
+      "metric": "tier-ladder/refine_full_s",
       "expectedVerdict": "not-taken",
       "expectedRefusal": null
     },
@@ -157,7 +157,7 @@
       "benchmarkId": "pvec.progressive/tier0_s",
       "baseRunId": "20261205T080000Z-61c9c1c735bf7049215f19bf6073e4a91a694559-208cae5e",
       "runId": "20261211T080000Z-dccc7a7039cc361e6108ba95f78ec5369266763e-bfcc045d",
-      "metric": "tier0_s",
+      "metric": "tier-ladder/tier0_s",
       "expectedVerdict": "not-comparable",
       "expectedRefusal": null
     },
@@ -167,8 +167,8 @@
       "benchmarkId": "pvec.step/viewport-pan",
       "baseRunId": "20261204T070000Z-7231beaf1598c75d3e8c6e82bf0e3f442f42c10c-208cae5e",
       "runId": "20261210T070000Z-134ec4ae166209314997fd809f7f4ce0e0295e08-208cae5e",
-      "metric": null,
-      "expectedVerdict": null,
+      "metric": "viewport-pan/wasm_gz_bytes",
+      "expectedVerdict": "not-comparable",
       "expectedRefusal": null
     },
     {

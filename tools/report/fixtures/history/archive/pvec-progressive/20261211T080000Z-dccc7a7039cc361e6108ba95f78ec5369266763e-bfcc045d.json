@@ -98,54 +98,38 @@
   },
   "rows": [
     {
-      "metric": "tier0_s",
+      "metric": "tier-ladder/tier0_s",
       "kind": "time",
       "value": 0.0412863,
       "unit": "s",
-      "host": "MERCURY",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.progressive/tier-ladder"
-      }
+      "host": "MERCURY"
     },
     {
-      "metric": "refine_first_s",
+      "metric": "tier-ladder/refine_first_s",
       "kind": "time",
       "value": 0.11827,
       "unit": "s",
-      "host": "MERCURY",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.progressive/tier-ladder"
-      }
+      "host": "MERCURY"
     },
     {
-      "metric": "bytes_per_tier",
+      "metric": "tier-ladder/bytes_per_tier",
       "kind": "bytes",
       "value": 262144,
       "unit": "bytes",
-      "host": "MERCURY",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.progressive/tier-ladder"
-      }
+      "host": "MERCURY"
     },
     {
-      "metric": "ranges_per_tier",
+      "metric": "tier-ladder/ranges_per_tier",
       "kind": "count",
       "value": 48,
       "unit": "ranges",
-      "host": "MERCURY",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.progressive/tier-ladder"
-      }
+      "host": "MERCURY"
     }
   ],
   "integrity": {
     "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
     "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
     "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-    "document": "sha256:b81d0095ab31248b662efad2e288836dcb2a0fe4ab8a02a2f0e177c870a02560"
+    "document": "sha256:e9d78f39d2e1f83a8af072167c8c4db66746b57b73a758994209d1f8e995dd22"
   }
 }

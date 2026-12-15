@@ -98,65 +98,45 @@
   },
   "rows": [
     {
-      "metric": "tier0_s",
+      "metric": "tier-ladder/tier0_s",
       "kind": "time",
       "value": 0.0412,
       "unit": "s",
-      "host": "MERCURY",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.progressive/tier-ladder"
-      }
+      "host": "MERCURY"
     },
     {
-      "metric": "refine_first_s",
+      "metric": "tier-ladder/refine_first_s",
       "kind": "time",
       "value": 0.118,
       "unit": "s",
-      "host": "MERCURY",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.progressive/tier-ladder"
-      }
+      "host": "MERCURY"
     },
     {
-      "metric": "refine_full_s",
+      "metric": "tier-ladder/refine_full_s",
       "kind": "time",
       "value": 0.742,
       "unit": "s",
-      "host": "MERCURY",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.progressive/tier-ladder"
-      }
+      "host": "MERCURY"
     },
     {
-      "metric": "bytes_per_tier",
+      "metric": "tier-ladder/bytes_per_tier",
       "kind": "bytes",
       "value": 262144,
       "unit": "bytes",
-      "host": "MERCURY",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.progressive/tier-ladder"
-      }
+      "host": "MERCURY"
     },
     {
-      "metric": "ranges_per_tier",
+      "metric": "tier-ladder/ranges_per_tier",
       "kind": "count",
       "value": 48,
       "unit": "ranges",
-      "host": "MERCURY",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.progressive/tier-ladder"
-      }
+      "host": "MERCURY"
     }
   ],
   "integrity": {
     "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
     "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
     "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-    "document": "sha256:f34868acab065c1b6e012a0a43c40bbecef95be73c968937f6e6c0d02e5444bf"
+    "document": "sha256:45571d27da11538c0e4d5708fde153cb14921fe962ac82060ce1638c0aee1af6"
   }
 }

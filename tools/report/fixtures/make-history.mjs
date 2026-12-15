@@ -37,7 +37,7 @@ const SUITES = [
       { name: 'viewport_p50_ms', unit: 'ms', direction: 'lower', kind: 'time', base: 4.2, spread: 0.018 },
       { name: 'viewport_p95_ms', unit: 'ms', direction: 'lower', kind: 'time', base: 9.6, spread: 0.03 },
       { name: 'cold_open_ms', unit: 'ms', direction: 'lower', kind: 'time', base: 118.5, spread: 0.02 },
-      { name: 'wasm_gz_bytes', unit: 'bytes', direction: 'lower', kind: 'bytes', base: 412345 },
+      { name: 'wasm_gz_bytes', unit: 'bytes', direction: 'lower', kind: 'bytes', base: 412345, fixture: 'pvec.step/viewport-pan' },
     ],
     candidate: {
       factors: { viewport_p50_ms: 1.12, viewport_p95_ms: 1.07, cold_open_ms: 0.9 },
@@ -81,6 +81,9 @@ function seededRandom(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+const seriesOf = (suite, metric) =>
+  (metric.fixture ?? suite.fixtures[0]).slice(suite.id.length + 1) + '/' + metric.name;
 
 const significant = (value) => Number(value.toPrecision(6));
 const two = (n) => String(n).padStart(2, '0');
@@ -227,12 +230,11 @@ function runDocument(suite, slot, random, commits, baseline) {
       .map((metric, i) => ({ metric, value: values[i] }))
       .filter(({ metric }) => !omitted.includes(metric.name))
       .map(({ metric, value }) => ({
-        metric: metric.name,
+        metric: seriesOf(suite, metric),
         kind: metric.kind,
         value,
         unit: metric.unit,
         host,
-        cell: { table: 'synthetic', entry: suite.fixtures[0] },
       })),
   };
 }
@@ -249,7 +251,7 @@ function suiteHistory(suite, random) {
   const docs = [];
   for (const slot of ROLE_SCHEDULE) {
     const doc = runDocument(suite, slot, random, commits, baseline);
-    if (slot.role === 'baseline') for (const row of doc.rows) baseline[row.metric] = row.value;
+    if (slot.role === 'baseline') for (const row of doc.rows) baseline[row.metric.split('/').pop()] = row.value;
     docs.push(doc);
   }
   return docs;
@@ -344,9 +346,13 @@ export function generateHistory() {
     expectedRefusal: null,
     ...extra,
   });
+  const seriesNamed = (suite, name) => {
+    const entry = SUITES.find((item) => item.id === suite);
+    return seriesOf(entry, entry.metrics.find((metric) => metric.name === name));
+  };
   const verdictCase = (id, suite, metric, verdict) =>
     found(id, suite, suite + '/' + metric, 'baseline', 'candidate', {
-      metric,
+      metric: seriesNamed(suite, metric),
       expectedVerdict: verdict,
     });
   const layout = SUITES[0].id;
@@ -362,7 +368,10 @@ export function generateHistory() {
     verdictCase('higher-is-better-up', layout, 'entities_per_s', 'improved'),
     verdictCase('cell-not-taken', progressive, 'refine_full_s', 'not-taken'),
     verdictCase('host-change', progressive, 'tier0_s', 'not-comparable'),
-    found('fixture-digest-change', step, 'pvec.step/viewport-pan', 'baseline', 'candidate', {}),
+    found('fixture-digest-change', step, 'pvec.step/viewport-pan', 'baseline', 'candidate', {
+      metric: seriesNamed(step, 'wasm_gz_bytes'),
+      expectedVerdict: 'not-comparable',
+    }),
     {
       id: 'refused-run',
       suite: progressive,

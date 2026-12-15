@@ -98,76 +98,52 @@
   },
   "rows": [
     {
-      "metric": "entities_per_s",
+      "metric": "architectural-1e5/entities_per_s",
       "kind": "time",
       "value": 2746980,
       "unit": "entities/s",
-      "host": "MERCURY",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.layout/architectural-1e5"
-      }
+      "host": "MERCURY"
     },
     {
-      "metric": "pass_s_p95",
+      "metric": "architectural-1e5/pass_s_p95",
       "kind": "time",
       "value": 0.0655638,
       "unit": "s",
-      "host": "MERCURY",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.layout/architectural-1e5"
-      }
+      "host": "MERCURY"
     },
     {
-      "metric": "pass_s_p99",
+      "metric": "architectural-1e5/pass_s_p99",
       "kind": "time",
       "value": 0.0778736,
       "unit": "s",
-      "host": "MERCURY",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.layout/architectural-1e5"
-      }
+      "host": "MERCURY"
     },
     {
-      "metric": "bytes_total",
+      "metric": "architectural-1e5/bytes_total",
       "kind": "bytes",
       "value": 18432010,
       "unit": "bytes",
-      "host": "MERCURY",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.layout/architectural-1e5"
-      }
+      "host": "MERCURY"
     },
     {
-      "metric": "ranges_total",
+      "metric": "architectural-1e5/ranges_total",
       "kind": "count",
       "value": 1201,
       "unit": "ranges",
-      "host": "MERCURY",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.layout/architectural-1e5"
-      }
+      "host": "MERCURY"
     },
     {
-      "metric": "index_bytes",
+      "metric": "architectural-1e5/index_bytes",
       "kind": "bytes",
       "value": 409600,
       "unit": "bytes",
-      "host": "MERCURY",
-      "cell": {
-        "table": "synthetic",
-        "entry": "pvec.layout/architectural-1e5"
-      }
+      "host": "MERCURY"
     }
   ],
   "integrity": {
     "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
     "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
     "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-    "document": "sha256:e79f78e8e0ceb337f85de6c18c8daa4a2534db06a151c3c32bd49144e693f9df"
+    "document": "sha256:ef9a384f39f2e6274e13475b1cef4a7556b1fff9e43e4ed287c858244d29f99d"
   }
 }
