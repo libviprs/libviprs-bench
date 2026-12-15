@@ -544,3 +544,46 @@ test('170: the real archive builds', () => {
   const data = buildData({ archive: join(repo, 'archive'), suites: suitesFile });
   assert.doesNotThrow(() => bytesOf(data));
 });
+
+test('171 refused: the store refused list rides on its suite, newest entry data and all', () => {
+  const data = build();
+  const suite = data.suites.find((s) => s.id === 'pvec.progressive');
+  const refusedRun = manifest.cases.find((c) => c.id === 'refused-run');
+  assert.deepEqual(suite.refused, [
+    {
+      id: refusedRun.runId,
+      startedAt: '2026-12-12T08:30:00Z',
+      hostName: 'HIGARA',
+      class: 'time-host',
+      reason: 'a timing row came from a host that is not MERCURY',
+    },
+  ]);
+  for (const other of data.suites.filter((s) => s.id !== 'pvec.progressive')) assert.deepEqual(other.refused, []);
+});
+
+test('171 refused: a refused source in the real archive is listed by its path and commit date', () => {
+  const data = build(join(repo, 'archive'));
+  const suite = data.suites.find((s) => s.id === 'pvec.progressive');
+  const entry = suite.refused.find((r) => r.id === 'docs/bench/progressive.csv');
+  assert.ok(entry, 'the duplicate source is missing');
+  assert.equal(entry.class, 'duplicate');
+  assert.equal(entry.startedAt, '2026-10-28T10:42:48Z');
+  assert.equal(entry.hostName, '');
+  assert.match(entry.reason, /byte-identical/);
+});
+
+test('171 arm: a benchmark carries the arm of its cell, and null when the cell has none', () => {
+  withStore(
+    (doc) => {
+      const at = doc.rows.findIndex((row) => row.metric === layoutMetric);
+      const row = doc.rows[at];
+      doc.rows.splice(at, 1, { ...row, cell: { arm: 'soa' } }, { ...row, value: row.value * 2, cell: { arm: 'record' } });
+    },
+    (data) => {
+      const found = layoutBenchmarks(data).filter((b) => b.metric === layoutMetric);
+      assert.deepEqual(found.map((b) => b.arm).sort(), ['record', 'soa']);
+      const plain = layoutBenchmarks(data).find((b) => b.metric !== layoutMetric);
+      assert.equal(plain.arm, null);
+    },
+  );
+});

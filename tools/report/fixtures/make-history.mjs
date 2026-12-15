@@ -333,6 +333,24 @@ export function generateHistory() {
   suiteIndex.sort((a, b) => (a.suite < b.suite ? -1 : 1));
   files.set('archive/index.json', json(suiteIndex));
   files.set('refused/' + refusedRunId + '.json', json(refused));
+  files.set(
+    'archive/' + foreign.id.replace(/[^A-Za-z0-9]/g, '-') + '/refused.json',
+    json({
+      schema: 'refused',
+      schemaVersion: 1,
+      suite: foreign.id,
+      refused: [
+        {
+          runId: refusedRunId,
+          startedAt: refused.startedAt,
+          hostName: refused.provenance.hostName,
+          class: 'time-host',
+          reason: 'a timing row came from a host that is not MERCURY',
+          codes: ['time-host'],
+        },
+      ],
+    }),
+  );
 
   const idOf = (suite, role) => ids.get(suite + '/' + role);
   const found = (id, suite, benchmark, baseRole, headRole, extra) => ({
