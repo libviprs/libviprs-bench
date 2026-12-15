@@ -333,9 +333,9 @@ fn the_optional_row_load_and_run_fields_survive_a_typed_round_trip() {
     doc["load"]["before"]["at"] = json!("2026-12-14T09:59:50.000Z");
     doc["load"]["during"][0]["at"] = json!("2026-12-14T10:00:10.000Z");
     doc["load"]["after"]["at"] = json!("2026-12-14T10:30:00.000Z");
-    doc["rows"][0]["min"] = json!(50000000);
-    doc["rows"][0]["max"] = json!(54000000);
-    doc["rows"][0]["samples"] = json!([50000000, 52428800, 54000000]);
+    doc["rows"][0]["min"] = json!(50000000.0);
+    doc["rows"][0]["max"] = json!(54000000.0);
+    doc["rows"][0]["samples"] = json!([50000000.0, 52428800.0, 54000000.0]);
     doc["rows"][0]["unstable"] = json!(false);
     doc["rows"][0]["cell"] = json!({"drawing": "A1", "kernel": "lanczos3"});
     let typed: BenchRun = serde_json::from_value(doc.clone()).expect("a BenchRun");

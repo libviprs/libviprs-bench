@@ -9,15 +9,8 @@ pub const ARCHIVE_ROOT: &str = "archive";
 pub const ARCHIVE_DIR: &str = "archive/storage";
 pub const INDEX_FILE: &str = "index.json";
 
-pub const BENCH_RUN_FAMILY: &str = "bench-run";
-
-const RUN_ROLES: [&str; 5] = ["aa-1", "aa-2", "baseline", "candidate", "release"];
-const ROW_KINDS: [&str; 4] = ["time", "count", "bytes", "peak"];
-const TIME_HOST: &str = "MERCURY";
-const MAX_TIME_LOAD: f64 = 2.0;
-
 pub fn is_bench_run(doc: &Value) -> bool {
-    non_empty_str(doc, "family") == Some(BENCH_RUN_FAMILY)
+    non_empty_str(doc, "family") == Some("bench-run")
 }
 
 fn sanitized(name: &str) -> String {
@@ -176,16 +169,43 @@ fn emulation_evidence_line(doc: &Value) -> String {
     }
 }
 
+fn subject_tree(doc: &Value) -> &'static str {
+    let pvec_suite =
+        is_bench_run(doc) && non_empty_str(doc, "suite").is_some_and(|s| s.starts_with("pvec."));
+    if pvec_suite {
+        "provenance.pvec"
+    } else {
+        "provenance.library"
+    }
+}
+
 fn check_source_trees(doc: &Value, refusals: &mut Vec<Refusal>) {
-    for (label, commit_path, dirty_path) in [
-        ("the harness", "provenance.commit", "provenance.dirty"),
-        (
-            "the measured library",
-            "provenance.library.commit",
-            "provenance.library.dirty",
-        ),
-    ] {
-        if non_empty_str(doc, commit_path).is_none() {
+    let subject = subject_tree(doc);
+    let subject_label = if subject == "provenance.library" {
+        "the measured library"
+    } else {
+        "the measured pvec tree"
+    };
+    let mut trees = vec![("the harness", "provenance"), (subject_label, subject)];
+    if subject != "provenance.library"
+        && at(doc, "provenance.library").is_some_and(|t| !t.is_null())
+    {
+        trees.push(("the measured library", "provenance.library"));
+    }
+    let mut any_dirty = false;
+    for (label, base) in &trees {
+        if at(doc, base).is_none_or(Value::is_null) {
+            refusals.push(refuse(
+                "commit",
+                format!(
+                    "{base} is absent for {label}, so this run cannot be tied to a source tree"
+                ),
+            ));
+            continue;
+        }
+        let commit_path = format!("{base}.commit");
+        let dirty_path = format!("{base}.dirty");
+        if non_empty_str(doc, &commit_path).is_none() {
             refusals.push(refuse(
                 "commit",
                 format!(
@@ -194,12 +214,12 @@ fn check_source_trees(doc: &Value, refusals: &mut Vec<Refusal>) {
                      through a share that trips git's safe.directory check, and a git-less \
                      tarball all produce exactly this, and all three are fixed from the \
                      environment rather than by relaxing the rule",
-                    describe(at(doc, commit_path))
+                    describe(at(doc, &commit_path))
                 ),
             ));
         }
-        match at(doc, dirty_path) {
-            Some(Value::Bool(_)) => {}
+        match at(doc, &dirty_path) {
+            Some(Value::Bool(dirty)) => any_dirty |= *dirty,
             other => refusals.push(refuse(
                 "dirty",
                 format!(
@@ -210,13 +230,7 @@ fn check_source_trees(doc: &Value, refusals: &mut Vec<Refusal>) {
         }
     }
 
-    let dirty = at(doc, "provenance.dirty")
-        .and_then(Value::as_bool)
-        .unwrap_or(false)
-        || at(doc, "provenance.library.dirty")
-            .and_then(Value::as_bool)
-            .unwrap_or(false);
-    if !dirty {
+    if !any_dirty {
         return;
     }
     let allowed = at(doc, "provenance.allowDirty")
@@ -408,6 +422,10 @@ fn check_invocation_and_reps(doc: &Value, refusals: &mut Vec<Refusal>) {
 }
 
 fn check_bench_run(doc: &Value, refusals: &mut Vec<Refusal>) {
+    let run_roles = ["aa-1", "aa-2", "baseline", "candidate", "release"];
+    let row_kinds = ["time", "count", "bytes", "peak"];
+    let time_host = "MERCURY";
+    let max_time_load = 2.0;
     for path in [
         "suite",
         "startedAt",
@@ -446,44 +464,15 @@ fn check_bench_run(doc: &Value, refusals: &mut Vec<Refusal>) {
             ));
         }
     }
-    if non_empty_str(doc, "role").is_none_or(|role| !RUN_ROLES.contains(&role)) {
+    if non_empty_str(doc, "role").is_none_or(|role| !run_roles.contains(&role)) {
         refusals.push(refuse(
             "bench-run-field",
             format!(
                 "role is {}, and it has to be one of {}",
                 describe(at(doc, "role")),
-                RUN_ROLES.join(", ")
+                run_roles.join(", ")
             ),
         ));
-    }
-
-    let suite = non_empty_str(doc, "suite").unwrap_or("");
-    if suite.starts_with("pvec.") {
-        match at(doc, "provenance.pvec") {
-            Some(tree) if non_empty_str(tree, "commit").is_some() => {
-                match tree.get("dirty").and_then(Value::as_bool) {
-                    Some(true) if at(doc, "provenance.allowDirty") != Some(&Value::Bool(true)) => {
-                        refusals.push(refuse(
-                            "dirty-not-allowed",
-                            "the pvec tree is dirty and provenance.allowDirty is not true",
-                        ))
-                    }
-                    Some(_) => {}
-                    None => refusals.push(refuse(
-                        "dirty",
-                        "provenance.pvec.dirty is absent; a missing dirty flag is not a clean tree",
-                    )),
-                }
-            }
-            other => refusals.push(refuse(
-                "commit",
-                format!(
-                    "provenance.pvec is {} for a pvec suite, so this run cannot be tied to the \
-                     pvec tree that was built",
-                    describe(other)
-                ),
-            )),
-        }
     }
 
     match at(doc, "fixtures") {
@@ -545,17 +534,17 @@ fn check_bench_run(doc: &Value, refusals: &mut Vec<Refusal>) {
         match non_empty_str(row, "kind") {
             Some("time") => {
                 time_rows += 1;
-                if let Some(host) = host.filter(|h| !h.eq_ignore_ascii_case(TIME_HOST)) {
+                if let Some(host) = host.filter(|h| !h.eq_ignore_ascii_case(time_host)) {
                     foreign_time_hosts.push(format!("rows[{i}] on {host}"));
                 }
             }
-            Some(kind) if ROW_KINDS.contains(&kind) => {}
+            Some(kind) if row_kinds.contains(&kind) => {}
             _ => refusals.push(refuse(
                 "row-kind",
                 format!(
                     "rows[{i}].kind is {}, and it has to be one of {}",
                     describe(row.get("kind")),
-                    ROW_KINDS.join(", ")
+                    row_kinds.join(", ")
                 ),
             )),
         }
@@ -564,11 +553,11 @@ fn check_bench_run(doc: &Value, refusals: &mut Vec<Refusal>) {
         return;
     }
     let host_name = non_empty_str(doc, "provenance.hostName").unwrap_or("");
-    if !foreign_time_hosts.is_empty() || !host_name.eq_ignore_ascii_case(TIME_HOST) {
+    if !foreign_time_hosts.is_empty() || !host_name.eq_ignore_ascii_case(time_host) {
         refusals.push(refuse(
             "time-host",
             format!(
-                "a time row is only admitted from {TIME_HOST} (the run's host is {host_name:?}; {})",
+                "a time row is only admitted from {time_host} (the run's host is {host_name:?}; {})",
                 foreign_time_hosts.join(", ")
             ),
         ));
@@ -586,7 +575,7 @@ fn check_bench_run(doc: &Value, refusals: &mut Vec<Refusal>) {
         .iter()
         .map(|path| at(doc, path))
         .chain(match at(doc, "load.during") {
-            Some(Value::Array(items)) => items.iter().map(Some).collect(),
+            Some(Value::Array(items)) if !items.is_empty() => items.iter().map(Some).collect(),
             _ => vec![None],
         })
         .map(|load| {
@@ -603,12 +592,12 @@ fn check_bench_run(doc: &Value, refusals: &mut Vec<Refusal>) {
         .iter()
         .flatten()
         .copied()
-        .filter(|l| *l > MAX_TIME_LOAD)
+        .filter(|l| *l > max_time_load)
         .reduce(f64::max)
     {
         refusals.push(refuse(
             "time-load",
-            format!("a load sample reached {worst}, above {MAX_TIME_LOAD}; a pass that ran this hot is thrown away"),
+            format!("a load sample reached {worst}, above {max_time_load}; a pass that ran this hot is thrown away"),
         ));
     }
 }
@@ -752,8 +741,11 @@ impl std::error::Error for RunIdError {}
 
 pub fn run_id(doc: &Value) -> Result<String, RunIdError> {
     let started_at = non_empty_str(doc, "startedAt").ok_or(RunIdError::Missing("startedAt"))?;
-    let commit = non_empty_str(doc, "provenance.library.commit")
-        .ok_or(RunIdError::Missing("provenance.library.commit"))?;
+    let commit_path: &'static str = match subject_tree(doc) {
+        "provenance.pvec" => "provenance.pvec.commit",
+        _ => "provenance.library.commit",
+    };
+    let commit = non_empty_str(doc, commit_path).ok_or(RunIdError::Missing(commit_path))?;
     Ok(format!(
         "{}-{}-{}",
         compact_timestamp(started_at),
@@ -1044,7 +1036,11 @@ pub fn archive_run_text(text: &str, archive_root: &Path) -> Result<ArchiveEntry,
         non_empty_str(&value, "suite").unwrap_or("unknown"),
     );
     let entry = archive_text(text, &dir)?;
-    let body = serde_json::to_string_pretty(&list_suites(archive_root)?)
+    let names: Vec<Value> = list_suites(archive_root)?
+        .into_iter()
+        .map(|row| json!({"suite": row["suite"]}))
+        .collect();
+    let body = serde_json::to_string_pretty(&names)
         .map_err(|e| ArchiveError::Io(std::io::Error::other(e)))?;
     write_atomically(&archive_root.join(INDEX_FILE), &format!("{body}\n"))?;
     Ok(entry)

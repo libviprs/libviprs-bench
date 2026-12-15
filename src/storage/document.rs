@@ -719,8 +719,7 @@ pub struct BenchProvenance {
     pub dirty: bool,
     #[serde(rename = "allowDirty")]
     pub allow_dirty: bool,
-    pub library: TreeState,
-    #[serde(skip_serializing_if = "Option::is_none")]
+    pub library: Option<TreeState>,
     pub pvec: Option<TreeState>,
     pub node: BenchToolchain,
     #[serde(rename = "lockfileHash")]
@@ -728,10 +727,17 @@ pub struct BenchProvenance {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct LoadSample {
+    pub at: Option<String>,
+    #[serde(flatten)]
+    pub load: MachineLoad,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct LoadSamples {
-    pub before: MachineLoad,
-    pub during: Vec<MachineLoad>,
-    pub after: MachineLoad,
+    pub before: LoadSample,
+    pub during: Vec<LoadSample>,
+    pub after: LoadSample,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -765,6 +771,11 @@ pub struct BenchRow {
     pub value: f64,
     pub unit: String,
     pub host: String,
+    pub min: Option<f64>,
+    pub max: Option<f64>,
+    pub samples: Option<Vec<f64>>,
+    pub unstable: Option<bool>,
+    pub cell: Option<serde_json::Value>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -777,10 +788,14 @@ pub struct BenchRun {
     pub role: String,
     #[serde(rename = "startedAt")]
     pub started_at: String,
+    #[serde(rename = "finishedAt")]
+    pub finished_at: Option<String>,
     pub provenance: BenchProvenance,
     pub load: LoadSamples,
     pub harness: BenchHarness,
     pub fixtures: Vec<BenchFixture>,
+    #[serde(rename = "corpusLockDigest")]
+    pub corpus_lock_digest: Option<String>,
     pub protocol: BenchProtocol,
     pub rows: Vec<BenchRow>,
 }
