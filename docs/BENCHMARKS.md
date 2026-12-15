@@ -35,7 +35,7 @@ A timed benchmark is never a step of a hook, a gate script or a workflow, schedu
 The command below is the only thing to run after a benchmark turn. It never starts a benchmark, and it runs node in a container, so there is no host toolchain and no Rust build.
 
 1. Archive the run with `storage-aggregate --archive`, so it has an entry in the store's `index.json`.
-2. Run `tools/report/build.sh`. It re-checks the sealed digest of every run in the store's indexes and stops on a mismatch before writing anything. Then it writes `report/data.json` and `report/index.html` and prints three digests: `store` (the indexes it read), `data` and `page`. `--archive`, `--out` and `--refused` change the store, the output directory and the file listing refused runs.
+2. Run `tools/report/build.sh`. It re-checks the sealed digest of every bench-run document in the store and stops on a mismatch before writing anything. Then it writes `report/data.json` and `report/index.html` and prints three digests: `store` (the indexes it read), `data` and `page`. `--archive`, `--out` and `--refused` change the store, the output directory and the file listing refused runs.
 3. Open `report/index.html` (it's one file, it works from `file://`) and read the gains and losses of the latest run against the previous one and against the baseline.
 4. Write that reading into the issue the run belongs to.
 
