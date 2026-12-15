@@ -147,7 +147,7 @@ struct CountingFactory {
 
 impl ReaderFactory for CountingFactory {
     fn fresh(&self) -> Result<Arc<dyn TileReader>, String> {
-        let reader = Reader::try_new(Handle(self.source.clone()))
+        let reader = Reader::new(Handle(self.source.clone()))
             .map_err(|e| format!("the fabricated archive does not open: {e}"))?;
         Ok(Arc::new(ArchiveReader(reader)))
     }

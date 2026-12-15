@@ -59,7 +59,7 @@ impl CountingSource {
     pub fn try_open(path: impl AsRef<Path>) -> io::Result<Self> {
         Ok(Self {
             inner: Arc::new(Inner {
-                file: FileRangeReader::try_open(path)
+                file: FileRangeReader::open(path)
                     .map_err(|error| io::Error::other(error.to_string()))?,
                 requests: Mutex::new(Vec::new()),
             }),
@@ -179,7 +179,7 @@ impl CountingFactory {
     /// than just the lookups.
     pub fn fresh_counting(&self) -> Result<Arc<CountingReader>, String> {
         let source = CountingSource::try_open(&self.archive).map_err(|e| e.to_string())?;
-        let reader = Reader::try_new(source.clone()).map_err(|e| e.to_string())?;
+        let reader = Reader::new(source.clone()).map_err(|e| e.to_string())?;
         let header = reader.header();
         let tile_data = (header.tile_data_offset, header.tile_data_length);
         let root_entries = reader.root_entries().len() as u64;
