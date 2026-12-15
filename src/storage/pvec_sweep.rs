@@ -623,7 +623,7 @@ pub fn png_tiles_of(
     ),
     String,
 > {
-    let archive = Reader::try_open(&pmtiles_dir.join(artifact_name(Contender::Pmtiles)))
+    let archive = Reader::open(&pmtiles_dir.join(artifact_name(Contender::Pmtiles)))
         .map_err(|e| format!("the archive does not open: {e}"))?;
     let bytes =
         std::fs::read(pvec_dir.join(artifact_name(Contender::Pvec))).map_err(|e| e.to_string())?;
@@ -664,8 +664,8 @@ pub fn attest(c: Contender, cell: ScanCell, out_dir: &Path, _out: &RepOut) -> Re
     };
     match c {
         Contender::Pmtiles => {
-            let reader = Reader::try_open(&artifact)
-                .map_err(|e| format!("the archive does not open: {e}"))?;
+            let reader =
+                Reader::open(&artifact).map_err(|e| format!("the archive does not open: {e}"))?;
             let grid = grid_coords(cell);
             let held = grid
                 .iter()

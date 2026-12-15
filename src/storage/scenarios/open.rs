@@ -207,7 +207,7 @@ pub fn split_pass(
 
     for coord in coords {
         let at = Instant::now();
-        let source = FileRangeReader::try_open(archive)
+        let source = FileRangeReader::open(archive)
             .map_err(|e| format!("the archive does not open: {e}"))?;
         std::hint::black_box(
             source
@@ -217,7 +217,7 @@ pub fn split_pass(
         let open = at.elapsed();
 
         let at = Instant::now();
-        let header = Header::try_decode(
+        let header = Header::decode(
             &source
                 .read_range(0, HEADER_BYTES)
                 .map_err(|e| format!("the header cannot be read: {e}"))?,

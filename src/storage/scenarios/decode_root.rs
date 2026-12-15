@@ -57,15 +57,10 @@ impl DecodeRoot {
     }
 }
 
-/// Read the archive's root bytes once, then decode them `reps` times.
-///
-/// The fetch and the inflate are outside the timed section: they are their own
-/// phases in [`super::open`], and the point of this scenario is the loop that
-/// the split says costs the most.
 pub fn observe(archive: &Path, reps: usize) -> Result<DecodeRoot, String> {
-    let source = FileRangeReader::try_open(archive)
-        .map_err(|e| format!("the archive does not open: {e}"))?;
-    let header = Header::try_decode(
+    let source =
+        FileRangeReader::open(archive).map_err(|e| format!("the archive does not open: {e}"))?;
+    let header = Header::decode(
         &source
             .read_range(0, HEADER_BYTES)
             .map_err(|e| format!("the header cannot be read: {e}"))?,

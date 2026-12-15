@@ -76,7 +76,6 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::Instant;
 
-use libviprs::pmtiles::writer::content_hash;
 use libviprs::pmtiles::{Reader, TileType, Writer, WriterOptions, tileid_to_zxy, zxy_to_tileid};
 use libviprs::sink::TileFormat;
 use libviprs::sink_pmtiles::PmTilesSink;
@@ -584,7 +583,7 @@ fn go_child(binary: &Path, input: &Path, out_dir: &Path) -> Result<RepOut, Strin
         build_ms: Some(spawned.wall_ms),
         peak_rss_bytes: spawned.peak_rss_bytes,
         output_bytes: occupancy(&output).map(|o| o.0),
-        tiles: Reader::try_open(&output)
+        tiles: Reader::open(&output)
             .ok()
             .map(|r| r.header().addressed_tiles_count),
         digest: artefact_digest(&output),
@@ -665,7 +664,7 @@ fn build_rep(
                 let bytes = std::fs::read(&path)
                     .map_err(|e| format!("tile {} does not read: {e}", path.display()))?;
                 writer
-                    .add_tile(z, x, y, &bytes, content_hash(&bytes))
+                    .add_tile(z, x, y, &bytes)
                     .map_err(|e| format!("add_tile {z}/{x}/{y}: {e}"))?;
             }
         }
@@ -688,7 +687,7 @@ fn build_rep(
                 };
                 synthetic_payload(z, x, y, &mut payload);
                 writer
-                    .add_tile(z, x, y, &payload, content_hash(&payload))
+                    .add_tile(z, x, y, &payload)
                     .map_err(|e| format!("add_tile {z}/{x}/{y}: {e}"))?;
             }
         }
@@ -721,7 +720,7 @@ fn shuffle(ids: &mut [u64]) {
 }
 
 fn archive_shape_of(archive: &Path) -> Option<(u64, u64)> {
-    let reader = Reader::try_open(archive).ok()?;
+    let reader = Reader::open(archive).ok()?;
     let root = reader.root_entries();
     let leaves = root.iter().filter(|e| e.is_leaf()).count();
     Some((root.len() as u64, leaves as u64))
@@ -746,8 +745,7 @@ pub fn attest_archive(
     cell: SweepCell,
     tiles_root: Option<&Path>,
 ) -> Result<(), String> {
-    let reader =
-        Reader::try_open(archive).map_err(|e| format!("the archive does not open: {e}"))?;
+    let reader = Reader::open(archive).map_err(|e| format!("the archive does not open: {e}"))?;
     let expected = cell.tiles();
     let addressed = reader.header().addressed_tiles_count;
     if addressed != expected {
