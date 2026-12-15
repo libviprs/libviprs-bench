@@ -30,6 +30,19 @@ No benchmark runs before phase G3 of EPIC G opens. Phases G1 and G2 time nothing
 
 A timed benchmark is never a step of a hook, a gate script or a workflow, scheduled or not. `tests/g11_no_bench_in_gates.rs` walks the hooks, the gate scripts and the workflow files of this repo and fails if one starts a timed entry point. The same check is listed for pvec in libviprs/pvec#511 and for libviprs in libviprs/libviprs#1912. A workflow may run `--ignored` tests only when each one asserts counts, and it has no schedule. `storage-measured.yml` is now a manual run of the brink and leaf entry counts.
 
+## After a run
+
+The command below is the only thing to run after a benchmark turn. It never starts a benchmark, and it runs node in a container, so there is no host toolchain and no Rust build.
+
+1. Archive the run with `storage-aggregate --archive`, so it has an entry in the store's `index.json`.
+2. Run `tools/report/build.sh`. It re-checks the sealed digest of every bench-run document in the store and stops on a mismatch before writing anything. Then it writes `report/data.json` and `report/index.html` and prints three digests: `store` (the indexes it read), `data` and `page`. `--archive`, `--out` and `--refused` change the store, the output directory and the file listing refused runs.
+3. Open `report/index.html` (it's one file, it works from `file://`) and read the gains and losses of the latest run against the previous one and against the baseline.
+4. Write that reading into the issue the run belongs to.
+
+`tools/publish/history.json` is not touched by the command. libviprs.org keeps regenerating from the revision it pins.
+
+Where the rows live: new rows go to the store and nowhere else. The dated tables in libviprs `docs/pvec-benchmarks.md` and `docs/pmtiles-benchmarks.md` and in pvec `docs/bench/BASELINE.md` stay as the record of their day, and each of them links here.
+
 ## Fixtures
 
 Fixture ids are `<suite>/<fixture>`, and every id in `bench/suites.json` names the file that pins it and the rule its digest comes from. For pvec the fixture is the entry name in `crates/pvec-bench/benches/corpus/corpus.lock.json`. For libviprs it's the cell id in `tests/fixtures/pvec_bench_corpus.json`. For this repo it's the `WxH@tile+source` cell string. These are the ids libviprs/pvec#494 asks both sides to use.
