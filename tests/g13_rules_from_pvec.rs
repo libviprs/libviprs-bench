@@ -4,7 +4,12 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 const PVEC_REV: &str = "4601a4e9fee8e6bb298fdee3dc56ce9e376bd1ee";
-const SUITES: [&str; 4] = ["pvec.layout", "pvec.geometry", "pvec.progressive", "pvec.step"];
+const SUITES: [&str; 4] = [
+    "pvec.layout",
+    "pvec.geometry",
+    "pvec.progressive",
+    "pvec.step",
+];
 
 fn root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).to_path_buf()
@@ -62,19 +67,6 @@ fn toml_spread() -> BTreeMap<String, f64> {
 }
 
 #[test]
-fn regenerate_when_asked() {
-    if std::env::var("G13_REGEN").is_err() {
-        return;
-    }
-    for suite in SUITES {
-        let path = path_of(suite);
-        std::fs::create_dir_all(path.parent().expect("parent")).expect("mkdir");
-        let body = serde_json::to_string_pretty(&generated(suite)).expect("serialise");
-        std::fs::write(path, format!("{body}\n")).expect("write");
-    }
-}
-
-#[test]
 fn the_pinned_pvec_revision_is_the_one_the_inventory_names() {
     assert_eq!(inventory()["repos"]["libviprs/pvec"]["rev"], PVEC_REV);
 }
@@ -99,7 +91,10 @@ fn the_spread_matches_rules_toml_metric_for_metric() {
             assert_eq!(rules.spread.get(&name), toml.get(&name), "{suite} {name}");
         }
         for name in rules.spread.keys() {
-            assert!(metric_names(suite).contains(name), "{suite} carries foreign metric {name}");
+            assert!(
+                metric_names(suite).contains(name),
+                "{suite} carries foreign metric {name}"
+            );
         }
     }
 }
@@ -118,8 +113,13 @@ fn the_adopt_table_is_the_one_in_rules_toml_byte_for_byte() {
 
 #[test]
 fn a_metric_with_no_spread_in_rules_toml_stays_without_one() {
-    let rules = rules_from_pvec_toml("pvec.layout", &["not_in_the_table"], &toml_text(), &source())
-        .expect("converts");
+    let rules = rules_from_pvec_toml(
+        "pvec.layout",
+        &["not_in_the_table"],
+        &toml_text(),
+        &source(),
+    )
+    .expect("converts");
     assert!(rules.spread.is_empty());
 }
 

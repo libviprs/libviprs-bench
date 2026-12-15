@@ -33,7 +33,10 @@ fn every_case_in_the_shared_file_gets_its_answer() {
     for case in cases() {
         let got = verdict(&case.rules, &case.metric, &case.base, &case.head);
         if got != case.expect {
-            wrong.push(format!("{}: wanted {:?}, got {:?}", case.name, case.expect, got));
+            wrong.push(format!(
+                "{}: wanted {:?}, got {:?}",
+                case.name, case.expect, got
+            ));
         }
     }
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
@@ -50,7 +53,10 @@ fn the_shared_file_has_a_case_for_every_answer_and_both_directions() {
         Verdict::NotComparable,
         Verdict::NotTaken,
     ] {
-        assert!(all.iter().any(|c| c.expect == answer), "no case answers {answer:?}");
+        assert!(
+            all.iter().any(|c| c.expect == answer),
+            "no case answers {answer:?}"
+        );
     }
     for direction in [Direction::Lower, Direction::Higher, Direction::Exact] {
         assert!(
@@ -59,7 +65,10 @@ fn the_shared_file_has_a_case_for_every_answer_and_both_directions() {
         );
     }
     for kind in [Kind::Time, Kind::Peak, Kind::Bytes, Kind::Count] {
-        assert!(all.iter().any(|c| c.metric.kind == kind), "no case has a {kind:?} metric");
+        assert!(
+            all.iter().any(|c| c.metric.kind == kind),
+            "no case has a {kind:?} metric"
+        );
     }
 }
 
@@ -132,31 +141,77 @@ fn rules_with(spread: &[(&str, f64)], quiet: bool) -> Rules {
 }
 
 fn metric(name: &str, direction: Direction, kind: Kind) -> Metric {
-    Metric { name: name.to_string(), direction, kind }
+    Metric {
+        name: name.to_string(),
+        direction,
+        kind,
+    }
 }
 
 #[test]
 fn the_five_percent_line_is_armed_when_resolve_times_spread_fits_under_it() {
     let rules = rules_with(&[("a", 0.01), ("b", 0.02), ("c", 0.06), ("d", 0.40)], true);
     let time = |name| metric(name, Direction::Lower, Kind::Time);
-    assert_eq!(armed_lines(&rules, &time("a")), ArmedLines { regression: true, gain: true });
-    assert_eq!(armed_lines(&rules, &time("b")), ArmedLines { regression: false, gain: true });
-    assert_eq!(armed_lines(&rules, &time("c")), ArmedLines { regression: false, gain: false });
-    assert_eq!(armed_lines(&rules, &time("d")), ArmedLines { regression: false, gain: false });
+    assert_eq!(
+        armed_lines(&rules, &time("a")),
+        ArmedLines {
+            regression: true,
+            gain: true
+        }
+    );
+    assert_eq!(
+        armed_lines(&rules, &time("b")),
+        ArmedLines {
+            regression: false,
+            gain: true
+        }
+    );
+    assert_eq!(
+        armed_lines(&rules, &time("c")),
+        ArmedLines {
+            regression: false,
+            gain: false
+        }
+    );
+    assert_eq!(
+        armed_lines(&rules, &time("d")),
+        ArmedLines {
+            regression: false,
+            gain: false
+        }
+    );
 }
 
 #[test]
 fn no_spread_arms_neither_line_and_a_loud_pair_arms_neither_line() {
     let time = metric("a", Direction::Lower, Kind::Time);
     let none = rules_with(&[], true);
-    assert_eq!(armed_lines(&none, &time), ArmedLines { regression: false, gain: false });
+    assert_eq!(
+        armed_lines(&none, &time),
+        ArmedLines {
+            regression: false,
+            gain: false
+        }
+    );
     let loud = rules_with(&[("a", 0.001)], false);
-    assert_eq!(armed_lines(&loud, &time), ArmedLines { regression: false, gain: false });
+    assert_eq!(
+        armed_lines(&loud, &time),
+        ArmedLines {
+            regression: false,
+            gain: false
+        }
+    );
 }
 
 #[test]
 fn exact_metrics_have_both_lines_armed_without_a_spread() {
     let rules = rules_with(&[], false);
     let bytes = metric("b", Direction::Lower, Kind::Bytes);
-    assert_eq!(armed_lines(&rules, &bytes), ArmedLines { regression: true, gain: true });
+    assert_eq!(
+        armed_lines(&rules, &bytes),
+        ArmedLines {
+            regression: true,
+            gain: true
+        }
+    );
 }
