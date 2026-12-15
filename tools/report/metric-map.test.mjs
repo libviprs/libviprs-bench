@@ -116,7 +116,7 @@ test('192: a pmtiles document lands each figure on the series the inventory name
   assert.equal(byMetric.get('reads_per_s').direction, 'higher');
 });
 
-test('192: a row shaped as archive_json_rows writes it lands on the inventory series, with the legacy median on the same one', () => {
+test('192: a row shaped as archive_json_rows writes it lands on the inventory series, and the legacy median lands on the same metric name', () => {
   const cell = { bench: 'generate', cell: 'block_heavy', strategy: 'direct', scale: '10000' };
   const found = benchmarksOf('libviprs.pvec-convert', 'libviprs-pvec-convert', [
     row('wall_secs', 1.5, cell, 'time', 's'),
