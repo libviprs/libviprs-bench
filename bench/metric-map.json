@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "suites": {
+    "libviprs.pvec-convert": {
+      "map": [
+        {
+          "from": "stages_classify_peak",
+          "to": "peak_bytes_by_stage",
+          "cell": {
+            "stage": "classify"
+          }
+        },
+        {
+          "from": "stages_flatten_peak",
+          "to": "peak_bytes_by_stage",
+          "cell": {
+            "stage": "flatten"
+          }
+        },
+        {
+          "from": "stages_open_peak",
+          "to": "peak_bytes_by_stage",
+          "cell": {
+            "stage": "open"
+          }
+        },
+        {
+          "from": "stages_report_peak",
+          "to": "peak_bytes_by_stage",
+          "cell": {
+            "stage": "report"
+          }
+        },
+        {
+          "from": "stages_view_peak",
+          "to": "peak_bytes_by_stage",
+          "cell": {
+            "stage": "view"
+          }
+        },
+        {
+          "from": "stages_write_peak",
+          "to": "peak_bytes_by_stage",
+          "cell": {
+            "stage": "write"
+          }
+        },
+        {
+          "from": "wall_secs_median",
+          "to": "wall_secs"
+        },
+        {
+          "from": "plain_wall_secs_median",
+          "to": "plain_wall_secs"
+        },
+        {
+          "from": "indexed_wall_secs_median",
+          "to": "indexed_wall_secs"
+        },
+        {
+          "from": "tier0_wall_secs_median",
+          "to": "tier0_wall_secs"
+        },
+        {
+          "from": "pass_secs_median",
+          "to": "pass_secs"
+        },
+        {
+          "from": "ns_per_entity_median",
+          "to": "ns_per_entity"
+        },
+        {
+          "from": "entities_per_s_median",
+          "to": "entities_per_s"
+        }
+      ],
+      "unmapped": {
+        "advanced_curve_share": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "artifact_pct_of_source": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "block_frames": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "bytes_per_entity": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "bytes_reread": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "bytes_spilled": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "clips": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "geometry": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "identity_bounds_moved": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "identity_max_ulps": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "indexed_wall_secs_max": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "indexed_wall_secs_min": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "kept": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "leaves": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "mix": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "ns_per_entity_max": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "ns_per_entity_min": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "open_only_held": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "open_only_tracked_peak": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "peak_queue_depth": "the writer emits the deepest the work queue got as a count; whether a deeper queue is better or worse depends on the run, so the report keeps the series with no direction",
+        "plain_wall_secs_max": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "plain_wall_secs_min": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "promoted": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "refused": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "spill_count": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "split_components": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "split_geometry": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "split_provenance": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "split_spatial_index": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "split_tier0": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "stage_ns_bounds": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "stage_ns_clip": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "stage_ns_records": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "stage_ns_transform": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "stage_ns_visibility": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "stage_share_bounds": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "stage_share_records": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "stage_share_transform": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "stage_share_visibility": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "stages_classify_held": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "stages_flatten_held": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "stages_open_held": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "stages_report_held": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "stages_view_held": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "stages_write_held": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "tier0_share": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "tier0_wall_secs_max": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "tier0_wall_secs_min": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "tracked_bytes_per_entity": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "unattributed": "the harness writes it and the report has no series for it yet; the report shows it with no direction"
+      }
+    },
+    "libviprs.pmtiles": {
+      "map": [
+        {
+          "from": "wall_time_ms",
+          "to": "generation_ms",
+          "when": {
+            "scenario": [
+              "generate"
+            ]
+          }
+        },
+        {
+          "from": "wall_time_ms",
+          "to": "cold_open_ms",
+          "when": {
+            "scenario": [
+              "read_cold"
+            ]
+          }
+        },
+        {
+          "from": "wall_time_ms",
+          "to": "thread_ladder_ms",
+          "when": {
+            "scenario": [
+              "read_concurrent"
+            ]
+          }
+        },
+        {
+          "from": "tiles_per_second",
+          "to": "reads_per_s",
+          "when": {
+            "scenario": [
+              "read_warm",
+              "read_sequential",
+              "read_random"
+            ]
+          }
+        }
+      ],
+      "unmapped": {
+        "filesystem_entries": "a derived or structural column the report does not chart; the report shows it with no direction",
+        "resource_cost": "a derived or structural column the report does not chart; the report shows it with no direction",
+        "root_entries": "a derived or structural column the report does not chart; the report shows it with no direction",
+        "tile_bytes_returned": "a derived or structural column the report does not chart; the report shows it with no direction",
+        "tiles_per_second_per_mb": "a derived or structural column the report does not chart; the report shows it with no direction"
+      }
+    }
+  }
+}

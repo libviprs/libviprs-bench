@@ -521,6 +521,120 @@
           "unit": "bytes",
           "direction": "lower",
           "kind": "peak"
+        },
+        {
+          "name": "wall_secs_min",
+          "unit": "s",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "wall_secs_max",
+          "unit": "s",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "pass_secs_min",
+          "unit": "s",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "pass_secs_max",
+          "unit": "s",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "entities_per_s_min",
+          "unit": "entities/s",
+          "direction": "higher",
+          "kind": "time"
+        },
+        {
+          "name": "entities_per_s_max",
+          "unit": "entities/s",
+          "direction": "higher",
+          "kind": "time"
+        },
+        {
+          "name": "tracked_peak",
+          "unit": "bytes",
+          "direction": "lower",
+          "kind": "peak"
+        },
+        {
+          "name": "allocated_bytes",
+          "unit": "bytes",
+          "direction": "lower",
+          "kind": "bytes"
+        },
+        {
+          "name": "peak_rss_bytes",
+          "unit": "bytes",
+          "direction": "lower",
+          "kind": "peak"
+        },
+        {
+          "name": "entities",
+          "unit": "entities",
+          "direction": "exact",
+          "kind": "count"
+        },
+        {
+          "name": "instances",
+          "unit": "entities",
+          "direction": "exact",
+          "kind": "count"
+        },
+        {
+          "name": "ns_per_instance",
+          "unit": "ns",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "wall_secs",
+          "unit": "s",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "plain_wall_secs",
+          "unit": "s",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "indexed_wall_secs",
+          "unit": "s",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "tier0_wall_secs",
+          "unit": "s",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "pass_secs",
+          "unit": "s",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "ns_per_entity",
+          "unit": "ns/entity",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "entities_per_s",
+          "unit": "entities/s",
+          "direction": "higher",
+          "kind": "time"
         }
       ],
       "queueJobPrefix": "libviprs-g-libviprs-pvec-convert"
@@ -561,6 +675,54 @@
           "name": "thread_ladder_ms",
           "unit": "ms",
           "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "wall_time_ms",
+          "unit": "ms",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "p50_latency_us",
+          "unit": "us",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "p99_latency_us",
+          "unit": "us",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "peak_rss_mb",
+          "unit": "MiB",
+          "direction": "lower",
+          "kind": "peak"
+        },
+        {
+          "name": "tracked_memory_mb",
+          "unit": "MiB",
+          "direction": "lower",
+          "kind": "peak"
+        },
+        {
+          "name": "tiles_produced",
+          "unit": "tiles",
+          "direction": "exact",
+          "kind": "count"
+        },
+        {
+          "name": "output_bytes",
+          "unit": "bytes",
+          "direction": "exact",
+          "kind": "bytes"
+        },
+        {
+          "name": "tiles_per_second",
+          "unit": "tiles/s",
+          "direction": "higher",
           "kind": "time"
         }
       ],
