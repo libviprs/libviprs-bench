@@ -132,7 +132,7 @@ test('171: the theme switch flips the page tokens', async ({ page }) => {
 
 test('171: the run and baseline selects switch the chip on a card', async ({ page }) => {
   await page.goto(built.plain);
-  await page.selectOption('#report-ref', { index: 1 });
+  await page.selectOption('#report-ref', { label: 'baseline of pvec.step' });
   await expect(card(page, p50).locator('.report-chip:visible')).toHaveText(/^regressed /);
   await page.selectOption('#report-run', { index: 2 });
   await expect(card(page, p50).locator('.report-chip:visible')).toHaveCount(1);
