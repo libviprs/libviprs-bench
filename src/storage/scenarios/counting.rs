@@ -175,8 +175,6 @@ impl CountingFactory {
         }
     }
 
-    /// A counted reader, typed, for the scenarios that need the counts rather
-    /// than just the lookups.
     pub fn fresh_counting(&self) -> Result<Arc<CountingReader>, String> {
         let source = CountingSource::try_open(&self.archive).map_err(|e| e.to_string())?;
         let reader = Reader::new(source.clone()).map_err(|e| e.to_string())?;

@@ -35,9 +35,7 @@ lto = "thin"
 codegen-units = 1
 
 [dependencies]
-libviprs = { git = "https://github.com/libviprs/libviprs", rev = "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e" }
-# Same pin as libviprs's own (`Cargo.toml` there): the facade renamed because `pvec` is a module in
-# the measured core, and the geometry crate for the outline entity an artifact needs.
+libviprs = { path = "../libviprs" }
 pvec-facade = { package = "pvec", git = "https://github.com/libviprs/pvec", rev = "b9f441618153d256777121a6a1518b15e7f42099", version = "0.0.0", features = ["unstable-stream"], optional = true }
 pvec-geometry = { git = "https://github.com/libviprs/pvec", rev = "b9f441618153d256777121a6a1518b15e7f42099", version = "0.0.0", optional = true }
 chrono = { version = "0.4", features = ["serde"] }

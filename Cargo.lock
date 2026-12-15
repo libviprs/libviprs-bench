@@ -1964,7 +1964,6 @@ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 [[package]]
 name = "libviprs"
 version = "0.7.0"
-source = "git+https://github.com/libviprs/libviprs?rev=69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e#69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e"
 dependencies = [
  "ab_glyph",
  "acadrust",
