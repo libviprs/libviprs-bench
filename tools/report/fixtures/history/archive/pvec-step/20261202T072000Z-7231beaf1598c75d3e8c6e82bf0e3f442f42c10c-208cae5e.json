@@ -1,0 +1,151 @@
+{
+  "schema": "bench-run",
+  "schemaVersion": 1,
+  "family": "bench-run",
+  "suite": "pvec.step",
+  "role": "aa-2",
+  "startedAt": "2026-12-02T07:20:00Z",
+  "finishedAt": "2026-12-02T07:30:00Z",
+  "synthetic": true,
+  "provenance": {
+    "hostName": "MERCURY",
+    "os": "linux",
+    "arch": "aarch64",
+    "cpuModel": "Apple M1",
+    "ncpu": 6,
+    "kernel": "Linux 6.8.0-117-generic",
+    "containerLimits": {
+      "cpus": 6,
+      "memoryBytes": 25769803776
+    },
+    "emulated": false,
+    "commit": "7231beaf1598c75d3e8c6e82bf0e3f442f42c10c",
+    "dirty": false,
+    "allowDirty": false,
+    "library": null,
+    "pvec": {
+      "commit": "7231beaf1598c75d3e8c6e82bf0e3f442f42c10c",
+      "dirty": false
+    },
+    "node": {
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "cargo": "cargo 1.99.1 (a1b2c3d4e 2026-10-13)",
+      "buildProfile": "release",
+      "buildFlags": "",
+      "rustflags": "",
+      "debugAssertions": false,
+      "features": [
+        "default"
+      ]
+    },
+    "lockfileHash": "a5febcd2e853e664"
+  },
+  "load": {
+    "before": {
+      "at": null,
+      "cores": 6,
+      "loadAvg1m": 0.307346,
+      "contentionPerCore": 0.0512243,
+      "quiet": true
+    },
+    "during": [
+      {
+        "at": null,
+        "cores": 6,
+        "loadAvg1m": 0.610324,
+        "contentionPerCore": 0.101721,
+        "quiet": true
+      },
+      {
+        "at": null,
+        "cores": 6,
+        "loadAvg1m": 0.433766,
+        "contentionPerCore": 0.0722943,
+        "quiet": true
+      }
+    ],
+    "after": {
+      "at": null,
+      "cores": 6,
+      "loadAvg1m": 0.357671,
+      "contentionPerCore": 0.0596118,
+      "quiet": true
+    }
+  },
+  "harness": {
+    "name": "pvec-bench",
+    "version": "0.0.0-synthetic",
+    "commit": "7231beaf1598c75d3e8c6e82bf0e3f442f42c10c",
+    "driver": "tools/report/fixtures/make-history.mjs",
+    "queueJob": "libviprs-gsynth-pvec-step-aa-2",
+    "ticket": null
+  },
+  "fixtures": [
+    {
+      "id": "pvec.step/cold-open",
+      "digest": "79c2d469f73c5aa6"
+    },
+    {
+      "id": "pvec.step/viewport-pan",
+      "digest": "0c7b0ca2058a2012"
+    }
+  ],
+  "corpusLockDigest": null,
+  "protocol": {
+    "warmups": 5,
+    "runs": 30,
+    "statistic": "p95"
+  },
+  "rows": [
+    {
+      "metric": "viewport_p50_ms",
+      "kind": "time",
+      "value": 4.23152,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "table": "synthetic",
+        "entry": "pvec.step/cold-open"
+      }
+    },
+    {
+      "metric": "viewport_p95_ms",
+      "kind": "time",
+      "value": 9.8401,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "table": "synthetic",
+        "entry": "pvec.step/cold-open"
+      }
+    },
+    {
+      "metric": "cold_open_ms",
+      "kind": "time",
+      "value": 120.57,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "table": "synthetic",
+        "entry": "pvec.step/cold-open"
+      }
+    },
+    {
+      "metric": "wasm_gz_bytes",
+      "kind": "bytes",
+      "value": 412345,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "synthetic",
+        "entry": "pvec.step/cold-open"
+      }
+    }
+  ],
+  "integrity": {
+    "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "document": "sha256:4f8a9186bf8007c96ed93713f6fc2376e1d1bfd431dd4b0c4063c97d75a7084b"
+  }
+}

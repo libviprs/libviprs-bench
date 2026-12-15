@@ -1,0 +1,173 @@
+{
+  "schema": "bench-run",
+  "schemaVersion": 1,
+  "family": "bench-run",
+  "suite": "pvec.layout",
+  "role": "baseline",
+  "startedAt": "2026-12-03T06:00:00Z",
+  "finishedAt": "2026-12-03T06:10:00Z",
+  "synthetic": true,
+  "provenance": {
+    "hostName": "MERCURY",
+    "os": "linux",
+    "arch": "aarch64",
+    "cpuModel": "Apple M1",
+    "ncpu": 6,
+    "kernel": "Linux 6.8.0-117-generic",
+    "containerLimits": {
+      "cpus": 6,
+      "memoryBytes": 25769803776
+    },
+    "emulated": false,
+    "commit": "431c72fa01eac861c0da8c8101375b849495e13e",
+    "dirty": false,
+    "allowDirty": false,
+    "library": null,
+    "pvec": {
+      "commit": "431c72fa01eac861c0da8c8101375b849495e13e",
+      "dirty": false
+    },
+    "node": {
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "cargo": "cargo 1.99.1 (a1b2c3d4e 2026-10-13)",
+      "buildProfile": "release",
+      "buildFlags": "",
+      "rustflags": "",
+      "debugAssertions": false,
+      "features": [
+        "default"
+      ]
+    },
+    "lockfileHash": "d6e589c8100ef56e"
+  },
+  "load": {
+    "before": {
+      "at": null,
+      "cores": 6,
+      "loadAvg1m": 0.406179,
+      "contentionPerCore": 0.0676965,
+      "quiet": true
+    },
+    "during": [
+      {
+        "at": null,
+        "cores": 6,
+        "loadAvg1m": 0.687355,
+        "contentionPerCore": 0.114559,
+        "quiet": true
+      },
+      {
+        "at": null,
+        "cores": 6,
+        "loadAvg1m": 0.374955,
+        "contentionPerCore": 0.0624925,
+        "quiet": true
+      }
+    ],
+    "after": {
+      "at": null,
+      "cores": 6,
+      "loadAvg1m": 0.345599,
+      "contentionPerCore": 0.0575998,
+      "quiet": true
+    }
+  },
+  "harness": {
+    "name": "pvec-bench",
+    "version": "0.0.0-synthetic",
+    "commit": "431c72fa01eac861c0da8c8101375b849495e13e",
+    "driver": "tools/report/fixtures/make-history.mjs",
+    "queueJob": "libviprs-gsynth-pvec-layout-baseline",
+    "ticket": null
+  },
+  "fixtures": [
+    {
+      "id": "pvec.layout/architectural-1e5",
+      "digest": "ba566bd50363b14f"
+    },
+    {
+      "id": "pvec.layout/mep-1e5",
+      "digest": "2cd38735b4b3079f"
+    }
+  ],
+  "corpusLockDigest": null,
+  "protocol": {
+    "warmups": 5,
+    "runs": 30,
+    "statistic": "p95"
+  },
+  "rows": [
+    {
+      "metric": "entities_per_s",
+      "kind": "time",
+      "value": 2497250,
+      "unit": "entities/s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "synthetic",
+        "entry": "pvec.layout/architectural-1e5"
+      }
+    },
+    {
+      "metric": "pass_s_p95",
+      "kind": "time",
+      "value": 0.0819547,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "synthetic",
+        "entry": "pvec.layout/architectural-1e5"
+      }
+    },
+    {
+      "metric": "pass_s_p99",
+      "kind": "time",
+      "value": 0.0865262,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "synthetic",
+        "entry": "pvec.layout/architectural-1e5"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 18432010,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "synthetic",
+        "entry": "pvec.layout/architectural-1e5"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 1200,
+      "unit": "ranges",
+      "host": "MERCURY",
+      "cell": {
+        "table": "synthetic",
+        "entry": "pvec.layout/architectural-1e5"
+      }
+    },
+    {
+      "metric": "index_bytes",
+      "kind": "bytes",
+      "value": 409600,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "synthetic",
+        "entry": "pvec.layout/architectural-1e5"
+      }
+    }
+  ],
+  "integrity": {
+    "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "document": "sha256:3669f6642c6712977742773fd0c9e8cdfc2cb006a3b3f1988790b2a9602b2f6e"
+  }
+}
