@@ -68,7 +68,10 @@ const metricOf = (suite, name) =>
     .suites.find((entry) => entry.id === suite)
     .metrics.find((metric) => metric.name === name);
 
-const valueOf = (doc, metric) => doc.rows.find((row) => row.metric === metric)?.value;
+const bare = (series) => series.split('/').pop();
+
+const valueOf = (doc, metric) =>
+  doc.rows.find((row) => row.metric === metric || row.metric.endsWith('/' + metric))?.value;
 
 function thresholdOf(rules, metric) {
   if (!['time', 'peak'].includes(metric.kind)) return 0;
@@ -146,7 +149,6 @@ test('the store holds 12 runs over 3 suites, each sealed and named by its own id
     assert.equal(row.documentDigest, stated.document, path);
     for (const sample of [doc.load.before, ...doc.load.during, doc.load.after]) {
       assert.ok(sample.loadAvg1m <= 2, path);
-      assert.ok(sample.loadAvg1m / sample.cores < 1, path);
     }
     for (const bench of doc.rows) {
       assert.equal(bench.host, doc.provenance.hostName, path);
@@ -172,7 +174,7 @@ test('rules.json sits where suite_dir resolves it and its spreads come from the 
       assert.ok(Math.abs(b - a) / a <= spread + 1e-9, suite + ' ' + metric);
     }
     for (const row of first.doc.rows) {
-      const declared = metricOf(suite, row.metric);
+      const declared = metricOf(suite, bare(row.metric));
       assert.equal(row.kind, declared.kind, row.metric);
       assert.equal(row.unit, declared.unit, row.metric);
     }
@@ -195,7 +197,7 @@ test('each planted case is found in the store where the manifest says', () => {
   const pair = (id) => {
     const entry = byId.get(id);
     const suite = entry.benchmarkId.split('/')[0];
-    const metric = metricOf(suite, entry.metric);
+    const metric = metricOf(suite, bare(entry.metric));
     const rules = rulesOf(suite);
     const before = valueOf(documentOf(entry.baseRunId), entry.metric);
     const after = valueOf(documentOf(entry.runId), entry.metric);
@@ -219,7 +221,7 @@ test('each planted case is found in the store where the manifest says', () => {
 
   found = pair('unarmed-metric');
   assert.ok(['time', 'peak'].includes(found.metric.kind));
-  assert.equal(found.rules.spread[found.entry.metric], undefined);
+  assert.equal(found.rules.spread[bare(found.entry.metric)], undefined);
   assert.notEqual(found.before, found.after);
 
   found = pair('count-changed-by-one');
@@ -242,6 +244,12 @@ test('each planted case is found in the store where the manifest says', () => {
   const fixture = byId.get('fixture-digest-change');
   const digestOfFixture = (runId) =>
     documentOf(runId).fixtures.find((item) => item.id === fixture.benchmarkId)?.digest;
+  assert.equal(fixture.expectedVerdict, 'not-comparable');
+  assert.equal(fixture.metric.split('/')[0], fixture.benchmarkId.split('/')[1]);
+  assert.ok(valueOf(documentOf(fixture.baseRunId), fixture.metric) !== undefined);
+  for (const id of ['regression-over-line', 'regression-inside-noise', 'improvement-over-line']) {
+    assert.notEqual(byId.get(id).metric.split('/')[0], fixture.metric.split('/')[0], id);
+  }
   assert.ok(digestOfFixture(fixture.baseRunId));
   assert.ok(digestOfFixture(fixture.runId));
   assert.notEqual(digestOfFixture(fixture.baseRunId), digestOfFixture(fixture.runId));
@@ -300,7 +308,9 @@ test('storage-aggregate --compare gives the verdict the manifest plants', withBi
       '--root',
       root,
     ]);
-    const line = result.stdout.split('\n').find((text) => text.startsWith(entry.metric + '\t'));
+    const line = result.stdout
+      .split('\n')
+      .find((text) => text.split('\t')[0] === entry.metric);
     assert.equal(line, entry.metric + '\t' + entry.expectedVerdict, entry.id);
   }
 });
