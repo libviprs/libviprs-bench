@@ -15,7 +15,7 @@ const historyDir = join(here, 'fixtures', 'history');
 const archive = join(historyDir, 'archive');
 const suitesFile = join(repo, 'bench', 'suites.json');
 const manifest = JSON.parse(readFileSync(join(historyDir, 'manifest.json'), 'utf8'));
-const goldenSha = 'sha256:a46115f0b123371fe4e100e27adf93ce84ce24d21d0c4d0f100f8c69b7c88942';
+const goldenSha = 'sha256:30ee47f8132a9d6a022dafd3810978c870774d8c6f499da1b9bc1d09051da549';
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const suiteDir = (suite) => suite.replace(/[^A-Za-z0-9]/g, '-');
@@ -97,9 +97,12 @@ test('an exact-direction metric that moved keeps the verdict regressed and is la
 test('times the noise is the delta over the spread, and only for a metric with a spread', () => {
   const c = manifest.cases.find((x) => x.id === 'regression-over-line');
   const rules = readJson(join(archive, suiteDir(c.suite), 'rules.json'));
-  const against = pointOf(benchmarkOf(build(), c.suite, c.metric), c.runId).vsBaselines[c.baseRunId];
+  const benchmark = benchmarkOf(build(), c.suite, c.metric);
+  const against = pointOf(benchmark, c.runId).vsBaselines[c.baseRunId];
+  const before = pointOf(benchmark, c.baseRunId).value;
+  const after = pointOf(benchmark, c.runId).value;
   const spread = rules.spread.viewport_p50_ms;
-  assert.ok(Math.abs(against.timesNoise - against.deltaPct / spread) < 1e-9);
+  assert.equal(against.timesNoise, Number((((after - before) / before) / spread).toFixed(6)) + 0);
   const unarmed = manifest.cases.find((x) => x.id === 'unarmed-metric');
   const none = pointOf(benchmarkOf(build(), unarmed.suite, unarmed.metric), unarmed.runId).vsBaselines[
     unarmed.baseRunId
@@ -479,4 +482,65 @@ test('170 step: the reason a cell was not taken rides on its point', () => {
       assert.equal(found.points[0].reason, null);
     },
   );
+});
+
+const scaledLastRun = (factor) => {
+  let previous = null;
+  return (doc, position, count) => {
+    const row = doc.rows.find((r) => r.metric === layoutMetric);
+    if (position === count - 2) previous = row.value;
+    if (position === count - 1) row.value = previous * factor;
+  };
+};
+
+const lastLayoutPoint = (data) =>
+  layoutBenchmarks(data).find((b) => b.metric === layoutMetric).points.at(-1);
+
+test('170: a change smaller than one part in a million still builds and writes', () => {
+  withStore(scaledLastRun(1 - 7.605083237636036e-7), (data) => {
+    assert.doesNotThrow(() => bytesOf(data));
+    assert.equal(lastLayoutPoint(data).vsPrevious.deltaPct, -0.000001);
+  });
+});
+
+test('170: a change that rounds away reads 0, not -0, and the verdict still comes from the raw values', () => {
+  withStore(scaledLastRun(1 - 1e-9), (data) => {
+    const benchmark = layoutBenchmarks(data).find((b) => b.metric === layoutMetric);
+    const [before, after] = benchmark.points.slice(-2);
+    const against = after.vsPrevious;
+    assert.ok(Object.is(against.deltaPct, 0));
+    assert.ok(Object.is(against.delta, 0));
+    const rules = { ...readJson(join(archive, layoutDir, 'rules.json')), aaQuiet: true };
+    const metric = { name: layoutMetric.split('/')[1], direction: benchmark.direction, kind: benchmark.kind };
+    const raw = { quiet: true, era: 'same' };
+    assert.equal(against.verdict, verdict(rules, metric, { ...before, ...raw }, { ...after, ...raw }));
+  });
+});
+
+test('170: delta, deltaPct, timesNoise and gain carry at most 6 decimals', () => {
+  const data = build();
+  let seen = 0;
+  const check = (against) => {
+    if (!against) return;
+    for (const key of ['delta', 'deltaPct', 'timesNoise', 'gain']) {
+      const v = against[key];
+      if (v === null) continue;
+      seen += 1;
+      assert.ok(Number(v.toFixed(6)) === v, key + ' ' + v);
+    }
+  };
+  for (const suite of data.suites) {
+    for (const benchmark of suite.benchmarks) {
+      for (const point of benchmark.points) {
+        check(point.vsPrevious);
+        for (const against of Object.values(point.vsBaselines)) check(against);
+      }
+    }
+  }
+  assert.ok(seen > 0);
+});
+
+test('170: the real archive builds', () => {
+  const data = buildData({ archive: join(repo, 'archive'), suites: suitesFile });
+  assert.doesNotThrow(() => bytesOf(data));
 });

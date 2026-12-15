@@ -142,8 +142,11 @@ function compare(rules, metric, spread, base, head, baseRunId) {
   const comparable = v !== 'not-taken' && v !== 'not-comparable';
   const before = taken(base);
   const after = taken(head);
-  const delta = comparable ? after - before : null;
-  const deltaPct = comparable && before !== 0 ? delta / before : null;
+  const round = (x) => (x === null ? null : Number(x.toFixed(6)) + 0);
+  const rawDelta = comparable ? after - before : null;
+  const rawPct = comparable && before !== 0 ? rawDelta / before : null;
+  const delta = round(rawDelta);
+  const deltaPct = round(rawPct);
   const timed = isTimed(metric);
   let gain = null;
   if (comparable && metric.direction !== null) {
@@ -154,9 +157,9 @@ function compare(rules, metric, spread, base, head, baseRunId) {
     against: baseRunId,
     delta,
     deltaPct,
-    timesNoise: timed && spread !== undefined && deltaPct !== null ? deltaPct / spread : null,
+    timesNoise: timed && spread !== undefined && rawPct !== null ? round(rawPct / spread) : null,
     threshold: timed && spread !== undefined ? Math.max(rules.adopt.max_regression, rules.adopt.resolve * spread) : timed ? null : 0,
-    gain,
+    gain: round(gain),
     verdict: v,
     label: v === 'regressed' && metric.direction === 'exact' ? 'changed' : v,
   };
