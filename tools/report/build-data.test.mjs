@@ -424,6 +424,21 @@ test('170 B4: a suite with no rules.json is read with no spread, so its timed me
   }
 });
 
+test('170 D1: the verdict takes its kind from the inventory, not from the row', () => {
+  const { root, dir } = storeEdited((doc) => {
+    for (const row of doc.rows) if (row.metric === layoutMetric) row.kind = 'count';
+  });
+  try {
+    rmSync(join(dir, layoutDir, 'rules.json'));
+    const found = layoutBenchmarks(build(dir)).find((b) => b.metric === layoutMetric);
+    assert.equal(found.kind, 'time');
+    assert.equal(found.spread, null);
+    assert.equal(found.points.at(-1).vsPrevious.verdict, 'unarmed');
+  } finally {
+    rmSync(root, { recursive: true });
+  }
+});
+
 test('170 B4: a metric the inventory does not list stays as a benchmark, direction null, verdict unmapped', () => {
   withStore(
     (doc, position) => {
