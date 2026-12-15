@@ -1,0 +1,268 @@
+use std::path::{Path, PathBuf};
+use std::process::{Command, Output};
+
+use serde_json::{Value, json};
+
+fn manifest() -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+}
+
+fn scratch(name: &str) -> PathBuf {
+    let dir = std::env::temp_dir().join(format!("g13-wiring-{}-{name}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).expect("scratch directory");
+    dir
+}
+
+fn rules_json(suite: &str, spread: Value, quiet: bool) -> Value {
+    json!({
+        "schema": "libviprs-bench.rules",
+        "schemaVersion": 1,
+        "suite": suite,
+        "source": "test",
+        "adopt": {"primary_gain": 0.15, "max_regression": 0.05, "resolve": 3.0, "hard": []},
+        "spread": spread,
+        "aaRuns": [],
+        "aaQuiet": quiet
+    })
+}
+
+fn run_doc(host: &str, load: f64, rows: &[(&str, f64)]) -> Value {
+    json!({
+        "family": "bench-run",
+        "suite": "pvec.layout",
+        "provenance": {"hostName": host, "arch": "aarch64"},
+        "load": {
+            "before": {"cores": 4, "loadAvg1m": load},
+            "during": [{"cores": 4, "loadAvg1m": load}],
+            "after": {"cores": 4, "loadAvg1m": load}
+        },
+        "rows": rows
+            .iter()
+            .map(|(metric, value)| json!({"metric": metric, "value": value, "host": host}))
+            .collect::<Vec<_>>()
+    })
+}
+
+fn write(dir: &Path, name: &str, value: &Value) -> PathBuf {
+    let path = dir.join(name);
+    std::fs::write(&path, serde_json::to_string(value).expect("json")).expect("write");
+    path
+}
+
+fn aggregate(args: &[&str]) -> Output {
+    Command::new(env!("CARGO_BIN_EXE_storage-aggregate"))
+        .args(args)
+        .output()
+        .expect("storage-aggregate runs")
+}
+
+struct Compared {
+    code: i32,
+    lines: Vec<String>,
+    stderr: String,
+}
+
+fn compare_in(root: &Path, base: &Value, head: &Value) -> Compared {
+    let base = write(root, "base.json", base);
+    let head = write(root, "head.json", head);
+    let inventory = manifest().join("bench/suites.json");
+    let out = aggregate(&[
+        "--compare",
+        base.to_str().unwrap(),
+        head.to_str().unwrap(),
+        "--root",
+        root.to_str().unwrap(),
+        "--inventory",
+        inventory.to_str().unwrap(),
+    ]);
+    Compared {
+        code: out.status.code().expect("exit code"),
+        lines: String::from_utf8_lossy(&out.stdout)
+            .lines()
+            .map(str::to_string)
+            .collect(),
+        stderr: String::from_utf8_lossy(&out.stderr).to_string(),
+    }
+}
+
+fn root_with_rules(name: &str, spread: Value, quiet: bool) -> PathBuf {
+    let root = scratch(name);
+    let suite = root.join("pvec.layout");
+    std::fs::create_dir_all(&suite).expect("suite dir");
+    write(&suite, "rules.json", &rules_json("pvec.layout", spread, quiet));
+    root
+}
+
+fn verdict_of(compared: &Compared, metric: &str) -> String {
+    compared
+        .lines
+        .iter()
+        .find_map(|line| line.strip_prefix(&format!("{metric}\t")))
+        .unwrap_or_else(|| panic!("no line for {metric} in {:?}", compared.lines))
+        .to_string()
+}
+
+#[test]
+fn a_slower_lower_is_better_metric_reads_regressed_and_the_exit_code_says_so() {
+    let root = root_with_rules("slower", json!({"pass_s_p95": 0.01}), true);
+    let compared = compare_in(
+        &root,
+        &run_doc("MERCURY", 0.2, &[("pass_s_p95", 1.0)]),
+        &run_doc("MERCURY", 0.2, &[("pass_s_p95", 1.2)]),
+    );
+    assert_eq!(verdict_of(&compared, "pass_s_p95"), "regressed");
+    assert_eq!(compared.code, 1);
+}
+
+#[test]
+fn a_faster_higher_is_better_metric_reads_improved_and_exits_clean() {
+    let root = root_with_rules("faster", json!({"entities_per_s": 0.01}), true);
+    let compared = compare_in(
+        &root,
+        &run_doc("MERCURY", 0.2, &[("entities_per_s", 1000.0)]),
+        &run_doc("MERCURY", 0.2, &[("entities_per_s", 1200.0)]),
+    );
+    assert_eq!(verdict_of(&compared, "entities_per_s"), "improved");
+    assert_eq!(compared.code, 0);
+}
+
+#[test]
+fn an_exact_metric_that_moved_reads_regressed_whichever_way_it_moved() {
+    let root = root_with_rules("exact", json!({}), true);
+    for (before, after) in [(1000.0, 1001.0), (1000.0, 999.0)] {
+        let compared = compare_in(
+            &root,
+            &run_doc("NAS", 0.2, &[("bytes_total", before)]),
+            &run_doc("NAS", 0.2, &[("bytes_total", after)]),
+        );
+        assert_eq!(verdict_of(&compared, "bytes_total"), "regressed");
+        assert_eq!(compared.code, 1);
+    }
+}
+
+#[test]
+fn an_exact_metric_that_did_not_move_reads_within_noise() {
+    let root = root_with_rules("exact-same", json!({}), true);
+    let compared = compare_in(
+        &root,
+        &run_doc("NAS", 0.2, &[("ranges_total", 42.0)]),
+        &run_doc("NAS", 0.2, &[("ranges_total", 42.0)]),
+    );
+    assert_eq!(verdict_of(&compared, "ranges_total"), "within-noise");
+    assert_eq!(compared.code, 0);
+}
+
+#[test]
+fn a_time_metric_with_no_spread_in_the_rules_reads_unarmed_and_is_never_defaulted() {
+    let root = root_with_rules("no-spread", json!({"entities_per_s": 0.01}), true);
+    let compared = compare_in(
+        &root,
+        &run_doc("MERCURY", 0.2, &[("pass_s_p99", 1.0)]),
+        &run_doc("MERCURY", 0.2, &[("pass_s_p99", 5.0)]),
+    );
+    assert_eq!(verdict_of(&compared, "pass_s_p99"), "unarmed");
+    assert_eq!(compared.code, 0);
+}
+
+#[test]
+fn a_suite_without_a_rules_file_reads_time_unarmed_and_counts_exact() {
+    let root = scratch("no-rules");
+    let compared = compare_in(
+        &root,
+        &run_doc("MERCURY", 0.2, &[("pass_s_p95", 1.0), ("ranges_total", 10.0)]),
+        &run_doc("MERCURY", 0.2, &[("pass_s_p95", 9.0), ("ranges_total", 11.0)]),
+    );
+    assert_eq!(verdict_of(&compared, "pass_s_p95"), "unarmed");
+    assert_eq!(verdict_of(&compared, "ranges_total"), "regressed");
+}
+
+#[test]
+fn a_loud_run_reads_unarmed_for_time_metrics() {
+    let root = root_with_rules("loud", json!({"pass_s_p95": 0.01}), true);
+    let compared = compare_in(
+        &root,
+        &run_doc("MERCURY", 0.2, &[("pass_s_p95", 1.0)]),
+        &run_doc("MERCURY", 6.0, &[("pass_s_p95", 1.5)]),
+    );
+    assert_eq!(verdict_of(&compared, "pass_s_p95"), "unarmed");
+}
+
+#[test]
+fn runs_from_different_hosts_are_not_comparable() {
+    let root = root_with_rules("hosts", json!({"pass_s_p95": 0.01}), true);
+    let compared = compare_in(
+        &root,
+        &run_doc("MERCURY", 0.2, &[("pass_s_p95", 1.0)]),
+        &run_doc("NAS", 0.2, &[("pass_s_p95", 1.5)]),
+    );
+    assert_eq!(verdict_of(&compared, "pass_s_p95"), "not-comparable");
+}
+
+#[test]
+fn a_metric_one_run_did_not_take_reads_not_taken() {
+    let root = root_with_rules("not-taken", json!({"pass_s_p95": 0.01}), true);
+    let compared = compare_in(
+        &root,
+        &run_doc("MERCURY", 0.2, &[("pass_s_p95", 1.0)]),
+        &run_doc("MERCURY", 0.2, &[("pass_s_p99", 1.5)]),
+    );
+    assert_eq!(verdict_of(&compared, "pass_s_p95"), "not-taken");
+}
+
+#[test]
+fn a_rules_file_for_another_suite_is_refused_naming_the_file() {
+    let root = scratch("wrong-suite");
+    let suite = root.join("pvec.layout");
+    std::fs::create_dir_all(&suite).expect("suite dir");
+    write(&suite, "rules.json", &rules_json("pvec.step", json!({}), true));
+    let compared = compare_in(
+        &root,
+        &run_doc("NAS", 0.2, &[("bytes_total", 1.0)]),
+        &run_doc("NAS", 0.2, &[("bytes_total", 1.0)]),
+    );
+    assert_eq!(compared.code, 2);
+    assert!(compared.stderr.contains("rules.json"), "{}", compared.stderr);
+    assert!(compared.stderr.contains("pvec.step"), "{}", compared.stderr);
+}
+
+#[test]
+fn a_rules_file_that_does_not_parse_is_refused_naming_the_file() {
+    let root = scratch("garbage");
+    let suite = root.join("pvec.layout");
+    std::fs::create_dir_all(&suite).expect("suite dir");
+    std::fs::write(suite.join("rules.json"), "{ not json").expect("write");
+    let compared = compare_in(
+        &root,
+        &run_doc("NAS", 0.2, &[("bytes_total", 1.0)]),
+        &run_doc("NAS", 0.2, &[("bytes_total", 1.0)]),
+    );
+    assert_eq!(compared.code, 2);
+    assert!(compared.stderr.contains("rules.json"), "{}", compared.stderr);
+}
+
+#[test]
+fn the_armed_lines_of_the_committed_pvec_layout_rules_are_printed_per_metric() {
+    let root = manifest().join("archive");
+    let inventory = manifest().join("bench/suites.json");
+    let out = aggregate(&[
+        "--armed",
+        "pvec.layout",
+        "--root",
+        root.to_str().unwrap(),
+        "--inventory",
+        inventory.to_str().unwrap(),
+    ]);
+    assert_eq!(out.status.code(), Some(0));
+    let text = String::from_utf8_lossy(&out.stdout).to_string();
+    let lines: Vec<&str> = text.lines().collect();
+    assert!(
+        lines.contains(&"bytes_total\t5%:armed\t15%:armed"),
+        "{lines:?}"
+    );
+    assert!(
+        lines.contains(&"pass_s_p95\t5%:unarmed\t15%:unarmed"),
+        "{lines:?}"
+    );
+    assert_eq!(lines.len(), 6, "{lines:?}");
+}
