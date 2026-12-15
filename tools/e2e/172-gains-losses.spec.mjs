@@ -10,7 +10,6 @@ import { laterRunId, withLaterRun } from '../report/fixtures/later-run.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const reportDir = join(here, '..', 'report');
-const refusedFile = join(reportDir, 'fixtures', 'refused-runs.json');
 const OUT = process.env.E2E_OUT || './test-results';
 
 const primaryGain = 'pvec.layout/architectural-1e5/pass_s_p95';
@@ -26,7 +25,7 @@ const built = (() => {
   const out = {};
   for (const [name, value] of [['plain', data], ['later', later]]) {
     writeFileSync(join(dir, 'data-' + name + '.json'), canonicalJson(value));
-    buildReport({ data: join(dir, 'data-' + name + '.json'), refused: refusedFile, out: join(dir, name, 'index.html') });
+    buildReport({ data: join(dir, 'data-' + name + '.json'), out: join(dir, name, 'index.html') });
     out[name] = pathToFileURL(join(dir, name, 'index.html')).href;
   }
   out.laterSuite = later.suites.find((s) => s.id === 'pvec.layout');

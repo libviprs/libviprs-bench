@@ -16,7 +16,7 @@ const pageUrl = (() => {
   const dir = mkdtempSync(join(tmpdir(), 'g25-e2e-'));
   const data = buildData({ archive: join(reportDir, 'fixtures', 'history', 'archive'), suites: join(here, '..', '..', 'bench', 'suites.json') });
   writeFileSync(join(dir, 'data.json'), canonicalJson(data));
-  buildReport({ data: join(dir, 'data.json'), refused: join(reportDir, 'fixtures', 'refused-runs.json'), out: join(dir, 'index.html') });
+  buildReport({ data: join(dir, 'data.json'), out: join(dir, 'index.html') });
   return pathToFileURL(join(dir, 'index.html')).href;
 })();
 

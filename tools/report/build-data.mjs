@@ -148,7 +148,20 @@ function loadSuite(archive, suiteDirName, inventory) {
   const rules = existsSync(rulesPath) ? readJson(rulesPath) : { ...rulesWithoutFile, suite: runs[0].doc.suite };
   const suite = inventory.suites.find((s) => s.id === rules.suite);
   if (!suite) throw new Error(rules.suite + ' is not in the suite inventory');
-  return { rules, runs, suite };
+  const refusedPath = join(dir, 'refused.json');
+  const refused = (existsSync(refusedPath) ? readJson(refusedPath).refused : [])
+    .map((item) => {
+      const source = item.source ?? {};
+      return {
+        id: item.runId ?? source.path + (source.line === undefined ? '' : ':' + source.line),
+        startedAt: item.startedAt ?? source.committedAt ?? '',
+        hostName: item.hostName ?? '',
+        class: item.class,
+        reason: item.reason,
+      };
+    })
+    .sort((a, b) => (a.id === b.id ? 0 : a.id < b.id ? -1 : 1));
+  return { rules, runs, suite, refused };
 }
 
 function compare(rules, metric, spread, base, head, baseRunId) {
@@ -181,7 +194,7 @@ function compare(rules, metric, spread, base, head, baseRunId) {
 
 const byGain = (a, b) => (b.gain === a.gain ? a.benchmarkId.localeCompare(b.benchmarkId) : b.gain - a.gain);
 
-function buildSuite({ rules, runs, suite }, entries) {
+function buildSuite({ rules, runs, suite, refused }, entries) {
   const known = new Map(suite.metrics.map((m) => [m.name, m]));
   const baselineIds = runs.filter((r) => r.entry.role === 'baseline').map((r) => r.entry.runId);
   const rowsOf = runs.map(({ doc }) => rowsByKey(doc, entries));
@@ -237,6 +250,7 @@ function buildSuite({ rules, runs, suite }, entries) {
       id: suite.id + '/' + key,
       metric: first.metric,
       cell: first.cell === undefined ? null : first.cell,
+      arm: first.cell !== null && typeof first.cell === 'object' && typeof first.cell.arm === 'string' ? first.cell.arm : null,
       fixture: fixtureName ? suite.id + '/' + fixtureName : null,
       unit: inventoryMetric ? inventoryMetric.unit : first.unit ?? null,
       direction: metric.direction,
@@ -293,7 +307,7 @@ function buildSuite({ rules, runs, suite }, entries) {
       rankings: { previous: rank((point) => point.vsPrevious), baselines },
     };
   });
-  return { id: suite.id, baselines: baselineIds, runs: runRecords, benchmarks };
+  return { id: suite.id, baselines: baselineIds, runs: runRecords, benchmarks, refused };
 }
 
 export function buildData({ archive, suites, metricMap }) {

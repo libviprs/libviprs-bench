@@ -9,7 +9,6 @@ import { buildReport } from '../report/build-report.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const reportDir = join(here, '..', 'report');
-const refusedFile = join(reportDir, 'fixtures', 'refused-runs.json');
 const OUT = process.env.E2E_OUT || './test-results';
 
 const stepCold = 'pvec.step/cold-open/cold_open_ms';
@@ -42,7 +41,7 @@ const built = (() => {
   const long = join(dir, 'long');
   for (const [d, value] of [[plain, data], [long, twelveRuns(data)]]) {
     writeFileSync(join(dir, 'data-' + (d === plain ? 'plain' : 'long') + '.json'), canonicalJson(value));
-    buildReport({ data: join(dir, 'data-' + (d === plain ? 'plain' : 'long') + '.json'), refused: refusedFile, out: join(d, 'index.html') });
+    buildReport({ data: join(dir, 'data-' + (d === plain ? 'plain' : 'long') + '.json'), out: join(d, 'index.html') });
   }
   return { plain: pathToFileURL(join(plain, 'index.html')).href, long: pathToFileURL(join(long, 'index.html')).href };
 })();
