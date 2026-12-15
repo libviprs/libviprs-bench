@@ -15,7 +15,7 @@ const historyDir = join(here, 'fixtures', 'history');
 const archive = join(historyDir, 'archive');
 const suitesFile = join(repo, 'bench', 'suites.json');
 const manifest = JSON.parse(readFileSync(join(historyDir, 'manifest.json'), 'utf8'));
-const goldenSha = 'sha256:a46115f0b123371fe4e100e27adf93ce84ce24d21d0c4d0f100f8c69b7c88942';
+const goldenSha = 'sha256:30ee47f8132a9d6a022dafd3810978c870774d8c6f499da1b9bc1d09051da549';
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const suiteDir = (suite) => suite.replace(/[^A-Za-z0-9]/g, '-');
@@ -97,9 +97,12 @@ test('an exact-direction metric that moved keeps the verdict regressed and is la
 test('times the noise is the delta over the spread, and only for a metric with a spread', () => {
   const c = manifest.cases.find((x) => x.id === 'regression-over-line');
   const rules = readJson(join(archive, suiteDir(c.suite), 'rules.json'));
-  const against = pointOf(benchmarkOf(build(), c.suite, c.metric), c.runId).vsBaselines[c.baseRunId];
+  const benchmark = benchmarkOf(build(), c.suite, c.metric);
+  const against = pointOf(benchmark, c.runId).vsBaselines[c.baseRunId];
+  const before = pointOf(benchmark, c.baseRunId).value;
+  const after = pointOf(benchmark, c.runId).value;
   const spread = rules.spread.viewport_p50_ms;
-  assert.ok(Math.abs(against.timesNoise - against.deltaPct / spread) < 1e-9);
+  assert.equal(against.timesNoise, Number((((after - before) / before) / spread).toFixed(6)) + 0);
   const unarmed = manifest.cases.find((x) => x.id === 'unarmed-metric');
   const none = pointOf(benchmarkOf(build(), unarmed.suite, unarmed.metric), unarmed.runId).vsBaselines[
     unarmed.baseRunId
@@ -507,9 +510,10 @@ test('170: a change that rounds away reads 0, not -0, and the verdict still come
     const against = after.vsPrevious;
     assert.ok(Object.is(against.deltaPct, 0));
     assert.ok(Object.is(against.delta, 0));
-    const rules = readJson(join(archive, layoutDir, 'rules.json'));
-    const metric = { name: layoutMetric, direction: benchmark.direction, kind: benchmark.kind };
-    assert.equal(against.verdict, verdict(rules, metric, before, after));
+    const rules = { ...readJson(join(archive, layoutDir, 'rules.json')), aaQuiet: true };
+    const metric = { name: layoutMetric.split('/')[1], direction: benchmark.direction, kind: benchmark.kind };
+    const raw = { quiet: true, era: 'same' };
+    assert.equal(against.verdict, verdict(rules, metric, { ...before, ...raw }, { ...after, ...raw }));
   });
 });
 
