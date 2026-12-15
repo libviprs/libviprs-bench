@@ -93,7 +93,7 @@ IMAGE=viprs-writer:$NAME
 BUILDER=viprs-writer-build-$NAME
 
 mars() { "${SSH[@]}" "$@"; }
-util() { # util <host:container mounts...> -- <command...>
+util() {
   local mounts=""
   while [ "$1" != "--" ]; do mounts="$mounts -v $1"; shift; done; shift
   mars "$DOCKER run --rm --platform linux/amd64$mounts alpine:3.20 $*"
@@ -113,7 +113,7 @@ cleanup() {
 }
 $KEEP || $PLAN || trap cleanup EXIT
 
-fetch_rev() { # fetch_rev <repo> <rev> <dest> <remote-url-to-record>
+fetch_rev() {
   mkdir -p "$3"
   git -C "$3" init -q
   if [ -d "$1" ]; then
