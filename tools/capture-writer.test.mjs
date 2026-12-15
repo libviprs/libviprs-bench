@@ -123,7 +123,7 @@ test('--plan walks the image build and finds both clones with their history', ()
   assert.ok(!/ssh|nobody@host/.test(run.stdout + run.stderr), 'a plan touches no host');
 });
 
-test('--plan refuses a clone without its .git', () => {
+test('--plan fails when a clone cannot be fetched', () => {
   const core = cloneWithHistory('core');
   const run = spawnSync(
     'bash',

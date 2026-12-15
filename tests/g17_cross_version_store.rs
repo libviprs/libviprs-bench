@@ -3,7 +3,12 @@ use std::path::{Path, PathBuf};
 use libviprs_bench::cross_version_store::read;
 use serde_json::{Value, json};
 
-fn document(started: &str, versions: [&str; 3], wall: [f64; 3], gdal_version: Option<&str>) -> Value {
+fn document(
+    started: &str,
+    versions: [&str; 3],
+    wall: [f64; 3],
+    gdal_version: Option<&str>,
+) -> Value {
     let names = ["pvec", "pmtiles", "gdal-cog"];
     let mut libraries = serde_json::Map::new();
     let mut samples = Vec::new();
@@ -40,7 +45,11 @@ fn store(name: &str, docs: &[(&str, Value, bool)]) -> PathBuf {
             index.push(json!({"runId": file.trim_end_matches(".json"), "startedAt": doc["startedAt"], "file": file}));
         }
     }
-    std::fs::write(dir.join("index.json"), serde_json::to_string(&index).expect("json")).expect("index");
+    std::fs::write(
+        dir.join("index.json"),
+        serde_json::to_string(&index).expect("json"),
+    )
+    .expect("index");
     dir
 }
 
@@ -48,12 +57,22 @@ fn release_and_latest() -> Vec<(&'static str, Value, bool)> {
     vec![
         (
             "a.json",
-            document("2026-10-24T06:26:24Z", ["0.6.0", "0.6.0", "0.6.0"], [100.0, 200.0, 300.0], Some("GDAL 3.6.2")),
+            document(
+                "2026-10-24T06:26:24Z",
+                ["0.6.0", "0.6.0", "0.6.0"],
+                [100.0, 200.0, 300.0],
+                Some("GDAL 3.6.2"),
+            ),
             true,
         ),
         (
             "b.json",
-            document("2026-10-31T18:54:44Z", ["0.6.1", "0.6.1", "0.6.1"], [111.0, 222.0, 333.0], Some("GDAL 3.8.4, released 2024/01/04")),
+            document(
+                "2026-10-31T18:54:44Z",
+                ["0.6.1", "0.6.1", "0.6.1"],
+                [111.0, 222.0, 333.0],
+                Some("GDAL 3.8.4, released 2024/01/04"),
+            ),
             true,
         ),
     ]
@@ -86,7 +105,10 @@ fn the_pvec_row_sits_next_to_the_previous_releases_pmtiles_row_and_the_gdal_row(
 fn the_gdal_row_carries_the_version_of_the_tool_that_ran() {
     let dir = store("gdal", &release_and_latest());
     let rows = read(&dir).expect("rows");
-    assert_eq!(rows[2].tool_version.as_deref(), Some("GDAL 3.8.4, released 2024/01/04"));
+    assert_eq!(
+        rows[2].tool_version.as_deref(),
+        Some("GDAL 3.8.4, released 2024/01/04")
+    );
     assert_eq!(rows[0].tool_version, None);
     assert_eq!(rows[1].tool_version, None);
     gone(&dir);
@@ -114,7 +136,12 @@ fn a_store_with_no_earlier_release_says_so_instead_of_picking_the_same_one() {
 #[test]
 fn a_gdal_row_without_its_tool_version_is_refused_not_left_blank() {
     let mut docs = release_and_latest();
-    docs[1].1 = document("2026-10-31T18:54:44Z", ["0.6.1", "0.6.1", "0.6.1"], [111.0, 222.0, 333.0], None);
+    docs[1].1 = document(
+        "2026-10-31T18:54:44Z",
+        ["0.6.1", "0.6.1", "0.6.1"],
+        [111.0, 222.0, 333.0],
+        None,
+    );
     let dir = store("no-gdal", &docs);
     let err = read(&dir).expect_err("the pinned version is part of the row");
     assert!(err.contains("gdal-cog") && err.contains("version"), "{err}");
@@ -126,7 +153,12 @@ fn only_documents_the_index_lists_are_read() {
     let mut docs = release_and_latest();
     docs.push((
         "c.json",
-        document("2026-11-30T00:00:00Z", ["0.7.0", "0.7.0", "0.7.0"], [1.0, 2.0, 3.0], Some("GDAL 9")),
+        document(
+            "2026-11-30T00:00:00Z",
+            ["0.7.0", "0.7.0", "0.7.0"],
+            [1.0, 2.0, 3.0],
+            Some("GDAL 9"),
+        ),
         false,
     ));
     let dir = store("unlisted", &docs);

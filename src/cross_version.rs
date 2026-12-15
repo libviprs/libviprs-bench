@@ -1,29 +1,3 @@
-//! Cross-version benchmark report.
-//!
-//! Loads `report/benchmark_history.json` (the cumulative
-//! `BenchmarkSnapshot` log written by the `report` binary) and uses
-//! polars to produce per-(size × engine × concurrency) views across
-//! every version on record:
-//!
-//!   * `report/cross_version_metrics.csv` — flat long-form CSV with
-//!     one row per (version, size, engine, concurrency) and the full
-//!     metric set as columns. Useful as a stable join key for any
-//!     external dashboard.
-//!   * `report/cross_version_report.md` — markdown tables grouped by
-//!     `(width × height × concurrency)`, with engines as rows and
-//!     versions as columns. Each cell shows the metric value plus the
-//!     percentage delta vs the previous version, so regressions /
-//!     improvements stand out at a glance.
-//!
-//! The full polars stack is feature-gated (`--features polars`) so the
-//! everyday bench builds stay light. Run:
-//!
-//!   cargo run --release --features polars --bin cross_version
-//!
-//! The binary is a no-op if the history file has fewer than two
-//! versions — there's nothing to compare against until you've run
-//! `report` on more than one libviprs version.
-
 use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
@@ -34,9 +8,35 @@ use libviprs_bench::{BenchmarkSnapshot, RunMetrics};
 use polars::prelude::*;
 
 fn main() {
-    // History is per-family now (issue #64): one file per family, because a
-    // trend across two engine sets is not a trend. `--family <name>` picks
-    // which one to analyse; it defaults to the libviprs-only one.
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.first().map(String::as_str) == Some("--store") {
+        let Some(dir) = args.get(1) else {
+            eprintln!("--store wants an archive suite directory, such as archive/storage");
+            std::process::exit(2);
+        };
+        let rows = libviprs_bench::cross_version_store::read(Path::new(dir)).unwrap_or_else(|e| {
+            eprintln!("error: {e}");
+            std::process::exit(1);
+        });
+        println!(
+            "| row | version | commit | arch | wall ms | peak RSS bytes | output bytes | tool version |"
+        );
+        println!("|---|---|---|---|---|---|---|---|");
+        for r in &rows {
+            println!(
+                "| {} | {} | {} | {} | {:.2} | {:.0} | {:.0} | {} |",
+                r.label,
+                r.version,
+                &r.commit[..r.commit.len().min(8)],
+                r.arch,
+                r.wall_ms,
+                r.peak_rss_bytes,
+                r.output_bytes,
+                r.tool_version.as_deref().unwrap_or("")
+            );
+        }
+        return;
+    }
     let family = parse_family();
     let report_dir = family.report_dir(&Path::new(env!("CARGO_MANIFEST_DIR")).join("report"));
     let history_path = report_dir.join("benchmark_history.json");
@@ -55,11 +55,6 @@ fn main() {
         std::process::exit(1);
     }
 
-    // Flag any snapshot whose measured libvips diverged from the oracle it was
-    // pinned to build (issue #33). `fingerprint()` already sorts such a run
-    // into its own measured-version column, but call the mismatch out by name
-    // so a reader knows that column is an artifact of a mispinned build, not a
-    // real libvips under test.
     for snap in &history {
         if let OracleMatch::Mismatch { measured, pinned } = snap.provenance.libvips_oracle_match() {
             eprintln!(
@@ -74,10 +69,6 @@ fn main() {
     let mut df = build_dataframe(&history)
         .unwrap_or_else(|e| panic!("failed to assemble cross-version frame: {e}"));
 
-    // Stable ordering: by (size, engine, concurrency, version_key). The
-    // version axis is keyed by `version@short_sha` so two builds of the same
-    // version don't collapse, and the human-facing column order is set
-    // separately by semver/timestamp (below), not this lexicographic sort.
     df.sort_in_place(
         ["width", "height", "engine", "concurrency", "version_key"],
         SortMultipleOptions::default(),
@@ -87,9 +78,6 @@ fn main() {
     let csv_path = report_dir.join("cross_version_metrics.csv");
     write_csv(&mut df, &csv_path);
 
-    // Release axis ordered by (semver, timestamp) rather than lexicographically,
-    // so `0.9.0` precedes `0.10.0` and re-measured versions order by time
-    // (issue #19).
     let versions = ordered_version_keys(&history);
     let md_path = report_dir.join("cross_version_report.md");
     write_markdown_report(&df, &versions, &md_path);
@@ -111,16 +99,12 @@ fn load_history(path: &Path) -> Result<Vec<BenchmarkSnapshot>, String> {
         fs::read_to_string(path).map_err(|e| format!("couldn't read {}: {e}", path.display()))?;
     let mut history: Vec<BenchmarkSnapshot> = serde_json::from_str(&raw)
         .map_err(|e| format!("couldn't parse {}: {e}", path.display()))?;
-    // Same forward-migration the report binary applies: normalize legacy
-    // labels and map old field names so a mixed-schema history file loads.
     for snap in &mut history {
         libviprs_bench::migrate_snapshot(snap);
     }
     Ok(history)
 }
 
-/// Flatten the snapshot list into a long-form polars DataFrame. One
-/// row per `(snapshot, run)` pair so polars can group by any axis.
 fn build_dataframe(history: &[BenchmarkSnapshot]) -> PolarsResult<DataFrame> {
     let total: usize = history.iter().map(|s| s.runs.len()).sum();
 
@@ -207,10 +191,6 @@ fn write_csv(df: &mut DataFrame, path: &PathBuf) {
         .expect("write csv");
 }
 
-/// Write a markdown report grouped by `(width × height × concurrency)`,
-/// engines as rows, versions as columns. Each cell carries the metric
-/// value plus the percentage change vs the previous (chronological)
-/// version so a regression is obvious on a glance.
 fn write_markdown_report(df: &DataFrame, versions: &[String], path: &PathBuf) {
     let mut out = String::new();
     out.push_str("# Cross-version benchmark report\n\n");
@@ -227,9 +207,6 @@ fn write_markdown_report(df: &DataFrame, versions: &[String], path: &PathBuf) {
          environment (not comparable — see the fingerprint).\n\n",
     );
 
-    // The size axis is derived from the frame; the version (column) axis is
-    // supplied pre-ordered by (semver, timestamp) so releases read in release
-    // order rather than lexicographically.
     let sizes = unique_size_concurrency_combos(df);
 
     if versions.len() < 2 {
@@ -279,7 +256,6 @@ fn write_markdown_report(df: &DataFrame, versions: &[String], path: &PathBuf) {
 }
 
 fn unique_size_concurrency_combos(df: &DataFrame) -> Vec<(u32, u32, u32)> {
-    // Use lazy + group_by to get distinct triples, then materialise.
     let lf = df
         .clone()
         .lazy()
@@ -306,8 +282,6 @@ fn unique_string_column(df: &DataFrame, name: &str) -> Vec<String> {
     chunked.into_iter().flatten().map(String::from).collect()
 }
 
-/// Render one metric as a markdown table for a fixed (w, h, c). Rows
-/// are engines; columns are versions; cells are `value (Δ%)`.
 #[allow(clippy::too_many_arguments)]
 fn render_metric_table(
     df: &DataFrame,
@@ -319,8 +293,6 @@ fn render_metric_table(
     versions: &[String],
     higher_is_better: bool,
 ) -> String {
-    // Filter to the (w, h, c) slice; keep the metric, CI, fingerprint, and
-    // grouping cols. The version axis is keyed by `version@short_sha`.
     let mut cols = vec![
         col("engine"),
         col("version_key"),
@@ -346,7 +318,6 @@ fn render_metric_table(
     let engines = unique_string_column(&filtered, "engine");
 
     let mut out = String::new();
-    // Header
     out.push_str("| Engine ");
     for v in versions {
         out.push_str(&format!("| {v} "));
@@ -360,10 +331,6 @@ fn render_metric_table(
 
     for engine in &engines {
         out.push_str(&format!("| {engine} "));
-        // Track the previous version's value, CI, and environment so a
-        // delta is only a *regression call* when the change clears both
-        // versions' confidence intervals AND was measured in the same
-        // environment (issues #155, #159).
         let mut prev: Option<(f64, f64, String)> = None;
         for v in versions {
             let cell = lookup_row(&filtered, engine, v, metric_col, ci_col);
@@ -376,12 +343,10 @@ fn render_metric_table(
                             let abs_delta = (value - p).abs();
                             let ci_sum = ci + prev_ci;
                             let arrow = if prev_fp != &fp {
-                                // Cross-environment: not apples-to-apples.
                                 " (env≠)"
                             } else if d.abs() < 0.05 {
                                 ""
                             } else if ci_sum > 0.0 && abs_delta <= ci_sum {
-                                // Within combined CI — statistically a tie.
                                 " ≈"
                             } else if (d > 0.0) == higher_is_better {
                                 " ✅"
@@ -403,15 +368,6 @@ fn render_metric_table(
     out
 }
 
-/// Look up (metric value, CI half-width, environment fingerprint) for one
-/// (engine, version_key) cell. CI is 0 when the metric has no CI column.
-///
-/// If a `version_key` collides — the same `version@short_sha` benchmarked in two
-/// separate snapshots, e.g. HEAD re-run with no new commit — this keeps the
-/// first matching row (`get(0)`) and the other measurement does not inform the
-/// cell. Distinct commits already get distinct keys via the `@short_sha`
-/// suffix, so a collision only happens for genuine re-runs of the identical
-/// build.
 fn lookup_row(
     df: &DataFrame,
     engine: &str,
@@ -451,14 +407,9 @@ fn lookup_row(
     Some((value, ci, fp))
 }
 
-// Suppress an unused import warning when both items get used inside a
-// helper that inlines them.
 #[allow(dead_code)]
 fn _ensure_uses(_: &RunMetrics) {}
 
-/// Read `--family <name>`, defaulting to the libviprs-only family. An unknown
-/// or unbuildable family is refused with the same message every other binary
-/// gives, rather than analysed as the default.
 fn parse_family() -> libviprs_bench::family::Family {
     let mut args = std::env::args().skip(1);
     let mut family = libviprs_bench::family::DEFAULT_FAMILY;
@@ -476,7 +427,9 @@ fn parse_family() -> libviprs_bench::family::Family {
             }
             other => {
                 eprintln!("Unknown argument: {other}");
-                eprintln!("usage: cross_version [--family <engines|storage|vips>]");
+                eprintln!(
+                    "usage: cross_version [--family <engines|storage|vips>] | --store <archive suite dir>"
+                );
                 std::process::exit(2);
             }
         }

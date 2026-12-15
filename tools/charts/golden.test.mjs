@@ -242,7 +242,7 @@ test('render.mjs main() renders the well-shaped golden without tripping the gate
   assert.ok(existsSync(join(dir, 'chart_tracked_memory.svg')), 'the sixth grouped-bar chart is written');
 });
 
-const STORE_CHARTS_SHA256 = '0000000000000000000000000000000000000000000000000000000000000000';
+const STORE_CHARTS_SHA256 = 'd50cbb69c09c73f5020502a89483ed907dc9fc17cc3db600af3fe03f47746c88';
 
 test('the charts regenerated from the committed store hash to the pinned sha', async () => {
   const { chartsFromArchive } = await import('./storage-charts.mjs');
