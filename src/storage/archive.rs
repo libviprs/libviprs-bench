@@ -974,7 +974,7 @@ pub fn archive_text(text: &str, root: &Path) -> Result<ArchiveEntry, ArchiveErro
 
 pub fn record_refusal(
     doc: &Value,
-    dir: &Path,
+    archive_root: &Path,
     refusals: &[Refusal],
 ) -> Result<Option<PathBuf>, ArchiveError> {
     let Ok(id) = run_id(doc) else {
@@ -996,6 +996,10 @@ pub fn record_refusal(
         "codes": codes,
     });
 
+    let dir = suite_dir(
+        archive_root,
+        non_empty_str(doc, "suite").unwrap_or("unknown"),
+    );
     let path = dir.join("refused.json");
     let mut file = match std::fs::read_to_string(&path) {
         Ok(text) => serde_json::from_str::<Value>(&text).map_err(|e| ArchiveError::Rules {
@@ -1027,14 +1031,16 @@ pub fn record_refusal(
                 .unwrap_or_else(|| {
                     format!(
                         "~{}",
-                        v.pointer("/source/path").and_then(Value::as_str).unwrap_or("")
+                        v.pointer("/source/path")
+                            .and_then(Value::as_str)
+                            .unwrap_or("")
                     )
                 })
         };
         key(a).cmp(&key(b))
     });
 
-    std::fs::create_dir_all(dir)?;
+    std::fs::create_dir_all(&dir)?;
     let body = serde_json::to_string_pretty(&file)
         .map_err(|e| ArchiveError::Io(std::io::Error::other(e)))?;
     write_atomically(&path, &format!("{body}\n"))?;
