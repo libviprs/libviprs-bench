@@ -1,4 +1,4 @@
-export const laterRunId = (suite) => suite.runs.at(-1).runId + '-later';
+export const laterRunId = (suite) => suite.runs.find((run) => run.runId.endsWith('-later')).runId;
 
 const comparison = (base, against, over) => ({ ...structuredClone(base), against, ...over });
 
@@ -18,7 +18,7 @@ export function withLaterRun(data) {
   for (const suite of copy.suites.filter((s) => s.id !== 'pvec.progressive')) {
     const last = suite.runs.at(-1);
     const baselineId = suite.baselines[0];
-    const id = laterRunId(suite);
+    const id = last.runId + '-later';
     suite.runs.push({ ...structuredClone(last), runId: id, role: 'candidate', startedAt: '2026-12-14T06:00:00Z' });
     for (const benchmark of suite.benchmarks) {
       const tail = benchmark.points.at(-1);

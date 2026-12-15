@@ -1,6 +1,7 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { rankCss, rankScript, rankSection } from './ranking.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const theme = JSON.parse(readFileSync(join(here, 'theme.json'), 'utf8'));
@@ -68,6 +69,7 @@ const css = [
   'th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--report-border);overflow-wrap:anywhere;vertical-align:top}',
   '.report-table-wrap{overflow-x:auto}',
   '.report-refused td{color:var(--report-unarmed)}',
+  rankCss,
 ].join('\n');
 
 const niceStep = (range) => {
@@ -225,7 +227,7 @@ function card(suite, benchmark, benchmarks) {
   const lastPoint = benchmark.points[lastIndex];
   const direction = { lower: 'lower is better', higher: 'higher is better', exact: 'any change is a change' }[benchmark.direction];
   return (
-    '<article class="report-card" data-benchmark="' + esc(benchmark.id) + '" data-suite="' + esc(suite.id) + '" data-fixture="' + esc(benchmark.fixture ?? '') + '" data-kind="' + esc(benchmark.kind) + '" data-verdict="' + esc(lastPoint.vsPrevious ? lastPoint.vsPrevious.verdict : 'none') + '">' +
+    '<article class="report-card" id="card-' + esc(benchmark.id) + '" data-benchmark="' + esc(benchmark.id) + '" data-suite="' + esc(suite.id) + '" data-fixture="' + esc(benchmark.fixture ?? '') + '" data-kind="' + esc(benchmark.kind) + '" data-verdict="' + esc(lastPoint.vsPrevious ? lastPoint.vsPrevious.verdict : 'none') + '">' +
     '<h3>' + esc(name) + '</h3>' +
     '<p class="report-sub">' + esc((benchmark.fixture ?? 'no fixture') + ' · ' + benchmark.unit + ' · ' + direction + ' · ' + n + (n === 1 ? ' run' : ' runs')) + '</p>' +
     '<div class="report-chips-row">' + chips + '<span class="report-chip report-chip--none" data-fallback hidden>no comparison for this selection</span></div>' +
@@ -367,6 +369,7 @@ export function renderReport({ dataText, refused }) {
     '<p>Every benchmark in the store, one card per fixture and metric, one point per archived run. A card says regressed or improved only when the move crosses the line that metric armed in the noise rules, in the direction that metric counts as worse. An unarmed metric shows its delta and no flag.</p>' +
     '<p>Each chip compares the latest run with the previous run in the same era, or with a baseline you pick. The dashed rule marks an era change, the diamond a baseline run, the green band the armed line around the previous value.</p></header>' +
     '<dl class="report-meta">' + meta.map(([k, v]) => '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>').join('') + '</dl>' +
+    rankSection(data) +
     '<div class="report-shell">' +
     groups.map(([g, values]) => '<div class="report-group" role="group" aria-label="' + esc(g) + '"><span class="report-group-name">' + esc(g) + '</span>' + values.map((v) => '<button type="button" class="report-filter" data-group="' + g + '" data-value="' + esc(v) + '" aria-pressed="false">' + esc(v) + '</button>').join('') + '</div>').join('') +
     '<label class="report-group"><span class="report-group-name">run</span><select id="report-run"><option value="">latest in each suite</option>' + runOptions + '</select></label>' +
@@ -375,7 +378,7 @@ export function renderReport({ dataText, refused }) {
     '<ul class="report-legend">' + verdictKeys.map((k) => '<li><span class="report-key report-key--' + k + '">' + esc(WORDS[k]) + '</span> ' + esc(verdictMeaning[k]) + '</li>').join('') + '</ul>' +
     suites +
     '<h2>Runs</h2><div class="report-table-wrap"><table class="report-runs"><thead><tr>' + header.map((h) => '<th scope="col">' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
-    '</main><script type="application/json" id="report-data">' + dataText.replaceAll('</', '<\\/') + '</script><script>' + script + '</script></body></html>\n'
+    '</main><script type="application/json" id="report-data">' + dataText.replaceAll('</', '<\\/') + '</script><script>' + script + '</script><script>' + rankScript + '</script></body></html>\n'
   );
 }
 
