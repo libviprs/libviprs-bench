@@ -1,9 +1,0 @@
-[
-  {
-    "runId": "20261212T083000Z-f6b0ce086d87fd6f205d5a2b174f7b482dba399a-bfcc045d",
-    "suite": "pvec.progressive",
-    "startedAt": "2026-12-12T08:30:00Z",
-    "hostName": "HIGARA",
-    "reason": "time-host: a timing row came from a host that is not MERCURY"
-  }
-]

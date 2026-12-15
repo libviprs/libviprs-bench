@@ -58,6 +58,8 @@ const css = [
   '.report-tick{fill:var(--report-muted);font-size:11px}',
   '.report-line{fill:none;stroke:var(--report-series1);stroke-width:2}',
   '.report-line--p95{stroke:var(--report-series3);stroke-dasharray:5 3}',
+  '.report-line--arm{stroke:var(--report-series2);stroke-dasharray:1 4;stroke-linecap:round}',
+  '.report-arms{margin:4px 0 0;font-size:13px;color:var(--report-muted)}',
   '.report-point{fill:var(--report-series1);stroke:var(--report-card);stroke-width:1.5;cursor:pointer}',
   '.report-point--regressed{fill:var(--report-regressed)}',
   '.report-point--improved{fill:var(--report-improved)}',
@@ -115,7 +117,7 @@ const chipOf = (comparison, attrs) => {
 
 const emptyChip = (text, attrs) => '<span class="report-chip report-chip--none" ' + attrs + '>' + esc(text) + '</span>';
 
-function chart(suite, benchmark, sibling) {
+function chart(suite, benchmark, sibling, peers) {
   const W = 480;
   const H = 210;
   const left = 58;
@@ -124,7 +126,7 @@ function chart(suite, benchmark, sibling) {
   const bottom = 30;
   const n = benchmark.points.length;
   const values = benchmark.points.map((p) => p.value).filter(taken);
-  const sideValues = sibling ? sibling.points.map((p) => p.value).filter(taken) : [];
+  const sideValues = [sibling, ...peers].filter(Boolean).flatMap((s) => s.points.map((p) => p.value).filter(taken));
   const all = [...values, ...sideValues];
   let lo = Math.min(...all);
   let hi = Math.max(...all);
@@ -180,6 +182,7 @@ function chart(suite, benchmark, sibling) {
     return out.filter((s) => s.length > 1);
   };
   if (sibling) for (const s of segments(sibling)) svg += '<path class="report-line report-line--p95" d="' + catmullRom(s) + '"><title>' + esc(sibling.metric) + '</title></path>';
+  for (const peer of peers) for (const s of segments(peer)) svg += '<path class="report-line report-line--arm" d="' + catmullRom(s) + '"><title>' + esc('arm ' + peer.arm) + '</title></path>';
   for (const s of segments(benchmark)) svg += '<path class="report-line" d="' + catmullRom(s) + '"/>';
   benchmark.points.forEach((p, i) => {
     const run = runOf.get(p.runId);
@@ -189,9 +192,20 @@ function chart(suite, benchmark, sibling) {
       svg += '<path class="report-baseline-mark" d="M' + px + ' ' + (by - 7) + 'L' + (x(i) + 6).toFixed(2) + ' ' + by + 'L' + px + ' ' + (by + 7) + 'L' + (x(i) - 6).toFixed(2) + ' ' + by + 'Z"><title>baseline run</title></path>';
     }
     if (!taken(p.value)) {
-      const bx = Math.min(Math.max(x(i), left + 52), W - right - 52);
+      const lines = [];
+      for (const word of (p.reason ?? 'no row in this run').split(' ')) {
+        if (lines.length > 0 && (lines.at(-1) + ' ' + word).length <= 36) lines[lines.length - 1] += ' ' + word;
+        else lines.push(word);
+      }
+      const shown = lines.slice(0, 3).map((line, k, all) => (k === all.length - 1 && lines.length > 3 ? line + '...' : k < all.length - 1 ? line + ' ' : line));
+      const half = p.reason === null ? 52 : 116;
+      const boxH = shown.length * 14 + 10;
+      const bx = Math.min(Math.max(x(i), left + half), W - right - half);
       const mid = (top + H - bottom) / 2;
-      svg += '<g class="report-not-taken"><title>' + esc(p.runId) + '</title><rect x="' + (bx - 52).toFixed(2) + '" y="' + (mid - 12) + '" width="104" height="24" rx="4"/><text x="' + bx.toFixed(2) + '" y="' + (mid + 4) + '">no row in this run</text></g>';
+      svg +=
+        '<g class="report-not-taken"><title>' + esc(p.runId + (p.reason === null ? '' : '\n' + p.reason)) + '</title><rect x="' + (bx - half).toFixed(2) + '" y="' + (mid - boxH / 2).toFixed(2) + '" width="' + half * 2 + '" height="' + boxH + '" rx="4"/><text x="' + bx.toFixed(2) + '" y="' + (mid - boxH / 2 + 17).toFixed(2) + '">' +
+        shown.map((line, k) => '<tspan x="' + bx.toFixed(2) + '" dy="' + (k === 0 ? 0 : 14) + '">' + esc(line) + '</tspan>').join('') +
+        '</text></g>';
       return;
     }
     const verdict = p.vsPrevious ? p.vsPrevious.verdict : 'none';
@@ -210,6 +224,8 @@ function chart(suite, benchmark, sibling) {
 function card(suite, benchmark, benchmarks) {
   const name = benchmark.metric.includes('/') ? benchmark.metric.split('/')[1] : benchmark.metric;
   const sibling = name.endsWith('_p50_ms') ? benchmarks.find((b) => b.id === benchmark.id.replace('_p50_ms', '_p95_ms')) : null;
+  const rest = (b) => JSON.stringify({ ...b.cell, arm: undefined });
+  const peers = benchmark.arm === null ? [] : benchmarks.filter((o) => o !== benchmark && o.arm !== null && o.metric === benchmark.metric && rest(o) === rest(benchmark));
   const n = benchmark.points.length;
   const lastIndex = n - 1;
   let chips = '';
@@ -228,11 +244,12 @@ function card(suite, benchmark, benchmarks) {
   const lastPoint = benchmark.points[lastIndex];
   const direction = { lower: 'lower is better', higher: 'higher is better', exact: 'any change is a change' }[benchmark.direction];
   return (
-    '<article class="report-card" id="card-' + esc(benchmark.id) + '" data-benchmark="' + esc(benchmark.id) + '" data-suite="' + esc(suite.id) + '" data-fixture="' + esc(benchmark.fixture ?? '') + '" data-kind="' + esc(benchmark.kind) + '" data-verdict="' + esc(lastPoint.vsPrevious ? lastPoint.vsPrevious.verdict : 'none') + '">' +
+    '<article class="report-card" id="card-' + esc(benchmark.id) + '" data-benchmark="' + esc(benchmark.id) + '" data-suite="' + esc(suite.id) + '" data-fixture="' + esc(benchmark.fixture ?? '') + '" data-kind="' + esc(benchmark.kind) + '" data-arm="' + esc(benchmark.arm ?? '') + '" data-verdict="' + esc(lastPoint.vsPrevious ? lastPoint.vsPrevious.verdict : 'none') + '">' +
     '<h3>' + esc(name) + '</h3>' +
-    '<p class="report-sub">' + esc((benchmark.fixture ?? 'no fixture') + ' · ' + benchmark.unit + ' · ' + direction + ' · ' + n + (n === 1 ? ' run' : ' runs')) + '</p>' +
+    '<p class="report-sub">' + esc((benchmark.fixture ?? 'no fixture') + (benchmark.arm === null ? '' : ' · arm ' + benchmark.arm) + ' · ' + benchmark.unit + ' · ' + direction + ' · ' + n + (n === 1 ? ' run' : ' runs')) + '</p>' +
     '<div class="report-chips-row">' + chips + '<span class="report-chip report-chip--none" data-fallback hidden>no comparison for this selection</span></div>' +
-    chart(suite, benchmark, sibling) +
+    chart(suite, benchmark, sibling, peers) +
+    (peers.length === 0 ? '' : '<p class="report-arms">Lines: ' + [benchmark.arm + ' (solid, this card)', ...peers.map((o) => o.arm + ' (dotted)')].map(esc).join(', ') + '</p>') +
     '</article>'
   );
 }
@@ -248,18 +265,18 @@ const runRow = (suite, run) => {
   );
 };
 
-const refusedRow = (r) =>
-  '<tr class="report-refused" data-run-id="' + esc(r.runId) + '" data-role="refused">' +
-  [r.suite, r.runId, 'refused', r.startedAt, r.hostName, '', '', '', '', '', r.reason].map((cell) => '<td>' + esc(cell) + '</td>').join('') +
+const refusedRow = (suite, r) =>
+  '<tr class="report-refused" data-run-id="' + esc(r.id) + '" data-role="refused">' +
+  [suite.id, r.id, 'refused', r.startedAt, r.hostName, '', '', '', '', '', r.class + ': ' + r.reason].map((cell) => '<td>' + esc(cell) + '</td>').join('') +
   '</tr>';
 
 const script = String.raw`(function(){
 var doc=document,root=doc.documentElement;
 function all(s,c){return Array.prototype.slice.call((c||doc).querySelectorAll(s));}
-var picked={suite:[],fixture:[],kind:[],role:[]};
+var picked={suite:[],fixture:[],kind:[],arm:[],role:[]};
 function applyFilters(){
 all('article.report-card').forEach(function(card){
-card.hidden=!['suite','fixture','kind'].every(function(g){return !picked[g].length||picked[g].indexOf(card.getAttribute('data-'+g))>-1;});
+card.hidden=!['suite','fixture','kind','arm'].every(function(g){return !picked[g].length||picked[g].indexOf(card.getAttribute('data-'+g))>-1;});
 });
 all('tr.report-run,tr.report-refused').forEach(function(row){
 row.hidden=picked.role.length>0&&picked.role.indexOf(row.getAttribute('data-role'))<0;
@@ -305,7 +322,7 @@ const verdictMeaning = {
   'not-taken': 'a run without a row for this cell',
 };
 
-export function renderReport({ dataText, refused }) {
+export function renderReport({ dataText }) {
   const data = JSON.parse(dataText);
   const allRuns = data.suites.flatMap((suite) => suite.runs.map((run) => ({ suite, run })));
   const newest = allRuns.reduce((a, b) => (b.run.startedAt > a.run.startedAt ? b : a));
@@ -325,6 +342,7 @@ export function renderReport({ dataText, refused }) {
     ['suite', unique(data.suites.map((s) => s.id))],
     ['fixture', unique(benchmarks.map((b) => b.fixture).filter(Boolean))],
     ['kind', unique(benchmarks.map((b) => b.kind))],
+    ...(benchmarks.some((b) => b.arm !== null) ? [['arm', unique(benchmarks.map((b) => b.arm).filter(Boolean))]] : []),
     ['role', unique(allRuns.map(({ run }) => run.role))],
   ];
   const runOptions = allRuns
@@ -349,7 +367,7 @@ export function renderReport({ dataText, refused }) {
       .slice()
       .sort((a, b) => (a.run.startedAt === b.run.startedAt ? a.run.runId.localeCompare(b.run.runId) : b.run.startedAt.localeCompare(a.run.startedAt)))
       .map(({ suite, run }) => runRow(suite, run))
-      .join('') + refused.map(refusedRow).join('');
+      .join('') + data.suites.flatMap((suite) => suite.refused.map((r) => refusedRow(suite, r))).join('');
   return (
     '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>libviprs benchmarks over time</title><style>' +
     css +
@@ -371,11 +389,10 @@ export function renderReport({ dataText, refused }) {
   );
 }
 
-export function buildReport({ data, refused, out }) {
+export function buildReport({ data, out }) {
   const dataText = readFileSync(data, 'utf8');
-  const refusedRuns = refused ? JSON.parse(readFileSync(refused, 'utf8')) : [];
   mkdirSync(dirname(resolve(out)), { recursive: true });
-  writeFileSync(out, renderReport({ dataText, refused: refusedRuns }));
+  writeFileSync(out, renderReport({ dataText }));
   if (resolve(data) !== resolve(join(dirname(out), 'data.json'))) copyFileSync(data, join(dirname(out), 'data.json'));
 }
 
@@ -386,7 +403,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     return i === -1 ? fallback : argv[i + 1];
   };
   try {
-    buildReport({ data: flag('data', 'report/data.json'), refused: flag('refused', null), out: flag('out', 'report/index.html') });
+    buildReport({ data: flag('data', 'report/data.json'), out: flag('out', 'report/index.html') });
   } catch (error) {
     console.error('refused: ' + error.message);
     process.exit(1);

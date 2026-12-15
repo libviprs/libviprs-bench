@@ -10,13 +10,12 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, '..', '..');
 const store = join(here, 'fixtures', 'history', 'archive');
-const refused = join(here, 'fixtures', 'refused-runs.json');
 const committed = readFileSync(join(here, 'golden', 'BUILD.sha256'), 'utf8').trim().split('\n');
 const historyFile = join(repo, 'tools', 'publish', 'history.json');
 const sha = (path) => createHash('sha256').update(readFileSync(path)).digest('hex');
 
 const build = (archive, out) =>
-  spawnSync('bash', [join(here, 'build.sh'), '--archive', archive, '--out', out, '--refused', refused], {
+  spawnSync('bash', [join(here, 'build.sh'), '--archive', archive, '--out', out], {
     cwd: repo,
     encoding: 'utf8',
     env: { ...process.env, REPORT_IN_CONTAINER: '1' },
