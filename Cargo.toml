@@ -163,6 +163,10 @@ path = "src/flamegraph.rs"
 # It refuses a run it cannot vouch for rather than averaging it in, which is the
 # whole reason it is a binary and not a flag on the sweep (#66).
 [[bin]]
+name = "legacy-import"
+path = "src/legacy_import_main.rs"
+
+[[bin]]
 name = "storage-aggregate"
 path = "src/storage_aggregate_main.rs"
 

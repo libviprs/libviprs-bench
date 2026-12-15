@@ -1,0 +1,300 @@
+use std::collections::BTreeMap;
+use std::path::{Path, PathBuf};
+use std::process::{Command, Output};
+
+use libviprs_bench::storage::archive;
+use serde_json::{Value, json};
+
+fn legacy_root() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("fixtures/legacy")
+}
+
+fn scratch(name: &str) -> PathBuf {
+    let dir = std::env::temp_dir().join(format!("g14-{}-{name}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).expect("scratch directory");
+    dir
+}
+
+fn import(manifest: &Path, out: &Path) -> Output {
+    Command::new(env!("CARGO_BIN_EXE_legacy-import"))
+        .arg("--manifest")
+        .arg(manifest)
+        .arg("--root")
+        .arg(legacy_root())
+        .arg("--out")
+        .arg(out)
+        .output()
+        .expect("legacy-import runs")
+}
+
+fn aggregate(args: &[&str]) -> Output {
+    Command::new(env!("CARGO_BIN_EXE_storage-aggregate"))
+        .args(args)
+        .output()
+        .expect("storage-aggregate runs")
+}
+
+fn documents(dir: &Path) -> BTreeMap<String, String> {
+    let mut found = BTreeMap::new();
+    for entry in std::fs::read_dir(dir).expect("output directory") {
+        let path = entry.expect("entry").path();
+        found.insert(
+            path.file_name().expect("name").to_string_lossy().to_string(),
+            std::fs::read_to_string(&path).expect("document text"),
+        );
+    }
+    found
+}
+
+fn imported(name: &str) -> BTreeMap<String, Value> {
+    let out = scratch(name);
+    let run = import(&legacy_root().join("sources.json"), &out);
+    assert!(
+        run.status.success(),
+        "legacy-import failed: {}",
+        String::from_utf8_lossy(&run.stderr)
+    );
+    documents(&out)
+        .into_iter()
+        .map(|(file, text)| (file, serde_json::from_str(&text).expect("document json")))
+        .collect()
+}
+
+fn data_rows(doc: &Value) -> usize {
+    let path = legacy_root().join("pvec").join(doc["source"]["path"].as_str().expect("path"));
+    std::fs::read_to_string(path).expect("source file").lines().count() - 1
+}
+
+fn find<'a>(docs: &'a BTreeMap<String, Value>, path: &str) -> Vec<&'a Value> {
+    docs.values()
+        .filter(|doc| doc["source"]["path"] == path)
+        .collect()
+}
+
+fn codes(doc: &Value) -> Vec<&'static str> {
+    archive::admit(doc).iter().map(|r| r.code).collect()
+}
+
+fn tree_bytes(root: &Path) -> BTreeMap<String, String> {
+    let mut found = BTreeMap::new();
+    let mut stack = vec![root.to_path_buf()];
+    while let Some(dir) = stack.pop() {
+        for entry in std::fs::read_dir(&dir).expect("directory") {
+            let path = entry.expect("entry").path();
+            if path.is_dir() {
+                stack.push(path);
+            } else {
+                found.insert(
+                    path.strip_prefix(root).expect("inside").to_string_lossy().to_string(),
+                    std::fs::read_to_string(&path).expect("file text"),
+                );
+            }
+        }
+    }
+    found
+}
+
+#[test]
+fn the_e14_aa_layout_and_geometry_rows_match_their_source_files() {
+    let docs = imported("counts-e14");
+    let layout = find(&docs, "docs/bench/e14/aa/linux-aarch64/layout.rows.csv");
+    let geometry = find(&docs, "docs/bench/e14/aa/linux-aarch64/geometry.rows.csv");
+    assert_eq!((layout.len(), geometry.len()), (1, 1));
+    assert_eq!(data_rows(layout[0]), 1323, "1324 lines with the header");
+    assert_eq!(data_rows(geometry[0]), 920, "921 lines with the header");
+    for (doc, expected) in [(layout[0], 1323), (geometry[0], 920)] {
+        assert_eq!(doc["source"]["rows"], expected);
+        let taken = doc["rows"].as_array().expect("rows").len();
+        let not_taken = doc["notTaken"].as_array().expect("notTaken").len();
+        assert_eq!(taken + not_taken, expected);
+        assert!(not_taken > 0, "a cell the source left empty is kept as not taken");
+    }
+}
+
+#[test]
+fn an_e14b_step_run_has_ninety_source_rows_and_every_metric_cell() {
+    let docs = imported("counts-e14b");
+    for path in [
+        "docs/bench/e14b/aa/step/linux-aarch64/rows.csv",
+        "docs/bench/e14b/aa/step/linux-aarch64/run2/rows.csv",
+        "docs/bench/e14b/baseline/step/linux-aarch64/rows.csv",
+    ] {
+        let found = find(&docs, path);
+        assert_eq!(found.len(), 1, "{path}");
+        let doc = found[0];
+        assert_eq!(data_rows(doc), 90, "{path}");
+        assert_eq!(doc["source"]["rows"], 90, "{path}");
+        let taken = doc["rows"].as_array().expect("rows").len();
+        let not_taken = doc["notTaken"].as_array().expect("notTaken").len();
+        assert_eq!(taken + not_taken, 90 * 8, "{path}");
+    }
+}
+
+#[test]
+fn every_document_names_its_file_its_commit_and_its_era() {
+    let docs = imported("trace");
+    assert_eq!(docs.len(), 35);
+    for (file, doc) in &docs {
+        assert_eq!(doc["legacy"], true, "{file}");
+        let source = &doc["source"];
+        assert_eq!(source["repo"], "libviprs/pvec", "{file}");
+        let commit = source["commit"].as_str().expect("source commit");
+        assert!(commit.len() == 40 && commit.bytes().all(|b| b.is_ascii_hexdigit()), "{file}");
+        assert!(legacy_root().join("pvec").join(source["path"].as_str().expect("path")).is_file());
+        for path in [
+            "/provenance/hostName",
+            "/provenance/arch",
+            "/harness/version",
+            "/fixtures/0/digest",
+            "/protocol/statistic",
+        ] {
+            assert!(
+                doc.pointer(path).and_then(Value::as_str).is_some_and(|s| !s.is_empty()),
+                "{file} has no {path}"
+            );
+        }
+        assert!(doc["rows"].as_array().expect("rows").iter().all(|row| {
+            row["host"].as_str().is_some_and(|h| !h.is_empty())
+        }));
+    }
+}
+
+#[test]
+fn no_imported_run_is_marked_quiet_or_carries_a_load_it_never_had() {
+    let docs = imported("quiet");
+    assert_eq!(docs.len(), 35);
+    for (file, doc) in &docs {
+        assert!(doc.get("quiet").is_none(), "{file}");
+        assert!(doc["load"].is_null(), "{file}");
+    }
+}
+
+#[test]
+fn a_disturbed_run_is_archived_as_disturbed_and_is_never_a_baseline() {
+    let docs = imported("disturbed");
+    let first = find(&docs, "docs/bench/e14/baseline/linux-aarch64/layout.rows.csv");
+    let rerun = find(&docs, "docs/bench/e14/baseline-rerun/linux-aarch64/layout.rows.csv");
+    assert_eq!(first[0]["disturbed"], true);
+    assert_ne!(first[0]["role"], "baseline");
+    assert_eq!(rerun[0]["disturbed"], false);
+    assert_eq!(rerun[0]["role"], "baseline");
+    for doc in docs.values().filter(|d| d["disturbed"] == true) {
+        assert!(!["baseline", "release"].contains(&doc["role"].as_str().expect("role")));
+        assert!(doc["source"]["why"].as_str().is_some_and(|w| !w.is_empty()));
+        assert_eq!(codes(doc), Vec::<&str>::new());
+        let mut promoted = doc.clone();
+        promoted["role"] = json!("baseline");
+        assert_eq!(codes(&promoted), vec!["disturbed-baseline"]);
+    }
+}
+
+#[test]
+fn a_hostless_table_is_refused_and_a_hostless_row_is_not_admitted() {
+    let manifest: Value = serde_json::from_str(
+        &std::fs::read_to_string(legacy_root().join("sources.json")).expect("manifest"),
+    )
+    .expect("manifest json");
+    let mut hostless = manifest.clone();
+    let sources = hostless["sources"].as_array_mut().expect("sources");
+    sources.truncate(1);
+    sources[0].as_object_mut().expect("source").remove("host");
+    let dir = scratch("hostless");
+    let path = dir.join("sources.json");
+    std::fs::write(&path, serde_json::to_string(&hostless).expect("json")).expect("write");
+    let out = scratch("hostless-out");
+    let run = import(&path, &out);
+    assert_eq!(run.status.code(), Some(1));
+    assert!(String::from_utf8_lossy(&run.stderr).contains("hostless"));
+    assert!(documents(&out).is_empty());
+
+    let docs = imported("hostless-row");
+    let mut doc = docs.values().next().expect("a document").clone();
+    doc["rows"][0].as_object_mut().expect("row").remove("host");
+    assert!(codes(&doc).contains(&"row-host"));
+}
+
+#[test]
+fn the_p8_rows_are_split_by_arch_and_never_merged_across_it() {
+    let docs = imported("p8");
+    let layout = find(&docs, "docs/bench/p8/layout.csv");
+    assert_eq!(layout.len(), 2);
+    let mut total = 0;
+    for doc in &layout {
+        let arch = doc["provenance"]["arch"].as_str().expect("arch");
+        let host = doc["provenance"]["hostName"].as_str().expect("host");
+        assert_eq!((arch, host), match arch {
+            "x86_64" => ("x86_64", "MARS"),
+            _ => ("aarch64", "MERCURY"),
+        });
+        assert!(doc["rows"].as_array().expect("rows").iter().all(|r| r["host"] == host));
+        assert_eq!(doc["legacy"], true);
+        total += doc["source"]["rows"].as_u64().expect("rows");
+    }
+    assert_eq!(total as usize, data_rows(layout[0]));
+    assert_ne!(layout[0]["provenance"]["arch"], layout[1]["provenance"]["arch"]);
+}
+
+#[test]
+fn legacy_time_rows_off_mercury_are_admitted_only_as_legacy() {
+    let docs = imported("legacy-time");
+    let doc = docs
+        .values()
+        .find(|d| d["provenance"]["hostName"] == "MARS")
+        .expect("a MARS document");
+    assert!(doc["rows"].as_array().expect("rows").iter().any(|r| r["kind"] == "time"));
+    assert_eq!(codes(doc), Vec::<&str>::new());
+    let mut live = doc.clone();
+    live["legacy"] = json!(false);
+    assert!(codes(&live).contains(&"time-host"));
+    assert!(codes(&live).contains(&"time-queue-job"));
+}
+
+#[test]
+fn a_legacy_document_with_no_source_commit_is_refused() {
+    let docs = imported("no-commit");
+    let mut doc = docs.values().next().expect("a document").clone();
+    doc["source"]["commit"] = json!(null);
+    assert!(codes(&doc).contains(&"bench-run-field"));
+}
+
+#[test]
+fn the_import_is_deterministic_and_archiving_it_twice_changes_no_byte() {
+    let first = scratch("twice-a");
+    let second = scratch("twice-b");
+    let manifest = legacy_root().join("sources.json");
+    assert!(import(&manifest, &first).status.success());
+    assert!(import(&manifest, &second).status.success());
+    let one = documents(&first);
+    assert_eq!(one, documents(&second));
+    assert_eq!(one.len(), 35);
+
+    let root = scratch("twice-archive");
+    for file in one.keys() {
+        let door = aggregate(&[
+            "--archive",
+            first.join(file).to_str().expect("path"),
+            "--root",
+            root.to_str().expect("root"),
+        ]);
+        assert!(door.status.success(), "{file}: {}", String::from_utf8_lossy(&door.stderr));
+    }
+    let before = tree_bytes(&root);
+    for file in one.keys() {
+        let door = aggregate(&[
+            "--archive",
+            second.join(file).to_str().expect("path"),
+            "--root",
+            root.to_str().expect("root"),
+        ]);
+        assert!(door.status.success(), "{file}");
+    }
+    assert_eq!(before, tree_bytes(&root));
+    let archived = before
+        .keys()
+        .filter(|k| k.contains('/') && !k.ends_with("/index.json"))
+        .count();
+    assert_eq!(archived, 35);
+    assert!(before.contains_key("index.json"));
+    assert!(before.keys().any(|k| k.starts_with("pvec-layout/")));
+}
