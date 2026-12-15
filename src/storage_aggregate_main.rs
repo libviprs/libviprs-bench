@@ -5,6 +5,7 @@ use libviprs_bench::family::Family;
 use libviprs_bench::provenance::Provenance;
 use libviprs_bench::storage::archive::{self, ArchiveError};
 use libviprs_bench::storage::integrity;
+use libviprs_bench::storage::verdict::{Metric, Verdict, armed_lines};
 use serde_json::{Value, json};
 
 const OK: u8 = 0;
@@ -28,6 +29,8 @@ fn run(args: &[String]) -> Result<u8, String> {
     let mut suite: Option<String> = None;
     let mut root: Option<PathBuf> = None;
     let mut scratch = Family::Storage.scratch_root();
+    let mut runs: Vec<PathBuf> = Vec::new();
+    let mut inventory = PathBuf::from("bench/suites.json");
 
     let mut i = 0;
     while i < args.len() {
@@ -49,6 +52,31 @@ fn run(args: &[String]) -> Result<u8, String> {
                     Some(PathBuf::from(args.get(i).ok_or_else(|| {
                         format!("{} needs a document path", args[i - 1])
                     })?));
+            }
+            "--compare" => {
+                if mode.is_some() {
+                    return Err("give exactly one mode".to_string());
+                }
+                mode = Some("compare");
+                for _ in 0..2 {
+                    i += 1;
+                    runs.push(PathBuf::from(
+                        args.get(i)
+                            .ok_or("--compare needs a base and a head document")?,
+                    ));
+                }
+            }
+            "--armed" => {
+                if mode.is_some() {
+                    return Err("give exactly one mode".to_string());
+                }
+                mode = Some("armed");
+                i += 1;
+                suite = Some(args.get(i).ok_or("--armed needs a suite")?.clone());
+            }
+            "--inventory" => {
+                i += 1;
+                inventory = PathBuf::from(args.get(i).ok_or("--inventory needs a file")?);
             }
             "--list" => {
                 if mode.is_some() {
@@ -91,6 +119,12 @@ fn run(args: &[String]) -> Result<u8, String> {
         Some("check") => check(&document.expect("parsed with the mode")),
         Some("archive") => do_archive(&document.expect("parsed with the mode"), root.as_deref()),
         Some("verify") => verify(&document.expect("parsed with the mode")),
+        Some("compare") => compare(&runs[0], &runs[1], root.as_deref(), &inventory),
+        Some("armed") => armed(
+            suite.as_deref().expect("parsed with the mode"),
+            root.as_deref(),
+            &inventory,
+        ),
         _ => {
             print_usage();
             Err("no mode given".to_string())
@@ -103,6 +137,8 @@ fn print_usage() {
         "storage-aggregate --check <document.json>\n\
          storage-aggregate --archive <document.json> [--root <dir>]\n\
          storage-aggregate --verify <document.json>\n\
+         storage-aggregate --compare <base.json> <head.json> [--root <archive>] [--inventory <suites.json>]\n\
+         storage-aggregate --armed <suite> [--root <archive>] [--inventory <suites.json>]\n\
          storage-aggregate --list [<suite>] [--root <archive>]\n\
          storage-aggregate --provenance [--scratch <dir>]\n\
          \n\
@@ -111,7 +147,7 @@ fn print_usage() {
          different filesystem, which is the whole point of the flag and also the\n\
          way to get an answer about a run nobody is going to make.\n\
          \n\
-         Exit 0 admissible or verified, 1 refused, 2 bad invocation.",
+         Exit 0 admissible or verified, 1 refused or a metric regressed, 2 bad invocation.",
         Family::Storage.scratch_root_path().display()
     );
 }
@@ -231,6 +267,64 @@ fn verify(path: &Path) -> Result<u8, String> {
         );
     }
     Ok(if report.ok() { OK } else { REFUSED })
+}
+
+fn suite_metrics(inventory: &Path, suite: &str) -> Result<Vec<Metric>, String> {
+    let value: Value = serde_json::from_str(&read_document(inventory)?)
+        .map_err(|err| format!("{} does not parse: {err}", inventory.display()))?;
+    let entry = value["suites"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .find(|entry| entry["id"] == suite)
+        .ok_or_else(|| format!("{suite} is not in {}", inventory.display()))?;
+    serde_json::from_value(entry["metrics"].clone())
+        .map_err(|err| format!("the metrics of {suite} do not parse: {err}"))
+}
+
+fn compare(base: &Path, head: &Path, root: Option<&Path>, inventory: &Path) -> Result<u8, String> {
+    let read = |path: &Path| -> Result<Value, String> {
+        serde_json::from_str(&read_document(path)?)
+            .map_err(|err| format!("{} does not parse: {err}", path.display()))
+    };
+    let (base, head) = (read(base)?, read(head)?);
+    let suite = head["suite"].as_str().unwrap_or("unknown");
+    if base["suite"].as_str() != Some(suite) {
+        return Err(format!("the two runs are not of the same suite, {suite}"));
+    }
+    let rules = archive::read_rules(root.unwrap_or(Path::new(archive::ARCHIVE_ROOT)), suite)
+        .map_err(|err| err.to_string())?;
+    let verdicts = archive::compare_runs(&rules, &suite_metrics(inventory, suite)?, &base, &head);
+    for (metric, verdict) in &verdicts {
+        println!(
+            "{metric}\t{}",
+            serde_json::to_value(verdict)
+                .map_err(|e| e.to_string())?
+                .as_str()
+                .unwrap_or("")
+        );
+    }
+    Ok(if verdicts.iter().any(|(_, v)| *v == Verdict::Regressed) {
+        REFUSED
+    } else {
+        OK
+    })
+}
+
+fn armed(suite: &str, root: Option<&Path>, inventory: &Path) -> Result<u8, String> {
+    let rules = archive::read_rules(root.unwrap_or(Path::new(archive::ARCHIVE_ROOT)), suite)
+        .map_err(|err| err.to_string())?;
+    let word = |armed: bool| if armed { "armed" } else { "unarmed" };
+    for metric in suite_metrics(inventory, suite)? {
+        let lines = armed_lines(&rules, &metric);
+        println!(
+            "{}\t5%:{}\t15%:{}",
+            metric.name,
+            word(lines.regression),
+            word(lines.gain)
+        );
+    }
+    Ok(OK)
 }
 
 fn provenance(scratch: &Path) -> Result<u8, String> {

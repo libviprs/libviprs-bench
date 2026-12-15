@@ -1,0 +1,25 @@
+{
+  "schema": "libviprs-bench.rules",
+  "schemaVersion": 1,
+  "suite": "pvec.progressive",
+  "source": "libviprs/pvec@4601a4e9fee8e6bb298fdee3dc56ce9e376bd1ee:docs/bench/rules.toml",
+  "adopt": {
+    "primary_gain": 0.15,
+    "max_regression": 0.05,
+    "resolve": 3,
+    "hard": [
+      "conformance",
+      "hostile",
+      "limits",
+      "fidelity",
+      "identity"
+    ]
+  },
+  "spread": {
+    "refine_first_s": 1.2314,
+    "refine_full_s": 1.2314,
+    "tier0_s": 1.2778
+  },
+  "aaRuns": [],
+  "aaQuiet": false
+}

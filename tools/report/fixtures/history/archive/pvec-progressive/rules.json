@@ -1,0 +1,28 @@
+{
+  "schema": "libviprs-bench.rules",
+  "schemaVersion": 1,
+  "suite": "pvec.progressive",
+  "source": "tools/report/fixtures/make-history.mjs seed 20261201",
+  "adopt": {
+    "primary_gain": 0.15,
+    "max_regression": 0.05,
+    "resolve": 3,
+    "hard": [
+      "conformance",
+      "hostile",
+      "limits",
+      "fidelity",
+      "identity"
+    ]
+  },
+  "spread": {
+    "tier0_s": 0.02,
+    "refine_first_s": 0.02,
+    "refine_full_s": 0.025
+  },
+  "aaRuns": [
+    "20261203T080000Z-61c9c1c735bf7049215f19bf6073e4a91a694559-208cae5e",
+    "20261203T082000Z-61c9c1c735bf7049215f19bf6073e4a91a694559-208cae5e"
+  ],
+  "aaQuiet": true
+}
