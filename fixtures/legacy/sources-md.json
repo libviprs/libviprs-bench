@@ -1,0 +1,320 @@
+{
+  "schema": "legacy-sources",
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "libviprs-pvec-benchmarks-md",
+      "path": "docs/pvec-benchmarks.md",
+      "suite": "libviprs.pvec-convert",
+      "repo": "libviprs/libviprs",
+      "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+      "committedAt": "2026-12-14T05:55:47Z",
+      "format": "md-tables",
+      "role": "history",
+      "disturbed": false,
+      "why": null,
+      "cleanTree": "unrecorded",
+      "hostFrom": "the heading of the section the table sits in, or the nearest heading above it that names a host",
+      "protocol": {
+        "warmups": null,
+        "runs": null,
+        "statistic": "median"
+      },
+      "cellColumns": [
+        "cell",
+        "mix",
+        "depth",
+        "class",
+        "backend"
+      ],
+      "columnUnits": {
+        "visibility": [
+          "time",
+          "ns"
+        ],
+        "records": [
+          "time",
+          "ns"
+        ],
+        "transform": [
+          "time",
+          "ns"
+        ],
+        "bounds": [
+          "time",
+          "ns"
+        ],
+        "min": [
+          "time",
+          "ns"
+        ],
+        "max": [
+          "time",
+          "ns"
+        ],
+        "unattributed": [
+          "count",
+          "percent"
+        ],
+        "tier_0_share_of_bytes": [
+          "count",
+          "percent"
+        ]
+      },
+      "tables": {
+        "45": {
+          "class": "host-in-prose",
+          "evidenceLine": 42,
+          "reason": "the host is in the prose of the same file, line 42 (\"Measured on MARS (x86_64-linux-mars, native, 28 cpus)\"), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from"
+        },
+        "73": {
+          "class": "host-in-prose",
+          "evidenceLine": 338,
+          "reason": "the host is in the prose of the same file, line 338 (\"The tables above (apart from the bounded-memory rows after the stack) are x86_64 native on MARS\"), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from"
+        },
+        "122": {
+          "class": "host-in-prose",
+          "evidenceLine": 338,
+          "reason": "the host is in the prose of the same file, line 338 (\"The tables above (apart from the bounded-memory rows after the stack) are x86_64 native on MARS\"), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from"
+        },
+        "142": {
+          "class": "host-in-prose",
+          "evidenceLine": 338,
+          "reason": "the host is in the prose of the same file, line 338 (\"The tables above (apart from the bounded-memory rows after the stack) are x86_64 native on MARS\"), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from"
+        },
+        "172": {
+          "class": "host-in-prose",
+          "evidenceLine": 338,
+          "reason": "the host is in the prose of the same file, line 338 (\"The tables above (apart from the bounded-memory rows after the stack) are x86_64 native on MARS\"), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from"
+        },
+        "221": {
+          "class": "host-in-prose",
+          "evidenceLine": 338,
+          "reason": "the host is in the prose of the same file, line 338 (\"The tables above (apart from the bounded-memory rows after the stack) are x86_64 native on MARS\"), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from"
+        },
+        "239": {
+          "class": "host-in-prose",
+          "evidenceLine": 338,
+          "reason": "the host is in the prose of the same file, line 338 (\"The tables above (apart from the bounded-memory rows after the stack) are x86_64 native on MARS\"), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from"
+        },
+        "253": {
+          "class": "host-in-prose",
+          "evidenceLine": 338,
+          "reason": "the host is in the prose of the same file, line 338 (\"The tables above (apart from the bounded-memory rows after the stack) are x86_64 native on MARS\"), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from"
+        },
+        "294": {
+          "class": "host-in-prose",
+          "evidenceLine": 300,
+          "reason": "the host is in the prose of the same file, line 300 (mercury (aarch64-linux-mercury) and the NAS (x86_64-linux-nas), one column each), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from"
+        },
+        "304": {
+          "class": "host-in-prose",
+          "evidenceLine": 300,
+          "reason": "the host is in the prose of the same file, line 300 (mercury (aarch64-linux-mercury) and the NAS (x86_64-linux-nas), one column each), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from"
+        },
+        "349": {
+          "class": "transcript",
+          "evidenceLine": 338,
+          "reason": "transcript of the aarch64-linux-mercury rows of tests/fixtures/pvec_bench_baseline.json (line 338: the committed baseline carries these rows under that platform), imported in archive/libviprs-pvec-convert with min, max and the unstable flag; a second import from here would add a MERCURY run dated by the doc commit that never happened"
+        },
+        "385": {
+          "class": "transcript",
+          "evidenceLine": 338,
+          "reason": "transcript of the aarch64-linux-mercury rows of tests/fixtures/pvec_bench_baseline.json (line 338: the committed baseline carries these rows under that platform), imported in archive/libviprs-pvec-convert with min, max and the unstable flag; a second import from here would add a MERCURY run dated by the doc commit that never happened"
+        },
+        "399": {
+          "class": "transcript",
+          "evidenceLine": 338,
+          "reason": "transcript of the aarch64-linux-mercury rows of tests/fixtures/pvec_bench_baseline.json (line 338: the committed baseline carries these rows under that platform), imported in archive/libviprs-pvec-convert with min, max and the unstable flag; a second import from here would add a MERCURY run dated by the doc commit that never happened"
+        },
+        "416": {
+          "class": "transcript",
+          "evidenceLine": 338,
+          "reason": "transcript of the aarch64-linux-mercury rows of tests/fixtures/pvec_bench_baseline.json (line 338: the committed baseline carries these rows under that platform), imported in archive/libviprs-pvec-convert with min, max and the unstable flag; a second import from here would add a MERCURY run dated by the doc commit that never happened"
+        },
+        "437": {
+          "class": "not-a-measurement",
+          "evidenceLine": 430,
+          "reason": "a table of the conversion's constants and the value chosen (line 430: the one tunable that can be swept), not a measured run"
+        },
+        "461": {
+          "class": "host-in-prose",
+          "evidenceLine": 459,
+          "reason": "the host is in the prose of the same file, line 459 (\"The two sweeps on MARS were unusable ... so I took a third on mercury (aarch64-linux-mercury, native, idle)\", and the table is the mercury one), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from"
+        },
+        "488": {
+          "class": "not-a-measurement",
+          "evidenceLine": 480,
+          "reason": "a byte model priced from the flattener's counters (line 480: \"the bytes are the plain geometry write\"), not a run on a host"
+        },
+        "497": {
+          "class": "not-a-measurement",
+          "evidenceLine": 480,
+          "reason": "a byte model priced from the flattener's counters (line 480: \"the bytes are the plain geometry write\"), not a run on a host"
+        },
+        "508": {
+          "class": "not-a-measurement",
+          "evidenceLine": 504,
+          "reason": "counts of a viewport model (line 504: \"counts, no timing\"), not a run on a host"
+        }
+      }
+    },
+    {
+      "id": "libviprs-pmtiles-benchmarks-md",
+      "path": "docs/pmtiles-benchmarks.md",
+      "suite": "libviprs.pmtiles",
+      "repo": "libviprs/libviprs",
+      "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+      "committedAt": "2026-12-14T05:55:47Z",
+      "format": "md-tables",
+      "role": "history",
+      "disturbed": false,
+      "why": null,
+      "cleanTree": "unrecorded",
+      "hostFrom": "the heading of the section the table sits in, or the nearest heading above it that names a host",
+      "protocol": {
+        "warmups": null,
+        "runs": null,
+        "statistic": "median"
+      },
+      "cellColumns": [
+        "cell",
+        "mix",
+        "depth",
+        "class",
+        "backend"
+      ],
+      "columnUnits": {
+        "visibility": [
+          "time",
+          "ns"
+        ],
+        "records": [
+          "time",
+          "ns"
+        ],
+        "transform": [
+          "time",
+          "ns"
+        ],
+        "bounds": [
+          "time",
+          "ns"
+        ],
+        "min": [
+          "time",
+          "ns"
+        ],
+        "max": [
+          "time",
+          "ns"
+        ],
+        "unattributed": [
+          "count",
+          "percent"
+        ],
+        "tier_0_share_of_bytes": [
+          "count",
+          "percent"
+        ]
+      },
+      "tables": {
+        "45": {
+          "class": "not-a-measurement",
+          "evidenceLine": 42,
+          "reason": "a glossary of the six cold-open phases (line 42), not a measurement"
+        },
+        "274": {
+          "class": "not-a-measurement",
+          "evidenceLine": 274,
+          "reason": "a glossary of the exported JSON columns (this table, line 274), not a measurement"
+        },
+        "318": {
+          "class": "not-a-measurement",
+          "evidenceLine": 318,
+          "reason": "the description of the two machines (this table, line 318: CPU, kernel, cpus, rustc, load), not a measurement"
+        },
+        "340": {
+          "class": "cpu-only",
+          "evidenceLine": 320,
+          "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number"
+        },
+        "355": {
+          "class": "cpu-only",
+          "evidenceLine": 320,
+          "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number"
+        },
+        "382": {
+          "class": "cpu-only",
+          "evidenceLine": 320,
+          "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number"
+        },
+        "409": {
+          "class": "cpu-only",
+          "evidenceLine": 320,
+          "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number"
+        },
+        "434": {
+          "class": "cpu-only",
+          "evidenceLine": 320,
+          "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number"
+        },
+        "476": {
+          "class": "cpu-only",
+          "evidenceLine": 320,
+          "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number"
+        },
+        "501": {
+          "class": "cpu-only",
+          "evidenceLine": 320,
+          "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number"
+        },
+        "511": {
+          "class": "cpu-only",
+          "evidenceLine": 320,
+          "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number"
+        },
+        "585": {
+          "class": "cpu-only",
+          "evidenceLine": 320,
+          "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number"
+        },
+        "595": {
+          "class": "cpu-only",
+          "evidenceLine": 320,
+          "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number"
+        },
+        "629": {
+          "class": "not-a-measurement",
+          "evidenceLine": 627,
+          "reason": "a property of the writer, the same answer on both machines (line 627), counts and not a timing"
+        },
+        "684": {
+          "class": "host-not-recorded",
+          "evidenceLine": 670,
+          "reason": "measured before the harness recorded a host (line 670: \"none of it says which architecture it ran on and I am not going to invent one\"), so the table has no host to import under"
+        },
+        "715": {
+          "class": "host-not-recorded",
+          "evidenceLine": 670,
+          "reason": "measured before the harness recorded a host (line 670: \"none of it says which architecture it ran on and I am not going to invent one\"), so the table has no host to import under"
+        },
+        "753": {
+          "class": "host-not-recorded",
+          "evidenceLine": 670,
+          "reason": "measured before the harness recorded a host (line 670: \"none of it says which architecture it ran on and I am not going to invent one\"), so the table has no host to import under"
+        },
+        "883": {
+          "class": "host-in-prose",
+          "evidenceLine": 881,
+          "reason": "the host is in the prose of the same file, line 881 (\"The numbers below are one run on MARS (native x86_64, rust 1.99.1, in a container)\"), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from"
+        },
+        "894": {
+          "class": "refused-by-runner",
+          "evidenceLine": 901,
+          "reason": "libviprs#1849's runner refused to archive this run (line 901: it could not read the commit of either tree inside the image); it was built from libviprs 428eaab5 and libviprs-bench 8d1c4e45, not the commits of this document, on a loaded host (load 2.3 to 2.6, line 892); #175 (G3.6) archives a new arm64 turn with real commits"
+        }
+      }
+    }
+  ]
+}

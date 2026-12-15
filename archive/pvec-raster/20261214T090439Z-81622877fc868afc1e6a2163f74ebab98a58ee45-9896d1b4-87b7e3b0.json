@@ -1,0 +1,4408 @@
+{
+  "schema": "bench-run",
+  "schemaVersion": 1,
+  "family": "bench-run",
+  "suite": "pvec.raster",
+  "role": "history",
+  "startedAt": "2026-12-14T09:04:39Z",
+  "finishedAt": null,
+  "legacy": true,
+  "disturbed": true,
+  "source": {
+    "repo": "libviprs/pvec",
+    "commit": "81622877fc868afc1e6a2163f74ebab98a58ee45",
+    "path": "docs/bench/p8/raster.csv",
+    "rows": 309,
+    "startedAtFrom": "the commit date of the source commit, not a measured start",
+    "measuredCommit": false,
+    "cleanTree": "unrecorded",
+    "hostFrom": "docs/bench/p8/LAYOUT.md: native x64 is MARS, arm64 is mercury",
+    "why": "p8/LAYOUT.md: both hosts were shared and lightly loaded in the re-run, load averages 1.6 to 2.2"
+  },
+  "provenance": {
+    "hostName": "MARS",
+    "os": "linux",
+    "arch": "x86_64",
+    "cpuModel": "unrecorded",
+    "ncpu": null,
+    "kernel": "unrecorded",
+    "containerLimits": null,
+    "emulated": false,
+    "commit": "81622877fc868afc1e6a2163f74ebab98a58ee45",
+    "dirty": false,
+    "allowDirty": false,
+    "library": null,
+    "pvec": {
+      "commit": "81622877fc868afc1e6a2163f74ebab98a58ee45",
+      "dirty": false
+    },
+    "node": {
+      "rustc": "rustc 1.99.1",
+      "cargo": "unrecorded",
+      "buildProfile": "release",
+      "buildFlags": "",
+      "rustflags": "",
+      "debugAssertions": false,
+      "features": []
+    },
+    "lockfileHash": "unrecorded"
+  },
+  "load": null,
+  "harness": {
+    "name": "pvec-bench",
+    "version": "unrecorded",
+    "commit": "81622877fc868afc1e6a2163f74ebab98a58ee45",
+    "driver": "unrecorded",
+    "queueJob": null,
+    "ticket": null
+  },
+  "fixtures": [
+    {
+      "id": "pvec.raster/corpus",
+      "digest": "unrecorded"
+    }
+  ],
+  "corpusLockDigest": null,
+  "protocol": {
+    "warmups": null,
+    "runs": null,
+    "statistic": "median"
+  },
+  "rows": [
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.000038511,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.000036766,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.000040821,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.000038511,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.00003104085666666665,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.006781563,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.006828608,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.006781563,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.006769912,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.003074167818333334,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 0.03937064954787634,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 0.03937922005857736,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 0.03937064954787634,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 0.038775695203122164,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 0.011611477459837627,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 0.074364109,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 0.07482573299999999,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 0.07368393799999999,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 0.074364109,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 0.028920803176666666,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "coverage",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "min"
+      }
+    },
+    {
+      "metric": "preview_fraction",
+      "kind": "count",
+      "value": 0.007431820238710749,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "worst_preview_px",
+      "kind": "count",
+      "value": 1.780222572437114,
+      "unit": "px",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "max"
+      }
+    },
+    {
+      "metric": "worst_preview_px",
+      "kind": "count",
+      "value": 0.05582485034047946,
+      "unit": "px",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "fit"
+      }
+    },
+    {
+      "metric": "previews_without_identity",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "total"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.186423151,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.186421406,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.18642546100000001,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.186423151,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.18641568085666674,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.792472095,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.792520146,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.792260002,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.792472095,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.48596157581833327,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 2.5627633211574774,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 2.5627580340423988,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 2.5627633211574774,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 2.5635814085661726,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 0.9692207184981712,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 4.618760755,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 4.619703313,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 4.617816965,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 4.618760755,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 1.9607759770149995,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "coverage",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "min"
+      }
+    },
+    {
+      "metric": "preview_fraction",
+      "kind": "count",
+      "value": 0.007431820238710749,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "worst_preview_px",
+      "kind": "count",
+      "value": 1.780222572437114,
+      "unit": "px",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "max"
+      }
+    },
+    {
+      "metric": "worst_preview_px",
+      "kind": "count",
+      "value": 0.05582485034047946,
+      "unit": "px",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "fit"
+      }
+    },
+    {
+      "metric": "previews_without_identity",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "total"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.631961711,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.631959966,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.631964021,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.631961711,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.6319542408566666,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 3.5354634550000004,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 3.5355115060000006,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 3.5352513620000003,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 3.5354634550000004,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 2.017511207818332,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 12.272171321157478,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 12.2721660340424,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 12.272171321157478,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 12.272989408566174,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 4.411830190498171,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 22.422216755,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 22.423159313,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 22.421272965,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 22.422216755,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 9.300369180215,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "coverage",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "min"
+      }
+    },
+    {
+      "metric": "preview_fraction",
+      "kind": "count",
+      "value": 0.007431820238710749,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "worst_preview_px",
+      "kind": "count",
+      "value": 1.780222572437114,
+      "unit": "px",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "max"
+      }
+    },
+    {
+      "metric": "worst_preview_px",
+      "kind": "count",
+      "value": 0.05582485034047946,
+      "unit": "px",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "fit"
+      }
+    },
+    {
+      "metric": "previews_without_identity",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "total"
+      }
+    },
+    {
+      "metric": "ranges_directory",
+      "kind": "count",
+      "value": 3,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "bytes_directory",
+      "kind": "bytes",
+      "value": 19952,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "ranges_tier0",
+      "kind": "count",
+      "value": 2.835,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "bytes_tier0",
+      "kind": "bytes",
+      "value": 739071.15,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "ranges_refine",
+      "kind": "count",
+      "value": 3.875,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "bytes_refine",
+      "kind": "bytes",
+      "value": 4537534.04,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "discard_share",
+      "kind": "count",
+      "value": 0.08723659499995433,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "pan"
+      }
+    },
+    {
+      "metric": "discard_share_max",
+      "kind": "count",
+      "value": 0.44591541445112365,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "pan"
+      }
+    },
+    {
+      "metric": "bytes_decoded_mean",
+      "kind": "bytes",
+      "value": 1610002,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "pan"
+      }
+    },
+    {
+      "metric": "bytes_discarded_mean",
+      "kind": "bytes",
+      "value": 155087.16,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "pan"
+      }
+    },
+    {
+      "metric": "bytes_cancelled_mean",
+      "kind": "bytes",
+      "value": 1426121.66,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "pan"
+      }
+    },
+    {
+      "metric": "requests_cancelled_mean",
+      "kind": "count",
+      "value": 2.92,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "pan"
+      }
+    },
+    {
+      "metric": "discard_share",
+      "kind": "count",
+      "value": 0.14897507331991647,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "zoom"
+      }
+    },
+    {
+      "metric": "discard_share_max",
+      "kind": "count",
+      "value": 0.6755449255652725,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "zoom"
+      }
+    },
+    {
+      "metric": "bytes_decoded_mean",
+      "kind": "bytes",
+      "value": 1610002,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "zoom"
+      }
+    },
+    {
+      "metric": "bytes_discarded_mean",
+      "kind": "bytes",
+      "value": 345495.84,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "zoom"
+      }
+    },
+    {
+      "metric": "bytes_cancelled_mean",
+      "kind": "bytes",
+      "value": 1426121.66,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "zoom"
+      }
+    },
+    {
+      "metric": "requests_cancelled_mean",
+      "kind": "count",
+      "value": 2.92,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "zoom"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.000037899,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.000037899,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.000037342,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.000039615,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.00003086017666666666,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.006822722000000001,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.006851956,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.006822722000000001,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.006806382,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.0030990572416666664,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 0.038996938488189276,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 0.03864791189000431,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 0.03949977873506695,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 0.038996938488189276,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 0.01162967685594487,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 0.074135528,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 0.074135528,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 0.074405945,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 0.073916844,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 0.028944636971666663,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "coverage",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "min"
+      }
+    },
+    {
+      "metric": "preview_fraction",
+      "kind": "count",
+      "value": 0.007431820238710749,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "worst_preview_px",
+      "kind": "count",
+      "value": 1.780222572437114,
+      "unit": "px",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "max"
+      }
+    },
+    {
+      "metric": "worst_preview_px",
+      "kind": "count",
+      "value": 0.05582485034047946,
+      "unit": "px",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "fit"
+      }
+    },
+    {
+      "metric": "previews_without_identity",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "total"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.186583819,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.186583819,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.186583262,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.186585535,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.18657678017666665,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.8052591480000001,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.805260053,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.8052162129999999,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.8052591480000001,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.49882870524166645,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 2.575739020148961,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 2.575636064123328,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 2.575739020148961,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 2.576054640481737,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 0.9820560877909449,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 4.6315893280000004,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 4.6315893280000004,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 4.631731972,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 4.630942418,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 1.9736169807066666,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "coverage",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "min"
+      }
+    },
+    {
+      "metric": "preview_fraction",
+      "kind": "count",
+      "value": 0.007431820238710749,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "worst_preview_px",
+      "kind": "count",
+      "value": 1.780222572437114,
+      "unit": "px",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "max"
+      }
+    },
+    {
+      "metric": "worst_preview_px",
+      "kind": "count",
+      "value": 0.05582485034047946,
+      "unit": "px",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "fit"
+      }
+    },
+    {
+      "metric": "previews_without_identity",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "total"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.6327674990000001,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.6327674990000001,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.6327669420000002,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.6327692150000002,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.6327604601766667,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 3.5996194680000007,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 3.599620373,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 3.5995765330000005,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 3.5996194680000007,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 2.0817472972416664,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 12.336515980148961,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 12.33641302412333,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 12.336515980148961,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 12.336831600481739,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 4.476034519790946,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 22.486414288000002,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 22.486414288000002,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 22.486556932000003,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 22.485767378000002,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 9.364579143906665,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "coverage",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "min"
+      }
+    },
+    {
+      "metric": "preview_fraction",
+      "kind": "count",
+      "value": 0.007431820238710749,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "worst_preview_px",
+      "kind": "count",
+      "value": 1.780222572437114,
+      "unit": "px",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "max"
+      }
+    },
+    {
+      "metric": "worst_preview_px",
+      "kind": "count",
+      "value": 0.05582485034047946,
+      "unit": "px",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "fit"
+      }
+    },
+    {
+      "metric": "previews_without_identity",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "total"
+      }
+    },
+    {
+      "metric": "ranges_directory",
+      "kind": "count",
+      "value": 3,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "bytes_directory",
+      "kind": "bytes",
+      "value": 20456,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "ranges_tier0",
+      "kind": "count",
+      "value": 3.835,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "bytes_tier0",
+      "kind": "bytes",
+      "value": 778699.15,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "ranges_refine",
+      "kind": "count",
+      "value": 3.875,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "bytes_refine",
+      "kind": "bytes",
+      "value": 4537534.04,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "rasters",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "total"
+      }
+    },
+    {
+      "metric": "tile_entries",
+      "kind": "count",
+      "value": 257,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "total"
+      }
+    },
+    {
+      "metric": "stored_tiles",
+      "kind": "count",
+      "value": 257,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "total"
+      }
+    },
+    {
+      "metric": "index_bytes_per_tile",
+      "kind": "bytes",
+      "value": 24.43579766536965,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "raster",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "inline_bytes",
+      "kind": "bytes",
+      "value": 33348,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "raster",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "total"
+      }
+    },
+    {
+      "metric": "tier0_raster_bytes",
+      "kind": "bytes",
+      "value": 39628,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "raster",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "fit"
+      }
+    },
+    {
+      "metric": "tier0_raster_cap",
+      "kind": "count",
+      "value": 262144,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "fit"
+      }
+    },
+    {
+      "metric": "discard_share",
+      "kind": "count",
+      "value": 0.08723659499995433,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "pan"
+      }
+    },
+    {
+      "metric": "discard_share_max",
+      "kind": "count",
+      "value": 0.44591541445112365,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "pan"
+      }
+    },
+    {
+      "metric": "bytes_decoded_mean",
+      "kind": "bytes",
+      "value": 1610002,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "pan"
+      }
+    },
+    {
+      "metric": "bytes_discarded_mean",
+      "kind": "bytes",
+      "value": 155087.16,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "pan"
+      }
+    },
+    {
+      "metric": "bytes_cancelled_mean",
+      "kind": "bytes",
+      "value": 1426121.66,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "pan"
+      }
+    },
+    {
+      "metric": "requests_cancelled_mean",
+      "kind": "count",
+      "value": 2.92,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "pan"
+      }
+    },
+    {
+      "metric": "discard_share",
+      "kind": "count",
+      "value": 0.14897507331991647,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "zoom"
+      }
+    },
+    {
+      "metric": "discard_share_max",
+      "kind": "count",
+      "value": 0.6755449255652725,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "zoom"
+      }
+    },
+    {
+      "metric": "bytes_decoded_mean",
+      "kind": "bytes",
+      "value": 1610002,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "zoom"
+      }
+    },
+    {
+      "metric": "bytes_discarded_mean",
+      "kind": "bytes",
+      "value": 345495.84,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "zoom"
+      }
+    },
+    {
+      "metric": "bytes_cancelled_mean",
+      "kind": "bytes",
+      "value": 1426121.66,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "zoom"
+      }
+    },
+    {
+      "metric": "requests_cancelled_mean",
+      "kind": "count",
+      "value": 2.92,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r1",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "zoom"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.000044909,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.000046218,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.000044909,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.000042962,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.000034755918333333336,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.006864255,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.006864255,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.006896179,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.006804533,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.0031536933516666667,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 0.03932141928649163,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 0.03902519659242902,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 0.039373649650523784,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 0.03932141928649163,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 0.011665109654741606,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 0.073599335,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 0.07393475,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 0.073599335,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 0.07353583,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 0.02892631865833333,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "coverage",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "min"
+      }
+    },
+    {
+      "metric": "preview_fraction",
+      "kind": "count",
+      "value": 0.007431820238710749,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "worst_preview_px",
+      "kind": "count",
+      "value": 1.780222572437114,
+      "unit": "px",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "max"
+      }
+    },
+    {
+      "metric": "worst_preview_px",
+      "kind": "count",
+      "value": 0.05582485034047946,
+      "unit": "px",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "fit"
+      }
+    },
+    {
+      "metric": "previews_without_identity",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "local",
+        "param": "total"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.187834989,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.18783629799999998,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.187834989,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.187833042,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.18782483591833332,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.869918575,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.869918575,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.8701524439999999,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.86981458,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 0.5635387013516665,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 2.6403734488427713,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 2.6403734488427713,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 2.6401205276505237,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 2.640693536756509,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 1.0466961402214083,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 4.69565793,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 4.69565793,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 4.696596622,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 4.695211249,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 2.0382032820250005,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "coverage",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "min"
+      }
+    },
+    {
+      "metric": "preview_fraction",
+      "kind": "count",
+      "value": 0.007431820238710749,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "worst_preview_px",
+      "kind": "count",
+      "value": 1.780222572437114,
+      "unit": "px",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "max"
+      }
+    },
+    {
+      "metric": "worst_preview_px",
+      "kind": "count",
+      "value": 0.05582485034047946,
+      "unit": "px",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "fit"
+      }
+    },
+    {
+      "metric": "previews_without_identity",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "total"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.638995309,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.6389966180000001,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.638995309,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.638993362,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "directory_s",
+      "kind": "time",
+      "value": 0.6389851559183336,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 3.9229003350000005,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 3.9229003350000005,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 3.9231342040000006,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 3.9227963400000005,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "tier0_s",
+      "kind": "time",
+      "value": 2.4050787333516666,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 12.659771848842771,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 12.659771848842771,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 12.659518927650526,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 12.660091936756508,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "refine_first_s",
+      "kind": "time",
+      "value": 4.799296012221409,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 22.809104330000004,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "p95"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 22.809104330000004,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run1"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 22.810043022000002,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run2"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 22.808657649,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "repeat",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "run3"
+      }
+    },
+    {
+      "metric": "refine_full_s",
+      "kind": "time",
+      "value": 9.687786885225002,
+      "unit": "s",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "coverage",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "min"
+      }
+    },
+    {
+      "metric": "preview_fraction",
+      "kind": "count",
+      "value": 0.007431820238710749,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "worst_preview_px",
+      "kind": "count",
+      "value": 1.780222572437114,
+      "unit": "px",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "max"
+      }
+    },
+    {
+      "metric": "worst_preview_px",
+      "kind": "count",
+      "value": 0.05582485034047946,
+      "unit": "px",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "fit"
+      }
+    },
+    {
+      "metric": "previews_without_identity",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "5mbit-200ms",
+        "param": "total"
+      }
+    },
+    {
+      "metric": "ranges_directory",
+      "kind": "count",
+      "value": 3,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "bytes_directory",
+      "kind": "bytes",
+      "value": 24344,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "ranges_tier0",
+      "kind": "count",
+      "value": 3.835,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "bytes_tier0",
+      "kind": "bytes",
+      "value": 976859.15,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "ranges_refine",
+      "kind": "count",
+      "value": 3.875,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "bytes_refine",
+      "kind": "bytes",
+      "value": 4537534.04,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "stage",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "rasters",
+      "kind": "count",
+      "value": 10,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "total"
+      }
+    },
+    {
+      "metric": "tile_entries",
+      "kind": "count",
+      "value": 2570,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "total"
+      }
+    },
+    {
+      "metric": "stored_tiles",
+      "kind": "count",
+      "value": 2570,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "total"
+      }
+    },
+    {
+      "metric": "index_bytes_per_tile",
+      "kind": "bytes",
+      "value": 24.43579766536965,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "raster",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "mean"
+      }
+    },
+    {
+      "metric": "inline_bytes",
+      "kind": "bytes",
+      "value": 333480,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "raster",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "total"
+      }
+    },
+    {
+      "metric": "tier0_raster_bytes",
+      "kind": "bytes",
+      "value": 237768,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "raster",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "fit"
+      }
+    },
+    {
+      "metric": "tier0_raster_cap",
+      "kind": "count",
+      "value": 262144,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "all",
+        "param": "fit"
+      }
+    },
+    {
+      "metric": "discard_share",
+      "kind": "count",
+      "value": 0.08723659499995433,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "pan"
+      }
+    },
+    {
+      "metric": "discard_share_max",
+      "kind": "count",
+      "value": 0.44591541445112365,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "pan"
+      }
+    },
+    {
+      "metric": "bytes_decoded_mean",
+      "kind": "bytes",
+      "value": 1610002,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "pan"
+      }
+    },
+    {
+      "metric": "bytes_discarded_mean",
+      "kind": "bytes",
+      "value": 155087.16,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "pan"
+      }
+    },
+    {
+      "metric": "bytes_cancelled_mean",
+      "kind": "bytes",
+      "value": 1426121.66,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "pan"
+      }
+    },
+    {
+      "metric": "requests_cancelled_mean",
+      "kind": "count",
+      "value": 2.92,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "pan"
+      }
+    },
+    {
+      "metric": "discard_share",
+      "kind": "count",
+      "value": 0.14897507331991647,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "zoom"
+      }
+    },
+    {
+      "metric": "discard_share_max",
+      "kind": "count",
+      "value": 0.6755449255652725,
+      "unit": "ratio",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "zoom"
+      }
+    },
+    {
+      "metric": "bytes_decoded_mean",
+      "kind": "bytes",
+      "value": 1610002,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "zoom"
+      }
+    },
+    {
+      "metric": "bytes_discarded_mean",
+      "kind": "bytes",
+      "value": 345495.84,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "zoom"
+      }
+    },
+    {
+      "metric": "bytes_cancelled_mean",
+      "kind": "bytes",
+      "value": 1426121.66,
+      "unit": "bytes",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "zoom"
+      }
+    },
+    {
+      "metric": "requests_cancelled_mean",
+      "kind": "count",
+      "value": 2.92,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "interaction",
+        "entry": "architectural-1e6+r10",
+        "platform": "linux-x86_64",
+        "arm": "25mbit-60ms",
+        "param": "zoom"
+      }
+    },
+    {
+      "metric": "ranges_mean",
+      "kind": "count",
+      "value": 2.307142857142857,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster_layout",
+        "entry": "a0-300dpi",
+        "platform": "linux-x86_64",
+        "arm": "hilbert",
+        "param": "1080p"
+      }
+    },
+    {
+      "metric": "ranges_p95",
+      "kind": "count",
+      "value": 4,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster_layout",
+        "entry": "a0-300dpi",
+        "platform": "linux-x86_64",
+        "arm": "hilbert",
+        "param": "1080p"
+      }
+    },
+    {
+      "metric": "ranges_max",
+      "kind": "count",
+      "value": 5,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster_layout",
+        "entry": "a0-300dpi",
+        "platform": "linux-x86_64",
+        "arm": "hilbert",
+        "param": "1080p"
+      }
+    },
+    {
+      "metric": "viewports",
+      "kind": "count",
+      "value": 1680,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster_layout",
+        "entry": "a0-300dpi",
+        "platform": "linux-x86_64",
+        "arm": "hilbert",
+        "param": "1080p"
+      }
+    },
+    {
+      "metric": "ranges_mean",
+      "kind": "count",
+      "value": 3,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster_layout",
+        "entry": "a0-300dpi",
+        "platform": "linux-x86_64",
+        "arm": "row-major",
+        "param": "1080p"
+      }
+    },
+    {
+      "metric": "ranges_p95",
+      "kind": "count",
+      "value": 3,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster_layout",
+        "entry": "a0-300dpi",
+        "platform": "linux-x86_64",
+        "arm": "row-major",
+        "param": "1080p"
+      }
+    },
+    {
+      "metric": "ranges_max",
+      "kind": "count",
+      "value": 3,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster_layout",
+        "entry": "a0-300dpi",
+        "platform": "linux-x86_64",
+        "arm": "row-major",
+        "param": "1080p"
+      }
+    },
+    {
+      "metric": "viewports",
+      "kind": "count",
+      "value": 1680,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster_layout",
+        "entry": "a0-300dpi",
+        "platform": "linux-x86_64",
+        "arm": "row-major",
+        "param": "1080p"
+      }
+    },
+    {
+      "metric": "ranges_mean",
+      "kind": "count",
+      "value": 3.8169354838709677,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster_layout",
+        "entry": "a0-300dpi",
+        "platform": "linux-x86_64",
+        "arm": "hilbert",
+        "param": "4k"
+      }
+    },
+    {
+      "metric": "ranges_p95",
+      "kind": "count",
+      "value": 5,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster_layout",
+        "entry": "a0-300dpi",
+        "platform": "linux-x86_64",
+        "arm": "hilbert",
+        "param": "4k"
+      }
+    },
+    {
+      "metric": "ranges_max",
+      "kind": "count",
+      "value": 5,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster_layout",
+        "entry": "a0-300dpi",
+        "platform": "linux-x86_64",
+        "arm": "hilbert",
+        "param": "4k"
+      }
+    },
+    {
+      "metric": "viewports",
+      "kind": "count",
+      "value": 1240,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster_layout",
+        "entry": "a0-300dpi",
+        "platform": "linux-x86_64",
+        "arm": "hilbert",
+        "param": "4k"
+      }
+    },
+    {
+      "metric": "ranges_mean",
+      "kind": "count",
+      "value": 5,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster_layout",
+        "entry": "a0-300dpi",
+        "platform": "linux-x86_64",
+        "arm": "row-major",
+        "param": "4k"
+      }
+    },
+    {
+      "metric": "ranges_p95",
+      "kind": "count",
+      "value": 5,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster_layout",
+        "entry": "a0-300dpi",
+        "platform": "linux-x86_64",
+        "arm": "row-major",
+        "param": "4k"
+      }
+    },
+    {
+      "metric": "ranges_max",
+      "kind": "count",
+      "value": 5,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster_layout",
+        "entry": "a0-300dpi",
+        "platform": "linux-x86_64",
+        "arm": "row-major",
+        "param": "4k"
+      }
+    },
+    {
+      "metric": "viewports",
+      "kind": "count",
+      "value": 1240,
+      "unit": "count",
+      "host": "MARS",
+      "cell": {
+        "table": "raster_layout",
+        "entry": "a0-300dpi",
+        "platform": "linux-x86_64",
+        "arm": "row-major",
+        "param": "4k"
+      }
+    }
+  ],
+  "notTaken": [],
+  "outOfPlainRange": [],
+  "combinedAt": "2026-12-15T05:16:46.186Z",
+  "integrity": {
+    "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "document": "sha256:dd673d6fc2f8ea97ff02f5ea626df736b94c65e376337528cf06144955d27fe5"
+  }
+}

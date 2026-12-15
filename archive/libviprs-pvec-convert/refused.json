@@ -1,0 +1,325 @@
+{
+  "schema": "refused",
+  "schemaVersion": 1,
+  "suite": "libviprs.pvec-convert",
+  "refused": [
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pvec-benchmarks.md",
+        "line": 45,
+        "section": "Provider extraction (N8.2, #1433)",
+        "rows": 4
+      },
+      "class": "host-in-prose",
+      "reason": "the host is in the prose of the same file, line 42 (\"Measured on MARS (x86_64-linux-mars, native, 28 cpus)\"), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from",
+      "evidenceLine": 42,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pvec-benchmarks.md",
+        "line": 73,
+        "section": "Block recursion sweep",
+        "rows": 16
+      },
+      "class": "host-in-prose",
+      "reason": "the host is in the prose of the same file, line 338 (\"The tables above (apart from the bounded-memory rows after the stack) are x86_64 native on MARS\"), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from",
+      "evidenceLine": 338,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pvec-benchmarks.md",
+        "line": 122,
+        "section": "View and transform normalization (N8.3, #1436)",
+        "rows": 9
+      },
+      "class": "host-in-prose",
+      "reason": "the host is in the prose of the same file, line 338 (\"The tables above (apart from the bounded-memory rows after the stack) are x86_64 native on MARS\"), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from",
+      "evidenceLine": 338,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pvec-benchmarks.md",
+        "line": 142,
+        "section": "Transform classes",
+        "rows": 8
+      },
+      "class": "host-in-prose",
+      "reason": "the host is in the prose of the same file, line 338 (\"The tables above (apart from the bounded-memory rows after the stack) are x86_64 native on MARS\"), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from",
+      "evidenceLine": 338,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pvec-benchmarks.md",
+        "line": 172,
+        "section": "Artifact generation and size (N8.5, #1442)",
+        "rows": 5
+      },
+      "class": "host-in-prose",
+      "reason": "the host is in the prose of the same file, line 338 (\"The tables above (apart from the bounded-memory rows after the stack) are x86_64 native on MARS\"), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from",
+      "evidenceLine": 338,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pvec-benchmarks.md",
+        "line": 221,
+        "section": "Bounded-memory generation (N8.4, #1440)",
+        "rows": 9
+      },
+      "class": "host-in-prose",
+      "reason": "the host is in the prose of the same file, line 338 (\"The tables above (apart from the bounded-memory rows after the stack) are x86_64 native on MARS\"), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from",
+      "evidenceLine": 338,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pvec-benchmarks.md",
+        "line": 239,
+        "section": "Bounded-memory generation (N8.4, #1440)",
+        "rows": 5
+      },
+      "class": "host-in-prose",
+      "reason": "the host is in the prose of the same file, line 338 (\"The tables above (apart from the bounded-memory rows after the stack) are x86_64 native on MARS\"), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from",
+      "evidenceLine": 338,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pvec-benchmarks.md",
+        "line": 253,
+        "section": "Peak by stage",
+        "rows": 18
+      },
+      "class": "host-in-prose",
+      "reason": "the host is in the prose of the same file, line 338 (\"The tables above (apart from the bounded-memory rows after the stack) are x86_64 native on MARS\"), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from",
+      "evidenceLine": 338,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pvec-benchmarks.md",
+        "line": 294,
+        "section": "After the stack (N8.4 close-out, #1481)",
+        "rows": 3
+      },
+      "class": "host-in-prose",
+      "reason": "the host is in the prose of the same file, line 300 (mercury (aarch64-linux-mercury) and the NAS (x86_64-linux-nas), one column each), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from",
+      "evidenceLine": 300,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pvec-benchmarks.md",
+        "line": 304,
+        "section": "After the stack (N8.4 close-out, #1481)",
+        "rows": 6
+      },
+      "class": "host-in-prose",
+      "reason": "the host is in the prose of the same file, line 300 (mercury (aarch64-linux-mercury) and the NAS (x86_64-linux-nas), one column each), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from",
+      "evidenceLine": 300,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pvec-benchmarks.md",
+        "line": 349,
+        "section": "Provider extraction, arm64",
+        "rows": 4
+      },
+      "class": "transcript",
+      "reason": "transcript of the aarch64-linux-mercury rows of tests/fixtures/pvec_bench_baseline.json (line 338: the committed baseline carries these rows under that platform), imported in archive/libviprs-pvec-convert with min, max and the unstable flag; a second import from here would add a MERCURY run dated by the doc commit that never happened",
+      "evidenceLine": 338,
+      "codes": []
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pvec-benchmarks.md",
+        "line": 385,
+        "section": "Normalization, arm64",
+        "rows": 9
+      },
+      "class": "transcript",
+      "reason": "transcript of the aarch64-linux-mercury rows of tests/fixtures/pvec_bench_baseline.json (line 338: the committed baseline carries these rows under that platform), imported in archive/libviprs-pvec-convert with min, max and the unstable flag; a second import from here would add a MERCURY run dated by the doc commit that never happened",
+      "evidenceLine": 338,
+      "codes": []
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pvec-benchmarks.md",
+        "line": 399,
+        "section": "Normalization, arm64",
+        "rows": 8
+      },
+      "class": "transcript",
+      "reason": "transcript of the aarch64-linux-mercury rows of tests/fixtures/pvec_bench_baseline.json (line 338: the committed baseline carries these rows under that platform), imported in archive/libviprs-pvec-convert with min, max and the unstable flag; a second import from here would add a MERCURY run dated by the doc commit that never happened",
+      "evidenceLine": 338,
+      "codes": []
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pvec-benchmarks.md",
+        "line": 416,
+        "section": "Generation and size, arm64",
+        "rows": 5
+      },
+      "class": "transcript",
+      "reason": "transcript of the aarch64-linux-mercury rows of tests/fixtures/pvec_bench_baseline.json (line 338: the committed baseline carries these rows under that platform), imported in archive/libviprs-pvec-convert with min, max and the unstable flag; a second import from here would add a MERCURY run dated by the doc commit that never happened",
+      "evidenceLine": 338,
+      "codes": []
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pvec-benchmarks.md",
+        "line": 437,
+        "section": "Tuning the conversion queue (N8.6, #1443)",
+        "rows": 6
+      },
+      "class": "not-a-measurement",
+      "reason": "a table of the conversion's constants and the value chosen (line 430: the one tunable that can be swept), not a measured run",
+      "evidenceLine": 430,
+      "codes": []
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pvec-benchmarks.md",
+        "line": 461,
+        "section": "The sweep, and what I am not claiming from it",
+        "rows": 11
+      },
+      "class": "host-in-prose",
+      "reason": "the host is in the prose of the same file, line 459 (\"The two sweeps on MARS were unusable ... so I took a third on mercury (aarch64-linux-mercury, native, idle)\", and the table is the mercury one), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from",
+      "evidenceLine": 459,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pvec-benchmarks.md",
+        "line": 488,
+        "section": "Instanced form byte model (E3.3b, #1843)",
+        "rows": 4
+      },
+      "class": "not-a-measurement",
+      "reason": "a byte model priced from the flattener's counters (line 480: \"the bytes are the plain geometry write\"), not a run on a host",
+      "evidenceLine": 480,
+      "codes": []
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pvec-benchmarks.md",
+        "line": 497,
+        "section": "Instanced form byte model (E3.3b, #1843)",
+        "rows": 2
+      },
+      "class": "not-a-measurement",
+      "reason": "a byte model priced from the flattener's counters (line 480: \"the bytes are the plain geometry write\"), not a run on a host",
+      "evidenceLine": 480,
+      "codes": []
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pvec-benchmarks.md",
+        "line": 508,
+        "section": "Viewport model (counts, no timing)",
+        "rows": 6
+      },
+      "class": "not-a-measurement",
+      "reason": "counts of a viewport model (line 504: \"counts, no timing\"), not a run on a host",
+      "evidenceLine": 504,
+      "codes": []
+    }
+  ]
+}

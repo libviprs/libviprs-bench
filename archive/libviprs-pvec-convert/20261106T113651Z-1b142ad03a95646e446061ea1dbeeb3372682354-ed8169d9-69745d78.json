@@ -1,0 +1,5363 @@
+{
+  "schema": "bench-run",
+  "schemaVersion": 1,
+  "family": "bench-run",
+  "suite": "libviprs.pvec-convert",
+  "role": "history",
+  "startedAt": "2026-11-06T11:36:51Z",
+  "finishedAt": null,
+  "legacy": true,
+  "disturbed": false,
+  "source": {
+    "repo": "libviprs/libviprs",
+    "commit": "1b142ad03a95646e446061ea1dbeeb3372682354",
+    "path": "tests/fixtures/pvec_bench_baseline.json",
+    "rows": 24,
+    "startedAtFrom": "the commit date of the source commit, not a measured start",
+    "measuredCommit": false,
+    "cleanTree": "unrecorded",
+    "hostFrom": "the platform key of each row, <arch>-<os>-<host>, set by LIBVIPRS_BENCH_HOST",
+    "why": null,
+    "platform": "x86_64-linux-nas"
+  },
+  "provenance": {
+    "hostName": "NAS",
+    "os": "linux",
+    "arch": "x86_64",
+    "cpuModel": "unrecorded",
+    "ncpu": null,
+    "kernel": "unrecorded",
+    "containerLimits": null,
+    "emulated": false,
+    "commit": "1b142ad03a95646e446061ea1dbeeb3372682354",
+    "dirty": false,
+    "allowDirty": false,
+    "library": {
+      "commit": "1b142ad03a95646e446061ea1dbeeb3372682354",
+      "dirty": false
+    },
+    "pvec": null,
+    "node": {
+      "rustc": "unrecorded",
+      "cargo": "unrecorded",
+      "buildProfile": "release",
+      "buildFlags": "",
+      "rustflags": "",
+      "debugAssertions": false,
+      "features": []
+    },
+    "lockfileHash": "unrecorded"
+  },
+  "load": null,
+  "harness": {
+    "name": "pvec-bench",
+    "version": "unrecorded",
+    "commit": "1b142ad03a95646e446061ea1dbeeb3372682354",
+    "driver": "unrecorded",
+    "queueJob": null,
+    "ticket": null
+  },
+  "fixtures": [
+    {
+      "id": "libviprs.pvec-convert/corpus",
+      "digest": "unrecorded"
+    }
+  ],
+  "corpusLockDigest": null,
+  "protocol": {
+    "warmups": null,
+    "runs": 3,
+    "statistic": "median"
+  },
+  "rows": [
+    {
+      "metric": "allocated_bytes",
+      "kind": "bytes",
+      "value": 83572000,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "artifact_bytes",
+      "kind": "bytes",
+      "value": 355928,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_reread",
+      "kind": "bytes",
+      "value": 0,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_spilled",
+      "kind": "bytes",
+      "value": 0,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 11220,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 37310464,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "spill_count",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_bytes_per_entity",
+      "kind": "bytes",
+      "value": 1571.4185383244208,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 17631316,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_max",
+      "kind": "time",
+      "value": 0.250250715,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_median",
+      "kind": "time",
+      "value": 0.209445688,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_min",
+      "kind": "time",
+      "value": 0.1780307,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "allocated_bytes",
+      "kind": "bytes",
+      "value": 165732554,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "artifact_bytes",
+      "kind": "bytes",
+      "value": 706824,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_reread",
+      "kind": "bytes",
+      "value": 0,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_spilled",
+      "kind": "bytes",
+      "value": 0,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 22440,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 64991232,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "spill_count",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_bytes_per_entity",
+      "kind": "bytes",
+      "value": 1560.355882352941,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 35014386,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_max",
+      "kind": "time",
+      "value": 0.494890258,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_median",
+      "kind": "time",
+      "value": 0.427476949,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_min",
+      "kind": "time",
+      "value": 0.327637309,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "allocated_bytes",
+      "kind": "bytes",
+      "value": 330012111,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "artifact_bytes",
+      "kind": "bytes",
+      "value": 1399120,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_reread",
+      "kind": "bytes",
+      "value": 0,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_spilled",
+      "kind": "bytes",
+      "value": 0,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 44880,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 119775232,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "spill_count",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_bytes_per_entity",
+      "kind": "bytes",
+      "value": 1554.837210338681,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 69781094,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_max",
+      "kind": "time",
+      "value": 1.043551529,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_median",
+      "kind": "time",
+      "value": 0.960677423,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_min",
+      "kind": "time",
+      "value": 0.890138538,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "allocated_bytes",
+      "kind": "bytes",
+      "value": 2012258245,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "artifact_bytes",
+      "kind": "bytes",
+      "value": 11123312,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_reread",
+      "kind": "bytes",
+      "value": 0,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_spilled",
+      "kind": "bytes",
+      "value": 0,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 512500,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 899776512,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "spill_count",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_bytes_per_entity",
+      "kind": "bytes",
+      "value": 1353.4838985365855,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 693660498,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_max",
+      "kind": "time",
+      "value": 7.758462505,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_median",
+      "kind": "time",
+      "value": 7.204295952,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_min",
+      "kind": "time",
+      "value": 6.317657659,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "allocated_bytes",
+      "kind": "bytes",
+      "value": 4024045474,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "artifact_bytes",
+      "kind": "bytes",
+      "value": 22225400,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_reread",
+      "kind": "bytes",
+      "value": 0,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_spilled",
+      "kind": "bytes",
+      "value": 0,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 1025000,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 1768919040,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "spill_count",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_bytes_per_entity",
+      "kind": "bytes",
+      "value": 1353.2387502439024,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 1387069719,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_max",
+      "kind": "time",
+      "value": 15.091623077,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_median",
+      "kind": "time",
+      "value": 14.54138751,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_min",
+      "kind": "time",
+      "value": 13.412833938,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "allocated_bytes",
+      "kind": "bytes",
+      "value": 8038797612,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "artifact_bytes",
+      "kind": "bytes",
+      "value": 44004416,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "bytes_reread",
+      "kind": "bytes",
+      "value": 0,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "bytes_spilled",
+      "kind": "bytes",
+      "value": 0,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 2050000,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 3545374720,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "spill_count",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "tracked_bytes_per_entity",
+      "kind": "bytes",
+      "value": 1353.1141770731708,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 2773884063,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "wall_secs_max",
+      "kind": "time",
+      "value": 33.199450498,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "wall_secs_median",
+      "kind": "time",
+      "value": 30.549528385,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "wall_secs_min",
+      "kind": "time",
+      "value": 26.589325463,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "allocated_bytes",
+      "kind": "bytes",
+      "value": 66704072,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "artifact_bytes",
+      "kind": "bytes",
+      "value": 938416,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_reread",
+      "kind": "bytes",
+      "value": 0,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_spilled",
+      "kind": "bytes",
+      "value": 0,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 5000,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 33914880,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "spill_count",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_bytes_per_entity",
+      "kind": "bytes",
+      "value": 4106.1494,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 20530747,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_max",
+      "kind": "time",
+      "value": 0.190377142,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_median",
+      "kind": "time",
+      "value": 0.183157335,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_min",
+      "kind": "time",
+      "value": 0.127016435,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "allocated_bytes",
+      "kind": "bytes",
+      "value": 132295219,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "artifact_bytes",
+      "kind": "bytes",
+      "value": 1872248,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_reread",
+      "kind": "bytes",
+      "value": 0,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_spilled",
+      "kind": "bytes",
+      "value": 0,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 10000,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 57552896,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "spill_count",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_bytes_per_entity",
+      "kind": "bytes",
+      "value": 3984.2775,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 39842775,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_max",
+      "kind": "time",
+      "value": 0.246120849,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_median",
+      "kind": "time",
+      "value": 0.222274975,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_min",
+      "kind": "time",
+      "value": 0.204814759,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "allocated_bytes",
+      "kind": "bytes",
+      "value": 263761618,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "artifact_bytes",
+      "kind": "bytes",
+      "value": 3740048,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_reread",
+      "kind": "bytes",
+      "value": 0,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_spilled",
+      "kind": "bytes",
+      "value": 0,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 20000,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 103321600,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "spill_count",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_bytes_per_entity",
+      "kind": "bytes",
+      "value": 3947.8313,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 78956626,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_max",
+      "kind": "time",
+      "value": 0.438671165,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_median",
+      "kind": "time",
+      "value": 0.372853271,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_min",
+      "kind": "time",
+      "value": 0.358186214,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/direct/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "none",
+        "strategy": "direct",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "allocated_bytes",
+      "kind": "bytes",
+      "value": 104888191,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "artifact_bytes",
+      "kind": "bytes",
+      "value": 366720,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_spilled",
+      "kind": "bytes",
+      "value": 1316806,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 11220,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 37580800,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "spill_count",
+      "kind": "count",
+      "value": 5,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_bytes_per_entity",
+      "kind": "bytes",
+      "value": 1571.4185383244208,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 17631316,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_max",
+      "kind": "time",
+      "value": 0.224036328,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_median",
+      "kind": "time",
+      "value": 0.222328332,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_min",
+      "kind": "time",
+      "value": 0.175674686,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "allocated_bytes",
+      "kind": "bytes",
+      "value": 208486428,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "artifact_bytes",
+      "kind": "bytes",
+      "value": 729368,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_spilled",
+      "kind": "bytes",
+      "value": 2629818,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 22440,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 64745472,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "spill_count",
+      "kind": "count",
+      "value": 5,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_bytes_per_entity",
+      "kind": "bytes",
+      "value": 1560.355882352941,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 35014386,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_max",
+      "kind": "time",
+      "value": 0.557241667,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_median",
+      "kind": "time",
+      "value": 0.466830664,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_min",
+      "kind": "time",
+      "value": 0.460938763,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "allocated_bytes",
+      "kind": "bytes",
+      "value": 415618541,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "artifact_bytes",
+      "kind": "bytes",
+      "value": 1449640,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_spilled",
+      "kind": "bytes",
+      "value": 5250854,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 44880,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 120037376,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "spill_count",
+      "kind": "count",
+      "value": 5,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_bytes_per_entity",
+      "kind": "bytes",
+      "value": 1554.837210338681,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 69781094,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_max",
+      "kind": "time",
+      "value": 0.781255192,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_median",
+      "kind": "time",
+      "value": 0.776126246,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_min",
+      "kind": "time",
+      "value": 0.775757974,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/block_heavy/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "block_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "allocated_bytes",
+      "kind": "bytes",
+      "value": 4038393653,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "artifact_bytes",
+      "kind": "bytes",
+      "value": 13677400,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_spilled",
+      "kind": "bytes",
+      "value": 136902320,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 512500,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 899076096,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "spill_count",
+      "kind": "count",
+      "value": 11,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_bytes_per_entity",
+      "kind": "bytes",
+      "value": 1353.4839453658537,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 693660522,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_max",
+      "kind": "time",
+      "value": 5.694522087,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_median",
+      "kind": "time",
+      "value": 5.582005525,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_min",
+      "kind": "time",
+      "value": 5.386817055,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "allocated_bytes",
+      "kind": "bytes",
+      "value": 8462925760,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "artifact_bytes",
+      "kind": "bytes",
+      "value": 28478920,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_spilled",
+      "kind": "bytes",
+      "value": 274821612,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 1025000,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 1769340928,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "spill_count",
+      "kind": "count",
+      "value": 16,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_bytes_per_entity",
+      "kind": "bytes",
+      "value": 1353.2387502439024,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 1387069719,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_max",
+      "kind": "time",
+      "value": 12.363796472,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_median",
+      "kind": "time",
+      "value": 11.686343244,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_min",
+      "kind": "time",
+      "value": 11.564855309,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "allocated_bytes",
+      "kind": "bytes",
+      "value": 16174408120,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "artifact_bytes",
+      "kind": "bytes",
+      "value": 54310312,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "bytes_spilled",
+      "kind": "bytes",
+      "value": 547200329,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 2050000,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 3545526272,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "spill_count",
+      "kind": "count",
+      "value": 26,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "tracked_bytes_per_entity",
+      "kind": "bytes",
+      "value": 1353.1141980487805,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 2773884106,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "wall_secs_max",
+      "kind": "time",
+      "value": 24.665829995,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "wall_secs_median",
+      "kind": "time",
+      "value": 22.507393547,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "wall_secs_min",
+      "kind": "time",
+      "value": 22.25401041,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/large_industrial/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "false",
+        "within_rss_ceiling": "false",
+        "within_tracked_ceiling": "false"
+      }
+    },
+    {
+      "metric": "allocated_bytes",
+      "kind": "bytes",
+      "value": 160282178,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "artifact_bytes",
+      "kind": "bytes",
+      "value": 938416,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_spilled",
+      "kind": "bytes",
+      "value": 3048868,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 5000,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 33087488,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "spill_count",
+      "kind": "count",
+      "value": 5,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_bytes_per_entity",
+      "kind": "bytes",
+      "value": 3918.3194,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 19591597,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_max",
+      "kind": "time",
+      "value": 0.202865958,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_median",
+      "kind": "time",
+      "value": 0.183655433,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_min",
+      "kind": "time",
+      "value": 0.157770368,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x0.5",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "0.5",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "allocated_bytes",
+      "kind": "bytes",
+      "value": 319302748,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "artifact_bytes",
+      "kind": "bytes",
+      "value": 1872248,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_spilled",
+      "kind": "bytes",
+      "value": 6095356,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 10000,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 56774656,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "spill_count",
+      "kind": "count",
+      "value": 5,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_bytes_per_entity",
+      "kind": "bytes",
+      "value": 3894.1203,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 38941203,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_max",
+      "kind": "time",
+      "value": 0.278476333,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_median",
+      "kind": "time",
+      "value": 0.260221772,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_min",
+      "kind": "time",
+      "value": 0.226058722,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x1.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "allocated_bytes",
+      "kind": "bytes",
+      "value": 637641101,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "artifact_bytes",
+      "kind": "bytes",
+      "value": 3740048,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_spilled",
+      "kind": "bytes",
+      "value": 12186498,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 20000,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 103309312,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "spill_count",
+      "kind": "count",
+      "value": 5,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_bytes_per_entity",
+      "kind": "bytes",
+      "value": 3881.52665,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 77630533,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_max",
+      "kind": "time",
+      "value": 0.55848048,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_median",
+      "kind": "time",
+      "value": 0.440367618,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_min",
+      "kind": "time",
+      "value": 0.432550319,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill/spline_heavy/x2.0",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "spline_heavy",
+        "rss_is_per_run": "true",
+        "scale": "2.0",
+        "spill_budget": "67108864",
+        "strategy": "spill",
+        "unstable": "true",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "allocated_bytes",
+      "kind": "bytes",
+      "value": 8447187874,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b128MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "134217728",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "artifact_bytes",
+      "kind": "bytes",
+      "value": 28478920,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b128MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "134217728",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_spilled",
+      "kind": "bytes",
+      "value": 274821612,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b128MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "134217728",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 1025000,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b128MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "134217728",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 1768996864,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b128MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "134217728",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "spill_count",
+      "kind": "count",
+      "value": 11,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b128MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "134217728",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_bytes_per_entity",
+      "kind": "bytes",
+      "value": 1353.2387502439024,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b128MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "134217728",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 1387069719,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b128MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "134217728",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_max",
+      "kind": "time",
+      "value": 12.481096559,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b128MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "134217728",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_median",
+      "kind": "time",
+      "value": 11.788778195999999,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b128MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "134217728",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_min",
+      "kind": "time",
+      "value": 11.469524962,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b128MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "134217728",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "allocated_bytes",
+      "kind": "bytes",
+      "value": 8099865303,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b256MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "268435456",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "artifact_bytes",
+      "kind": "bytes",
+      "value": 28478920,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b256MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "268435456",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_spilled",
+      "kind": "bytes",
+      "value": 122496612,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b256MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "268435456",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 1025000,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b256MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "268435456",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 1769369600,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b256MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "268435456",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "spill_count",
+      "kind": "count",
+      "value": 5,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b256MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "268435456",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_bytes_per_entity",
+      "kind": "bytes",
+      "value": 1353.238792195122,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b256MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "268435456",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 1387069762,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b256MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "268435456",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_max",
+      "kind": "time",
+      "value": 12.166705613,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b256MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "268435456",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_median",
+      "kind": "time",
+      "value": 11.294565891,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b256MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "268435456",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_min",
+      "kind": "time",
+      "value": 11.017676491,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b256MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "268435456",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "allocated_bytes",
+      "kind": "bytes",
+      "value": 8462925760,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b64MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "artifact_bytes",
+      "kind": "bytes",
+      "value": 28478920,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b64MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "bytes_spilled",
+      "kind": "bytes",
+      "value": 274821612,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b64MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 1025000,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b64MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "peak",
+      "value": 1769340928,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b64MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "spill_count",
+      "kind": "count",
+      "value": 16,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b64MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_bytes_per_entity",
+      "kind": "bytes",
+      "value": 1353.2387502439024,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b64MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 1387069719,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b64MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_max",
+      "kind": "time",
+      "value": 12.363796472,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b64MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_median",
+      "kind": "time",
+      "value": 11.686343244,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b64MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "wall_secs_min",
+      "kind": "time",
+      "value": 11.564855309,
+      "unit": "s",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory/spill_budget/large_industrial/b64MiB",
+        "bench": "bounded_memory",
+        "bytes_reread": "not exposed by the facade",
+        "cell": "large_industrial",
+        "rss_is_per_run": "true",
+        "scale": "1.0",
+        "spill_budget": "67108864",
+        "strategy": "spill_budget",
+        "unstable": "false",
+        "within_rss_ceiling": "true",
+        "within_tracked_ceiling": "true"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 512500,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x0.5",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "0.5",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_classify_held",
+      "kind": "bytes",
+      "value": 536065963,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x0.5",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "0.5",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_classify_peak",
+      "kind": "peak",
+      "value": 693615366,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x0.5",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "0.5",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_flatten_held",
+      "kind": "bytes",
+      "value": 569925638,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x0.5",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "0.5",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_flatten_peak",
+      "kind": "peak",
+      "value": 569927811,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x0.5",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "0.5",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_open_held",
+      "kind": "bytes",
+      "value": 217495200,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x0.5",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "0.5",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_open_peak",
+      "kind": "peak",
+      "value": 278212635,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x0.5",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "0.5",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_report_held",
+      "kind": "bytes",
+      "value": 360714460,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x0.5",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "0.5",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_report_peak",
+      "kind": "peak",
+      "value": 439956262,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x0.5",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "0.5",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_view_held",
+      "kind": "bytes",
+      "value": 387009621,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x0.5",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "0.5",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_view_peak",
+      "kind": "peak",
+      "value": 452023905,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x0.5",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "0.5",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_write_held",
+      "kind": "bytes",
+      "value": 396905617,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x0.5",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "0.5",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_write_peak",
+      "kind": "peak",
+      "value": 664070987,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x0.5",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "0.5",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 693615366,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x0.5",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "0.5",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 1025000,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x1.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "1.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_classify_held",
+      "kind": "bytes",
+      "value": 1071819935,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x1.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "1.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_classify_peak",
+      "kind": "peak",
+      "value": 1387024523,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x1.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "1.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_flatten_held",
+      "kind": "bytes",
+      "value": 1139630562,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x1.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "1.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_flatten_peak",
+      "kind": "peak",
+      "value": 1139632735,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x1.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "1.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_open_held",
+      "kind": "bytes",
+      "value": 434771628,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x1.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "1.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_open_peak",
+      "kind": "peak",
+      "value": 556231171,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x1.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "1.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_report_held",
+      "kind": "bytes",
+      "value": 721250704,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x1.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "1.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_report_peak",
+      "kind": "peak",
+      "value": 879716114,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x1.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "1.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_view_held",
+      "kind": "bytes",
+      "value": 773799189,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x1.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "1.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_view_peak",
+      "kind": "peak",
+      "value": 903825185,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x1.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "1.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_write_held",
+      "kind": "bytes",
+      "value": 793615469,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x1.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "1.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_write_peak",
+      "kind": "peak",
+      "value": 1327966735,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x1.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "1.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 1387024523,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x1.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "1.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "entities",
+      "kind": "count",
+      "value": 2050000,
+      "unit": "count",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x2.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "2.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_classify_held",
+      "kind": "bytes",
+      "value": 2143323823,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x2.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "2.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_classify_peak",
+      "kind": "peak",
+      "value": 2773838867,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x2.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "2.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_flatten_held",
+      "kind": "bytes",
+      "value": 2279036354,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x2.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "2.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_flatten_peak",
+      "kind": "peak",
+      "value": 2279038527,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x2.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "2.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_open_held",
+      "kind": "bytes",
+      "value": 869320428,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x2.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "2.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_open_peak",
+      "kind": "peak",
+      "value": 1112260131,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x2.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "2.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_report_held",
+      "kind": "bytes",
+      "value": 1442319136,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x2.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "2.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_report_peak",
+      "kind": "peak",
+      "value": 1758806602,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x2.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "2.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_view_held",
+      "kind": "bytes",
+      "value": 1547374269,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x2.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "2.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_view_peak",
+      "kind": "peak",
+      "value": 1807423689,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x2.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "2.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_write_held",
+      "kind": "bytes",
+      "value": 1586605957,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x2.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "2.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "stages_write_peak",
+      "kind": "peak",
+      "value": 2655754175,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x2.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "2.0",
+        "strategy": "direct"
+      }
+    },
+    {
+      "metric": "tracked_peak",
+      "kind": "peak",
+      "value": 2773838867,
+      "unit": "bytes",
+      "host": "NAS",
+      "cell": {
+        "key": "bounded_memory_stages/direct/large_industrial/x2.0",
+        "bench": "bounded_memory_stages",
+        "cell": "large_industrial",
+        "scale": "2.0",
+        "strategy": "direct"
+      }
+    }
+  ],
+  "notTaken": [],
+  "outOfPlainRange": [],
+  "combinedAt": "2026-12-15T06:04:27.685Z",
+  "integrity": {
+    "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "document": "sha256:530e1034ec124055d659206e7c34e1d17e88a84219f707ba1f54907b6bcf1aaf"
+  }
+}
