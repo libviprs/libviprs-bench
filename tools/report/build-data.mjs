@@ -61,10 +61,24 @@ function seriesKey(row) {
   return row.metric + ' ' + cell;
 }
 
-function rowsByKey(doc) {
+function remap(entries, row) {
+  const slash = row.metric.lastIndexOf('/') + 1;
+  const name = row.metric.slice(slash);
+  const cell = row.cell !== null && typeof row.cell === 'object' && !Array.isArray(row.cell) ? row.cell : null;
+  const entry = entries.find(
+    (e) =>
+      e.from === name &&
+      Object.entries(e.when ?? {}).every(([field, allowed]) => cell !== null && allowed.includes(String(cell[field]))),
+  );
+  if (!entry) return row;
+  return { ...row, metric: row.metric.slice(0, slash) + entry.to, cell: entry.cell ? { ...cell, ...entry.cell } : row.cell };
+}
+
+function rowsByKey(doc, entries) {
   const found = new Map();
-  for (const row of Array.isArray(doc.rows) ? doc.rows : []) {
-    if (typeof row.metric !== 'string') continue;
+  for (const source of Array.isArray(doc.rows) ? doc.rows : []) {
+    if (typeof source.metric !== 'string') continue;
+    const row = remap(entries, source);
     const key = seriesKey(row);
     if (!found.has(key)) found.set(key, row);
   }
@@ -167,15 +181,15 @@ function compare(rules, metric, spread, base, head, baseRunId) {
 
 const byGain = (a, b) => (b.gain === a.gain ? a.benchmarkId.localeCompare(b.benchmarkId) : b.gain - a.gain);
 
-function buildSuite({ rules, runs, suite }) {
+function buildSuite({ rules, runs, suite }, entries) {
   const known = new Map(suite.metrics.map((m) => [m.name, m]));
   const baselineIds = runs.filter((r) => r.entry.role === 'baseline').map((r) => r.entry.runId);
-  const rowsOf = runs.map(({ doc }) => rowsByKey(doc));
+  const rowsOf = runs.map(({ doc }) => rowsByKey(doc, entries));
   const notTakenOf = runs.map(({ doc }) => {
     const found = new Map();
     for (const item of Array.isArray(doc.notTaken) ? doc.notTaken : []) {
       if (item !== null && typeof item === 'object' && typeof item.metric === 'string' && typeof item.note === 'string') {
-        found.set(seriesKey(item), item.note);
+        found.set(seriesKey(remap(entries, item)), item.note);
       }
     }
     return found;
@@ -282,8 +296,10 @@ function buildSuite({ rules, runs, suite }) {
   return { id: suite.id, baselines: baselineIds, runs: runRecords, benchmarks };
 }
 
-export function buildData({ archive, suites }) {
+export function buildData({ archive, suites, metricMap }) {
   const inventory = typeof suites === 'string' ? readJson(suites) : suites;
+  const mapPath = typeof suites === 'string' ? join(dirname(resolve(suites)), 'metric-map.json') : null;
+  const table = metricMap ?? (mapPath !== null && existsSync(mapPath) ? readJson(mapPath) : { suites: {} });
   const dirs = readJson(join(archive, 'index.json'))
     .map((entry) => entry.suite)
     .sort();
@@ -293,7 +309,7 @@ export function buildData({ archive, suites }) {
     suites: dirs
       .map((dir) => loadSuite(archive, dir, inventory))
       .filter((loaded) => loaded !== null)
-      .map(buildSuite),
+      .map((loaded) => buildSuite(loaded, table.suites[loaded.suite.id]?.map ?? [])),
   };
 }
 
