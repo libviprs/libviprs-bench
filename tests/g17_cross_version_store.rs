@@ -3,35 +3,29 @@ use std::path::{Path, PathBuf};
 use libviprs_bench::cross_version_store::read;
 use serde_json::{Value, json};
 
-fn document(
-    started: &str,
-    versions: [&str; 3],
-    wall: [f64; 3],
-    gdal_version: Option<&str>,
-) -> Value {
-    let names = ["pvec", "pmtiles", "gdal-cog"];
-    let mut libraries = serde_json::Map::new();
-    let mut samples = Vec::new();
-    for (i, name) in names.iter().enumerate() {
-        libraries.insert(
-            name.to_string(),
-            json!({"package": "libviprs", "version": versions[i], "commit": format!("{}{}", name, versions[i])}),
-        );
-        samples.push(json!({"library": name, "key": "generate_scan.wall", "median": wall[i]}));
-        samples.push(json!({"library": name, "key": "generate_scan.peak_rss", "median": 1000.0 * (i as f64 + 1.0)}));
-        samples.push(json!({"library": name, "key": "generate_scan.output_bytes", "median": 10.0 * (i as f64 + 1.0)}));
+const REAL_DOCUMENT: &str =
+    "20261031T185444Z-428eaab59a0f415f6446e441ede33450023a94fc-80c9e360.json";
+
+fn archive_storage() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("archive/storage")
+}
+
+fn real_document() -> Value {
+    let body = std::fs::read_to_string(archive_storage().join(REAL_DOCUMENT)).expect("real document");
+    serde_json::from_str(&body).expect("real document parses")
+}
+
+fn earlier_release(version: &str, started: &str, pmtiles_wall: f64) -> Value {
+    let mut doc = real_document();
+    doc["startedAt"] = json!(started);
+    doc["provenance"]["library"]["version"] = json!(version);
+    doc["provenance"]["library"]["commit"] = json!("0123456789abcdef0123456789abcdef01234567");
+    for cell in doc["cells"].as_array_mut().expect("cells") {
+        if cell["backend"] == "pmtiles" && cell["key"] == "generate_scan.wall" {
+            cell["median"] = json!(pmtiles_wall);
+        }
     }
-    let tools = match gdal_version {
-        Some(v) => json!({"gdal-cog": {"version": v}}),
-        None => json!({"gdal-cog": {"unavailable": "no gdal"}}),
-    };
-    json!({
-        "startedAt": started,
-        "host": {"arch": "x86_64"},
-        "libraries": libraries,
-        "provenance": {"invocation": {"resolved": {"externalTools": tools}}},
-        "samples": samples,
-    })
+    doc
 }
 
 fn store(name: &str, docs: &[(&str, Value, bool)]) -> PathBuf {
@@ -56,25 +50,11 @@ fn store(name: &str, docs: &[(&str, Value, bool)]) -> PathBuf {
 fn release_and_latest() -> Vec<(&'static str, Value, bool)> {
     vec![
         (
-            "a.json",
-            document(
-                "2026-10-24T06:26:24Z",
-                ["0.6.0", "0.6.0", "0.6.0"],
-                [100.0, 200.0, 300.0],
-                Some("GDAL 3.6.2"),
-            ),
+            "previous.json",
+            earlier_release("0.6.0", "2026-10-24T06:26:24.000Z", 7000.5),
             true,
         ),
-        (
-            "b.json",
-            document(
-                "2026-10-31T18:54:44Z",
-                ["0.6.1", "0.6.1", "0.6.1"],
-                [111.0, 222.0, 333.0],
-                Some("GDAL 3.8.4, released 2024/01/04"),
-            ),
-            true,
-        ),
+        ("latest.json", real_document(), true),
     ]
 }
 
@@ -91,12 +71,13 @@ fn the_pvec_row_sits_next_to_the_previous_releases_pmtiles_row_and_the_gdal_row(
         ["pvec", "pmtiles", "gdal-cog"]
     );
     assert_eq!(rows[0].version, "0.6.1");
-    assert_eq!(rows[0].wall_ms, 111.0);
+    assert_eq!(rows[0].commit, "428eaab59a0f415f6446e441ede33450023a94fc");
+    assert_eq!(rows[0].wall_ms, 8309.525106000001);
     assert_eq!(rows[1].version, "0.6.0");
-    assert_eq!(rows[1].wall_ms, 200.0);
-    assert_eq!(rows[1].commit, "pmtiles0.6.0");
+    assert_eq!(rows[1].wall_ms, 7000.5);
+    assert_eq!(rows[1].commit, "0123456789abcdef0123456789abcdef01234567");
     assert_eq!(rows[2].version, "0.6.1");
-    assert_eq!(rows[2].wall_ms, 333.0);
+    assert_eq!(rows[2].wall_ms, 1960.7957379999998);
     assert_eq!(rows[0].arch, "x86_64");
     gone(&dir);
 }
@@ -107,7 +88,7 @@ fn the_gdal_row_carries_the_version_of_the_tool_that_ran() {
     let rows = read(&dir).expect("rows");
     assert_eq!(
         rows[2].tool_version.as_deref(),
-        Some("GDAL 3.8.4, released 2024/01/04")
+        Some("GDAL 3.6.2, released 2023/01/02")
     );
     assert_eq!(rows[0].tool_version, None);
     assert_eq!(rows[1].tool_version, None);
@@ -118,10 +99,10 @@ fn the_gdal_row_carries_the_version_of_the_tool_that_ran() {
 fn peak_and_output_come_from_the_same_document_as_the_wall_time() {
     let dir = store("peak", &release_and_latest());
     let rows = read(&dir).expect("rows");
-    assert_eq!(rows[0].peak_rss_bytes, 1000.0);
-    assert_eq!(rows[0].output_bytes, 10.0);
-    assert_eq!(rows[1].peak_rss_bytes, 2000.0);
-    assert_eq!(rows[2].output_bytes, 30.0);
+    assert_eq!(rows[0].peak_rss_bytes, 761065472.0);
+    assert_eq!(rows[0].output_bytes, 111570160.0);
+    assert_eq!(rows[1].peak_rss_bytes, 650137600.0);
+    assert_eq!(rows[2].output_bytes, 5674192.0);
     gone(&dir);
 }
 
@@ -136,12 +117,10 @@ fn a_store_with_no_earlier_release_says_so_instead_of_picking_the_same_one() {
 #[test]
 fn a_gdal_row_without_its_tool_version_is_refused_not_left_blank() {
     let mut docs = release_and_latest();
-    docs[1].1 = document(
-        "2026-10-31T18:54:44Z",
-        ["0.6.1", "0.6.1", "0.6.1"],
-        [111.0, 222.0, 333.0],
-        None,
-    );
+    docs[1].1["provenance"]["invocation"]["resolved"]["externalTools"]
+        .as_object_mut()
+        .expect("tools")
+        .remove("gdal-cog");
     let dir = store("no-gdal", &docs);
     let err = read(&dir).expect_err("the pinned version is part of the row");
     assert!(err.contains("gdal-cog") && err.contains("version"), "{err}");
@@ -151,16 +130,9 @@ fn a_gdal_row_without_its_tool_version_is_refused_not_left_blank() {
 #[test]
 fn only_documents_the_index_lists_are_read() {
     let mut docs = release_and_latest();
-    docs.push((
-        "c.json",
-        document(
-            "2026-11-30T00:00:00Z",
-            ["0.7.0", "0.7.0", "0.7.0"],
-            [1.0, 2.0, 3.0],
-            Some("GDAL 9"),
-        ),
-        false,
-    ));
+    let mut newer = earlier_release("0.7.0", "2026-11-30T00:00:00.000Z", 1.0);
+    newer["provenance"]["library"]["version"] = json!("0.7.0");
+    docs.push(("unlisted.json", newer, false));
     let dir = store("unlisted", &docs);
     let rows = read(&dir).expect("rows");
     assert_eq!(rows[0].version, "0.6.1");
@@ -173,4 +145,11 @@ fn an_empty_store_is_an_error_naming_the_directory() {
     let err = read(&dir).expect_err("nothing archived");
     assert!(err.contains(&dir.display().to_string()), "{err}");
     gone(&dir);
+}
+
+#[test]
+fn the_real_archive_storage_has_a_pvec_row_and_no_earlier_pmtiles_row_so_it_refuses_honestly() {
+    let err = read(&archive_storage()).expect_err("no previous release has a pmtiles row yet");
+    assert!(err.contains("previous release"), "{err}");
+    assert!(err.contains("pvec 0.6.1"), "{err}");
 }
