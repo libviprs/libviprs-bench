@@ -1,0 +1,16 @@
+[
+  {
+    "runId": "20261213T062419Z-89b94b352f81de2ae0905934e1e69ec5f7d74367-208cae5e-812f1444",
+    "documentDigest": "sha256:2a1070710cb703a3877beb76cf241358775fb67a0f7408516366235f45671ccd",
+    "startedAt": "2026-12-13T06:24:19Z",
+    "libraryCommit": null,
+    "emulated": false,
+    "fsType": null,
+    "file": "20261213T062419Z-89b94b352f81de2ae0905934e1e69ec5f7d74367-208cae5e-812f1444.json",
+    "suite": "pvec.tier0-cost",
+    "role": "candidate",
+    "hostName": "MERCURY",
+    "legacy": true,
+    "disturbed": false
+  }
+]

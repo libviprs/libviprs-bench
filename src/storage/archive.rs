@@ -416,7 +416,8 @@ fn check_invocation_and_reps(doc: &Value, refusals: &mut Vec<Refusal>) {
 }
 
 fn check_bench_run(doc: &Value, refusals: &mut Vec<Refusal>) {
-    let run_roles = ["aa-1", "aa-2", "baseline", "candidate", "release"];
+    let run_roles = ["aa-1", "aa-2", "baseline", "candidate", "release", "history"];
+    let legacy = at(doc, "legacy").and_then(Value::as_bool) == Some(true);
     let row_kinds = ["time", "count", "bytes", "peak"];
     let time_host = "MERCURY";
     for path in [
@@ -450,7 +451,7 @@ fn check_bench_run(doc: &Value, refusals: &mut Vec<Refusal>) {
         "load.during",
         "load.after",
     ] {
-        if at(doc, path).is_none_or(Value::is_null) {
+        if !legacy && at(doc, path).is_none_or(Value::is_null) {
             refusals.push(refuse(
                 "bench-run-field",
                 format!("{path} is {}", describe(at(doc, path))),
@@ -541,6 +542,42 @@ fn check_bench_run(doc: &Value, refusals: &mut Vec<Refusal>) {
                 ),
             )),
         }
+    }
+    if legacy {
+        for path in ["source.repo", "source.path"] {
+            if non_empty_str(doc, path).is_none() {
+                refusals.push(refuse(
+                    "bench-run-field",
+                    format!("{path} is {}", describe(at(doc, path))),
+                ));
+            }
+        }
+        let commit = non_empty_str(doc, "source.commit");
+        if !commit.is_some_and(|c| c.len() == 40 && c.bytes().all(|b| b.is_ascii_hexdigit())) {
+            refusals.push(refuse(
+                "bench-run-field",
+                format!(
+                    "source.commit is {}, so this row does not trace to a commit in its source repo",
+                    describe(at(doc, "source.commit"))
+                ),
+            ));
+        }
+        match at(doc, "disturbed") {
+            Some(Value::Bool(true)) => {
+                if matches!(non_empty_str(doc, "role"), Some("baseline" | "release")) {
+                    refusals.push(refuse(
+                        "disturbed-baseline",
+                        "a disturbed run is history, never a baseline and never a source of margins",
+                    ));
+                }
+            }
+            Some(Value::Bool(false)) => {}
+            other => refusals.push(refuse(
+                "bench-run-field",
+                format!("disturbed is {}", describe(other)),
+            )),
+        }
+        return;
     }
     if time_rows == 0 {
         return;
@@ -739,8 +776,18 @@ pub fn run_id(doc: &Value) -> Result<String, RunIdError> {
         _ => "provenance.library.commit",
     };
     let commit = non_empty_str(doc, commit_path).ok_or(RunIdError::Missing(commit_path))?;
+    let source = non_empty_str(doc, "source.path")
+        .filter(|_| at(doc, "legacy").and_then(Value::as_bool) == Some(true))
+        .map(|path| {
+            let keyed = match non_empty_str(doc, "source.platform") {
+                Some(platform) => format!("{path}\0{platform}"),
+                None => path.to_string(),
+            };
+            format!("-{}", &sha256_hex(keyed.as_bytes())[..8])
+        })
+        .unwrap_or_default();
     Ok(format!(
-        "{}-{}-{}",
+        "{}-{}-{}{source}",
         compact_timestamp(started_at),
         commit,
         host8(doc)
@@ -977,6 +1024,10 @@ fn update_index(
             ("hostName", "provenance.hostName"),
         ] {
             row[key] = at(doc, path).cloned().unwrap_or(Value::Null);
+        }
+        if at(doc, "legacy").and_then(Value::as_bool) == Some(true) {
+            row["legacy"] = json!(true);
+            row["disturbed"] = at(doc, "disturbed").cloned().unwrap_or(Value::Null);
         }
     }
     rows.push(row);

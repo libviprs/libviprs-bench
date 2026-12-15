@@ -1,0 +1,29 @@
+[
+  {
+    "suite": "engines"
+  },
+  {
+    "suite": "libviprs-pvec-convert"
+  },
+  {
+    "suite": "pvec-geometry"
+  },
+  {
+    "suite": "pvec-layout"
+  },
+  {
+    "suite": "pvec-progressive"
+  },
+  {
+    "suite": "pvec-raster"
+  },
+  {
+    "suite": "pvec-step"
+  },
+  {
+    "suite": "pvec-tier0-cost"
+  },
+  {
+    "suite": "storage"
+  }
+]
