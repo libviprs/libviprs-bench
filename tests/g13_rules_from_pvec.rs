@@ -132,6 +132,15 @@ fn the_source_and_the_suite_are_recorded() {
 }
 
 #[test]
+fn rules_with_no_named_pair_do_not_claim_a_quiet_one() {
+    for suite in SUITES {
+        let rules = generated(suite);
+        assert!(rules.aa_runs.is_empty());
+        assert!(!rules.aa_quiet, "{suite}");
+    }
+}
+
+#[test]
 fn text_that_is_not_a_rules_table_is_refused() {
     assert!(rules_from_pvec_toml("pvec.layout", &["m"], "[spread]\n\"m\" = 0.1\n", "x").is_err());
     assert!(rules_from_pvec_toml("pvec.layout", &["m"], "", "x").is_err());
