@@ -744,3 +744,58 @@ fn the_table_import_is_deterministic_and_archives_through_storage_aggregate() {
     assert_eq!(before, tree_bytes(&root));
     assert!(before.keys().any(|k| k.starts_with("libviprs-pvec-convert/") && !k.ends_with("index.json")));
 }
+
+#[test]
+fn the_committed_archive_is_what_the_importer_writes() {
+    let committed_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("archive");
+    let fresh = scratch("committed-archive-root");
+    for manifest in [legacy_root().join("sources.json"), md_manifest()] {
+        let out = scratch("committed-archive-import");
+        let run = import(&manifest, &out);
+        assert!(run.status.success(), "{}", String::from_utf8_lossy(&run.stderr));
+        for file in documents(&out).keys().filter(|f| !f.ends_with(".refused.json")) {
+            let door = aggregate(&[
+                "--archive",
+                out.join(file).to_str().expect("path"),
+                "--root",
+                fresh.to_str().expect("root"),
+            ]);
+            assert!(door.status.success(), "{file}: {}", String::from_utf8_lossy(&door.stderr));
+        }
+    }
+    let pairs = |dir: &Path| -> BTreeMap<String, String> {
+        let text = std::fs::read_to_string(dir.join("index.json")).expect("index.json");
+        let index: Vec<Value> = serde_json::from_str(&text).expect("index json");
+        index
+            .iter()
+            .map(|e| {
+                (
+                    e["runId"].as_str().expect("runId").to_string(),
+                    e["documentDigest"].as_str().expect("documentDigest").to_string(),
+                )
+            })
+            .collect()
+    };
+    let files = |dir: &Path| -> Vec<String> {
+        let mut names: Vec<String> = std::fs::read_dir(dir)
+            .expect("suite directory")
+            .map(|e| e.expect("entry").file_name().to_string_lossy().to_string())
+            .filter(|n| n.ends_with(".json") && n != "index.json" && n != "refused.json")
+            .collect();
+        names.sort();
+        names
+    };
+    let mut suites = 0;
+    for entry in std::fs::read_dir(&fresh).expect("fresh archive") {
+        let dir = entry.expect("entry").path();
+        if !dir.is_dir() {
+            continue;
+        }
+        let name = dir.file_name().expect("name").to_string_lossy().to_string();
+        let committed = committed_root.join(&name);
+        assert_eq!(pairs(&dir), pairs(&committed), "{name}: runId and documentDigest");
+        assert_eq!(files(&dir), files(&committed), "{name}: document files");
+        suites += 1;
+    }
+    assert!(suites >= 6, "the import touches at least the six suites it names, saw {suites}");
+}
