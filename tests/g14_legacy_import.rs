@@ -107,7 +107,8 @@ fn the_e14_aa_layout_and_geometry_rows_match_their_source_files() {
         assert_eq!(doc["source"]["rows"], expected);
         let taken = doc["rows"].as_array().expect("rows").len();
         let not_taken = doc["notTaken"].as_array().expect("notTaken").len();
-        assert_eq!(taken + not_taken, expected);
+        let apart = doc["outOfPlainRange"].as_array().expect("outOfPlainRange").len();
+        assert_eq!(taken + not_taken + apart, expected);
         assert!(not_taken > 0, "a cell the source left empty is kept as not taken");
     }
 }
@@ -127,7 +128,8 @@ fn an_e14b_step_run_has_ninety_source_rows_and_every_metric_cell() {
         assert_eq!(doc["source"]["rows"], 90, "{path}");
         let taken = doc["rows"].as_array().expect("rows").len();
         let not_taken = doc["notTaken"].as_array().expect("notTaken").len();
-        assert_eq!(taken + not_taken, 90 * 8, "{path}");
+        let apart = doc["outOfPlainRange"].as_array().expect("outOfPlainRange").len();
+        assert_eq!(taken + not_taken + apart, 90 * 8, "{path}");
     }
 }
 

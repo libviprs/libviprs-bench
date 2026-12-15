@@ -1,0 +1,23 @@
+[
+  {
+    "suite": "engines"
+  },
+  {
+    "suite": "pvec-geometry"
+  },
+  {
+    "suite": "pvec-layout"
+  },
+  {
+    "suite": "pvec-raster"
+  },
+  {
+    "suite": "pvec-step"
+  },
+  {
+    "suite": "pvec-tier0-cost"
+  },
+  {
+    "suite": "storage"
+  }
+]

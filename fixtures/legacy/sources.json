@@ -610,7 +610,8 @@
       },
       "platform": "linux-x86_64",
       "host": "MARS",
-      "arch": "x86_64"
+      "arch": "x86_64",
+      "rustc": "rustc 1.99.1"
     },
     {
       "id": "p8-layout-linux-aarch64",
@@ -632,7 +633,9 @@
       },
       "platform": "linux-aarch64",
       "host": "MERCURY",
-      "arch": "aarch64"
+      "arch": "aarch64",
+      "rustc": "rustc 1.99.1",
+      "cpu": "Apple silicon"
     },
     {
       "id": "p8-geometry-linux-x86_64",
@@ -654,7 +657,8 @@
       },
       "platform": "linux-x86_64",
       "host": "MARS",
-      "arch": "x86_64"
+      "arch": "x86_64",
+      "rustc": "rustc 1.99.1"
     },
     {
       "id": "p8-geometry-linux-aarch64",
@@ -676,7 +680,9 @@
       },
       "platform": "linux-aarch64",
       "host": "MERCURY",
-      "arch": "aarch64"
+      "arch": "aarch64",
+      "rustc": "rustc 1.99.1",
+      "cpu": "Apple silicon"
     },
     {
       "id": "p8-raster-linux-x86_64",
@@ -698,7 +704,8 @@
       },
       "platform": "linux-x86_64",
       "host": "MARS",
-      "arch": "x86_64"
+      "arch": "x86_64",
+      "rustc": "rustc 1.99.1"
     },
     {
       "id": "p8-step-comparison-linux-x86_64",
@@ -720,7 +727,8 @@
       },
       "platform": "linux-x86_64",
       "host": "MARS",
-      "arch": "x86_64"
+      "arch": "x86_64",
+      "rustc": "rustc 1.99.1"
     },
     {
       "id": "p8-step-comparison-linux-aarch64",
@@ -742,7 +750,9 @@
       },
       "platform": "linux-aarch64",
       "host": "MERCURY",
-      "arch": "aarch64"
+      "arch": "aarch64",
+      "rustc": "rustc 1.99.1",
+      "cpu": "Apple silicon"
     }
   ]
 }
