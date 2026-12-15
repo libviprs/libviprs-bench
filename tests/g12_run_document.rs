@@ -254,3 +254,106 @@ fn check_archive_verify_list_round_trip_and_the_old_archive_still_verifies() {
         }
     }
 }
+
+#[test]
+fn a_time_run_with_no_load_sample_during_the_pass_is_refused() {
+    let mut doc = mercury_time_run();
+    doc["load"]["during"] = json!([]);
+    assert_eq!(codes(&doc), vec!["time-load"]);
+}
+
+#[test]
+fn a_dirty_tree_without_the_flag_gets_the_refusal_a_storage_document_gets() {
+    let mut doc = clean_run();
+    doc["provenance"]["library"]["dirty"] = json!(true);
+    doc["provenance"]["allowDirty"] = json!(false);
+    assert_eq!(codes(&doc), vec!["dirty-not-allowed"]);
+}
+
+#[test]
+fn a_pvec_suite_without_the_pvec_commit_is_refused() {
+    let mut doc = clean_run();
+    doc["suite"] = json!("pvec.layout");
+    assert_eq!(codes(&doc), vec!["commit"]);
+}
+
+#[test]
+fn a_pvec_suite_that_built_only_pvec_is_admitted_on_the_pvec_commit() {
+    let mut doc = clean_run();
+    doc["suite"] = json!("pvec.layout");
+    doc["provenance"]
+        .as_object_mut()
+        .expect("provenance")
+        .remove("library");
+    doc["provenance"]["pvec"] =
+        json!({"commit": "4601a4e9fee8e6bb298fdee3dc56ce9e376bd1ee", "dirty": false});
+    assert_eq!(codes(&doc), Vec::<&str>::new());
+}
+
+#[test]
+fn a_dirty_pvec_tree_gets_the_same_refusal_as_a_dirty_library_tree() {
+    let mut doc = clean_run();
+    doc["suite"] = json!("pvec.layout");
+    doc["provenance"]
+        .as_object_mut()
+        .expect("provenance")
+        .remove("library");
+    doc["provenance"]["pvec"] =
+        json!({"commit": "4601a4e9fee8e6bb298fdee3dc56ce9e376bd1ee", "dirty": true});
+    assert_eq!(codes(&doc), vec!["dirty-not-allowed"]);
+}
+
+#[test]
+fn a_pvec_run_id_carries_the_pvec_commit_and_a_library_run_id_the_library_commit() {
+    let mut pvec = clean_run();
+    pvec["suite"] = json!("pvec.layout");
+    pvec["provenance"]["pvec"] =
+        json!({"commit": "4601a4e9fee8e6bb298fdee3dc56ce9e376bd1ee", "dirty": false});
+    let pvec_id = archive::run_id(&pvec).expect("run id");
+    assert!(pvec_id.contains("4601a4e9fee8e6bb298fdee3dc56ce9e376bd1ee"));
+    assert!(!pvec_id.contains("0f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6"));
+    let library_id = archive::run_id(&clean_run()).expect("run id");
+    assert!(library_id.contains("0f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6"));
+}
+
+#[test]
+fn an_absent_pvec_tree_serialises_as_null_so_it_hashes_unlike_a_missing_key() {
+    let typed: BenchRun = serde_json::from_value(clean_run()).expect("a BenchRun");
+    let out = serde_json::to_value(&typed).expect("serialises");
+    assert_eq!(out["provenance"]["pvec"], Value::Null);
+    assert!(out["provenance"].as_object().unwrap().contains_key("pvec"));
+}
+
+#[test]
+fn the_optional_row_load_and_run_fields_survive_a_typed_round_trip() {
+    let mut doc = clean_run();
+    doc["finishedAt"] = json!("2026-12-14T10:30:00.000Z");
+    doc["corpusLockDigest"] =
+        json!("sha256:2222222222222222222222222222222222222222222222222222222222222222");
+    doc["load"]["before"]["at"] = json!("2026-12-14T09:59:50.000Z");
+    doc["load"]["during"][0]["at"] = json!("2026-12-14T10:00:10.000Z");
+    doc["load"]["after"]["at"] = json!("2026-12-14T10:30:00.000Z");
+    doc["rows"][0]["min"] = json!(50000000);
+    doc["rows"][0]["max"] = json!(54000000);
+    doc["rows"][0]["samples"] = json!([50000000, 52428800, 54000000]);
+    doc["rows"][0]["unstable"] = json!(false);
+    doc["rows"][0]["cell"] = json!({"drawing": "A1", "kernel": "lanczos3"});
+    let typed: BenchRun = serde_json::from_value(doc.clone()).expect("a BenchRun");
+    let out = serde_json::to_value(&typed).expect("serialises");
+    for path in [
+        "/finishedAt",
+        "/corpusLockDigest",
+        "/load/before/at",
+        "/load/during/0/at",
+        "/load/after/at",
+        "/load/during/0/loadAvg1m",
+        "/rows/0/min",
+        "/rows/0/max",
+        "/rows/0/samples",
+        "/rows/0/unstable",
+        "/rows/0/cell",
+    ] {
+        assert_eq!(out.pointer(path), doc.pointer(path), "{path}");
+    }
+    assert_eq!(codes(&out), Vec::<&str>::new());
+}

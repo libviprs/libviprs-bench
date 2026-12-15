@@ -174,4 +174,7 @@ fn archiving_in_two_orders_gives_the_same_index_bytes() {
         .map(|r| r["suite"].as_str().unwrap())
         .collect();
     assert_eq!(names, vec!["libviprs-pmtiles", "pvec-layout"]);
+    for entry in top.as_array().expect("array") {
+        assert_eq!(entry.as_object().expect("object").len(), 1, "{entry}");
+    }
 }
