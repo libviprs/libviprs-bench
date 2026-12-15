@@ -31,25 +31,31 @@ fn text<'a>(doc: &'a Value, pointer: &str) -> &'a str {
     doc.pointer(pointer).and_then(Value::as_str).unwrap_or("")
 }
 
-fn median(doc: &Value, label: &str, key: &str) -> Result<f64, String> {
-    doc["samples"]
+fn median(doc: &Value, backend: &str, key: &str) -> Option<f64> {
+    doc["cells"]
         .as_array()
         .into_iter()
         .flatten()
-        .find(|s| s["library"] == label && s["key"] == format!("generate_scan.{key}"))
-        .and_then(|s| s["median"].as_f64())
-        .ok_or_else(|| format!("the document has no generate_scan.{key} median for {label}"))
+        .find(|c| {
+            c["backend"] == backend && c["scenario"] == "generate_scan" && c["key"] == key
+        })
+        .and_then(|c| c["median"].as_f64())
 }
 
-fn row(doc: &Value, label: &str, tool_version: Option<String>) -> Result<StoreRow, String> {
+fn row(doc: &Value, backend: &str, tool_version: Option<String>) -> Result<StoreRow, String> {
+    let metric_median = |metric: &str| {
+        let key = format!("generate_scan.{metric}");
+        median(doc, backend, &key)
+            .ok_or_else(|| format!("the document has no {key} median for {backend}"))
+    };
     Ok(StoreRow {
-        label: label.to_string(),
-        version: text(doc, &format!("/libraries/{label}/version")).to_string(),
-        commit: text(doc, &format!("/libraries/{label}/commit")).to_string(),
-        arch: text(doc, "/host/arch").to_string(),
-        wall_ms: median(doc, label, "wall")?,
-        peak_rss_bytes: median(doc, label, "peak_rss")?,
-        output_bytes: median(doc, label, "output_bytes")?,
+        label: backend.to_string(),
+        version: text(doc, "/provenance/library/version").to_string(),
+        commit: text(doc, "/provenance/library/commit").to_string(),
+        arch: text(doc, "/provenance/arch").to_string(),
+        wall_ms: metric_median("wall")?,
+        peak_rss_bytes: metric_median("peak_rss")?,
+        output_bytes: metric_median("output_bytes")?,
         tool_version,
     })
 }
@@ -69,29 +75,30 @@ pub fn read(suite_dir: &Path) -> Result<Vec<StoreRow>, String> {
 
     let latest = documents
         .iter()
-        .find(|d| d.pointer("/libraries/pvec").is_some())
+        .find(|d| median(d, "pvec", "generate_scan.wall").is_some())
         .ok_or_else(|| {
             format!(
                 "{}: no archived document has a pvec row",
                 suite_dir.display()
             )
         })?;
-    let latest_version = release_key(text(latest, "/libraries/pvec/version"));
+    let latest_version = text(latest, "/provenance/library/version");
     let previous = documents
         .iter()
-        .filter(|d| d.pointer("/libraries/pmtiles").is_some())
-        .filter(|d| release_key(text(d, "/libraries/pmtiles/version")) < latest_version)
+        .filter(|d| median(d, "pmtiles", "generate_scan.wall").is_some())
+        .filter(|d| {
+            release_key(text(d, "/provenance/library/version")) < release_key(latest_version)
+        })
         .max_by_key(|d| {
             (
-                release_key(text(d, "/libraries/pmtiles/version")),
+                release_key(text(d, "/provenance/library/version")),
                 text(d, "/startedAt").to_string(),
             )
         })
         .ok_or_else(|| {
             format!(
-                "{}: no previous release has a pmtiles row to put next to pvec {}",
-                suite_dir.display(),
-                text(latest, "/libraries/pvec/version")
+                "{}: no previous release has a pmtiles row to put next to pvec {latest_version}",
+                suite_dir.display()
             )
         })?;
     let gdal_version = latest
