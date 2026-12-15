@@ -1,0 +1,35 @@
+{
+  "schema": "refused",
+  "schemaVersion": 1,
+  "suite": "pvec.progressive",
+  "refused": [
+    {
+      "source": {
+        "repo": "libviprs/pvec",
+        "commit": "2439e1cfaabe18f71f7ec8403943611e326f4409",
+        "committedAt": "2026-10-28T10:42:48Z",
+        "path": "docs/bench/progressive.csv",
+        "rows": 1674
+      },
+      "reason": "the file names a platform (linux-x86_64 or linux-aarch64) and a network arm, and no host, so it cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/pvec",
+        "commit": "81622877fc868afc1e6a2163f74ebab98a58ee45",
+        "committedAt": "2026-12-14T09:04:39Z",
+        "path": "docs/bench/p8/progressive.csv",
+        "rows": 1674
+      },
+      "reason": "the file names a platform (linux-x86_64 or linux-aarch64) and a network arm, and no host, so it cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    }
+  ]
+}

@@ -60,7 +60,27 @@ fn kind_and_unit(metric: &str) -> (&'static str, &'static str) {
     if has(&["error", "tolerance", "_px"]) {
         return ("count", "px");
     }
+    if metric.contains("tracked_peak") || metric.contains("_peak") {
+        return ("peak", "bytes");
+    }
+    if metric.ends_with("held") {
+        return ("bytes", "bytes");
+    }
+    if metric.contains("secs") {
+        return ("time", "s");
+    }
+    if metric.starts_with("ns_") {
+        return ("time", "ns");
+    }
+    if metric.contains("pct") {
+        return ("count", "percent");
+    }
     ("count", "count")
+}
+
+fn plain_range(raw: &str) -> bool {
+    let magnitude = raw.parse::<f64>().map(f64::abs).unwrap_or(0.0);
+    magnitude == 0.0 || (1e-6..1e21).contains(&magnitude)
 }
 
 fn import_source(entry: &Value, csv: &str) -> Result<Value, String> {
@@ -137,8 +157,7 @@ fn import_source(entry: &Value, csv: &str) -> Result<Value, String> {
                 not_taken.push(json!({"metric": metric, "cell": cell, "note": note}));
                 continue;
             }
-            let magnitude = raw.parse::<f64>().map(f64::abs).unwrap_or(0.0);
-            if magnitude != 0.0 && !(1e-6..1e21).contains(&magnitude) {
+            if !plain_range(raw) {
                 out_of_range.push(json!({"metric": metric, "cell": cell, "raw": raw}));
                 continue;
             }
@@ -157,6 +176,19 @@ fn import_source(entry: &Value, csv: &str) -> Result<Value, String> {
         }
     }
 
+    document(entry, source_rows, rows, not_taken, out_of_range, &pins)
+}
+
+fn document(
+    entry: &Value,
+    source_rows: usize,
+    rows: Vec<Value>,
+    not_taken: Vec<Value>,
+    out_of_range: Vec<Value>,
+    pins: &Map<String, Value>,
+) -> Result<Value, String> {
+    let id = text(entry, "id").ok_or("a source has no id")?;
+    let host = text(entry, "host").ok_or_else(|| format!("{id}: hostless"))?;
     let pin = |name: &str| pins.get(name).and_then(Value::as_str).filter(|s| !s.is_empty());
     let source_commit = text(entry, "commit").ok_or_else(|| format!("{id}: no source commit"))?;
     let measured_commit = pin("commit");
@@ -237,6 +269,90 @@ fn import_source(entry: &Value, csv: &str) -> Result<Value, String> {
     }))
 }
 
+fn flatten(prefix: &str, value: &Value, cell: &mut Map<String, Value>, measured: &mut Vec<(String, Value)>) {
+    match value {
+        Value::Object(fields) => {
+            for (name, inner) in fields {
+                let joined = if prefix.is_empty() {
+                    name.clone()
+                } else {
+                    format!("{prefix}_{name}")
+                };
+                flatten(&joined, inner, cell, measured);
+            }
+        }
+        Value::Number(_) | Value::Null => measured.push((prefix.to_string(), value.clone())),
+        Value::String(text) => {
+            cell.insert(prefix.to_string(), json!(text));
+        }
+        other => {
+            cell.insert(prefix.to_string(), json!(other.to_string()));
+        }
+    }
+}
+
+fn import_baseline(entry: &Value, source: &str) -> Result<Value, String> {
+    let id = text(entry, "id").ok_or("a source has no id")?;
+    let host = text(entry, "host")
+        .ok_or_else(|| format!("{id}: hostless, the table names no host, so it is not imported"))?;
+    let platform = text(entry, "platform").ok_or_else(|| format!("{id}: no platform"))?;
+    let baseline: Value = serde_json::from_str(source).map_err(|e| format!("{id}: {e}"))?;
+    let table = baseline["rows"].as_object().ok_or_else(|| format!("{id}: no rows object"))?;
+    let mut rows = Vec::new();
+    let mut not_taken = Vec::new();
+    let mut out_of_range = Vec::new();
+    let mut source_rows = 0usize;
+    for (key, row) in table {
+        if row["platform"] != platform {
+            continue;
+        }
+        source_rows += 1;
+        let key = key.strip_suffix(&format!("/{platform}")).unwrap_or(key);
+        let mut cell = Map::new();
+        cell.insert("key".to_string(), json!(key));
+        let mut measured = Vec::new();
+        for (name, value) in row.as_object().ok_or_else(|| format!("{id}: {key}: not an object"))? {
+            if name == "platform" {
+                continue;
+            }
+            if name == "scale" || name == "spill_budget" {
+                let shown = if value.is_null() { "none".to_string() } else { value.to_string() };
+                cell.insert(name.clone(), json!(shown));
+                continue;
+            }
+            flatten(name, value, &mut cell, &mut measured);
+        }
+        for (metric, value) in measured {
+            let Value::Number(number) = &value else {
+                not_taken.push(json!({"metric": metric, "cell": cell, "note": "null in the source"}));
+                continue;
+            };
+            if !plain_range(&number.to_string()) {
+                out_of_range.push(json!({"metric": metric, "cell": cell, "raw": number.to_string()}));
+                continue;
+            }
+            let (kind, unit) = kind_and_unit(&metric);
+            rows.push(json!({
+                "metric": metric,
+                "kind": kind,
+                "value": value,
+                "unit": unit,
+                "host": host,
+                "cell": cell,
+            }));
+        }
+    }
+    if source_rows == 0 {
+        return Err(format!("{id}: no row names the platform {platform}"));
+    }
+    let mut doc = document(entry, source_rows, rows, not_taken, out_of_range, &Map::new())?;
+    let commit = doc["source"]["commit"].clone();
+    doc["source"]["platform"] = json!(platform);
+    doc["provenance"]["pvec"] = json!(null);
+    doc["provenance"]["library"] = json!({"commit": commit, "dirty": false});
+    Ok(doc)
+}
+
 fn import_all(manifest: &Path, root: &Path) -> Result<Vec<(String, Value)>, String> {
     let read = |path: &Path| {
         std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))
@@ -250,7 +366,11 @@ fn import_all(manifest: &Path, root: &Path) -> Result<Vec<(String, Value)>, Stri
             let name = repo.rsplit('/').next().unwrap_or(repo);
             let path = text(entry, "path").ok_or("a source has no path")?;
             let csv = read(&root.join(name).join(path))?;
-            let doc = import_source(entry, &csv)?;
+            let doc = if text(entry, "format") == Some("baseline-json") {
+                import_baseline(entry, &csv)?
+            } else {
+                import_source(entry, &csv)?
+            };
             Ok((format!("{}.json", text(entry, "id").unwrap_or("unknown")), doc))
         })
         .collect()

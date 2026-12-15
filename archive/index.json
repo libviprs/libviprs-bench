@@ -3,6 +3,9 @@
     "suite": "engines"
   },
   {
+    "suite": "libviprs-pvec-convert"
+  },
+  {
     "suite": "pvec-geometry"
   },
   {

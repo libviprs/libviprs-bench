@@ -776,7 +776,13 @@ pub fn run_id(doc: &Value) -> Result<String, RunIdError> {
     let commit = non_empty_str(doc, commit_path).ok_or(RunIdError::Missing(commit_path))?;
     let source = non_empty_str(doc, "source.path")
         .filter(|_| at(doc, "legacy").and_then(Value::as_bool) == Some(true))
-        .map(|path| format!("-{}", &sha256_hex(path.as_bytes())[..8]))
+        .map(|path| {
+            let keyed = match non_empty_str(doc, "source.platform") {
+                Some(platform) => format!("{path}\0{platform}"),
+                None => path.to_string(),
+            };
+            format!("-{}", &sha256_hex(keyed.as_bytes())[..8])
+        })
         .unwrap_or_default();
     Ok(format!(
         "{}-{}-{}{source}",
