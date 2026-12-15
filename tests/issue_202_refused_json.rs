@@ -15,6 +15,65 @@ fn refused_run_path() -> PathBuf {
     files.remove(0)
 }
 
+fn clean_run() -> Value {
+    json!({
+        "schema": "bench-run",
+        "schemaVersion": 1,
+        "family": "bench-run",
+        "suite": "libviprs.pmtiles",
+        "role": "candidate",
+        "startedAt": "2026-12-14T10:00:00.000Z",
+        "provenance": {
+            "hostName": "NAS",
+            "os": "linux",
+            "arch": "x86_64",
+            "cpuModel": "Celeron-N5105",
+            "ncpu": 4,
+            "kernel": "6.1.0",
+            "containerLimits": {"cpus": 2, "memory": "3g"},
+            "emulated": false,
+            "commit": "c2c3255aa11bb22cc33dd44ee55ff6600112233",
+            "dirty": false,
+            "allowDirty": false,
+            "library": {
+                "commit": "0f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6",
+                "dirty": false
+            },
+            "node": {
+                "rustc": "rustc 1.100.0",
+                "cargo": "cargo 1.100.0",
+                "buildProfile": "release",
+                "buildFlags": "lto=thin",
+                "rustflags": "",
+                "debugAssertions": false,
+                "features": []
+            },
+            "lockfileHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "load": {
+            "before": {"cores": 4, "loadAvg1m": 0.4},
+            "during": [{"cores": 4, "loadAvg1m": 0.6}, {"cores": 4, "loadAvg1m": 0.9}],
+            "after": {"cores": 4, "loadAvg1m": 0.5}
+        },
+        "harness": {
+            "name": "pmtiles-doc-cells",
+            "version": "0.3.0",
+            "commit": "c2c3255aa11bb22cc33dd44ee55ff6600112233",
+            "driver": "tests/pmtiles_doc_cells.rs",
+            "queueJob": null,
+            "ticket": null
+        },
+        "fixtures": [
+            {"id": "libviprs.pmtiles/doc-cells", "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"}
+        ],
+        "protocol": {"warmups": 1, "runs": 5, "statistic": "median"},
+        "rows": [
+            {"metric": "peak_rss_bytes", "kind": "peak", "value": 52428800, "unit": "bytes", "host": "NAS"},
+            {"metric": "tiles", "kind": "count", "value": 21851, "unit": "tiles", "host": "NAS"}
+        ]
+    })
+}
+
 fn read_json(path: &Path) -> Value {
     serde_json::from_str(&std::fs::read_to_string(path).unwrap_or_else(|e| panic!("{}: {e}", path.display())))
         .expect("json")
@@ -122,13 +181,9 @@ fn issue_202_entries_already_in_the_file_are_kept() {
 fn issue_202_an_admitted_run_writes_no_refused_json() {
     let dir = scratch("admitted");
     let root = dir.join("archive");
-    let mut run = read_json(&refused_run_path());
-    run["provenance"]["hostName"] = json!("MERCURY");
-    for row in run["rows"].as_array_mut().expect("rows") {
-        row["host"] = json!("MERCURY");
-    }
     let path = dir.join("admitted.json");
-    std::fs::write(&path, serde_json::to_string(&run).expect("json")).expect("write");
-    archive(&path, &root);
-    assert!(!refused_file(&root).exists());
+    std::fs::write(&path, serde_json::to_string(&clean_run()).expect("json")).expect("write");
+    let out = archive(&path, &root);
+    assert_eq!(out.status.code(), Some(0));
+    assert!(!root.join("libviprs-pmtiles").join("refused.json").exists());
 }

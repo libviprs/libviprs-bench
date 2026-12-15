@@ -972,6 +972,75 @@ pub fn archive_text(text: &str, root: &Path) -> Result<ArchiveEntry, ArchiveErro
     })
 }
 
+pub fn record_refusal(
+    doc: &Value,
+    dir: &Path,
+    refusals: &[Refusal],
+) -> Result<Option<PathBuf>, ArchiveError> {
+    let Ok(id) = run_id(doc) else {
+        return Ok(None);
+    };
+    let mut codes: Vec<&str> = refusals.iter().map(|r| r.code).collect();
+    let mut seen = BTreeSet::new();
+    codes.retain(|code| seen.insert(*code));
+    let entry = json!({
+        "runId": id,
+        "startedAt": non_empty_str(doc, "startedAt").unwrap_or(""),
+        "hostName": non_empty_str(doc, "provenance.hostName").unwrap_or(""),
+        "class": codes.first().copied().unwrap_or("refused"),
+        "reason": refusals
+            .iter()
+            .map(|r| format!("{}: {}", r.code, r.detail))
+            .collect::<Vec<_>>()
+            .join("; "),
+        "codes": codes,
+    });
+
+    let path = dir.join("refused.json");
+    let mut file = match std::fs::read_to_string(&path) {
+        Ok(text) => serde_json::from_str::<Value>(&text).map_err(|e| ArchiveError::Rules {
+            path: path.clone(),
+            detail: e.to_string(),
+        })?,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => json!({
+            "schema": "refused",
+            "schemaVersion": 1,
+            "suite": non_empty_str(doc, "suite").unwrap_or("unknown"),
+            "refused": [],
+        }),
+        Err(e) => return Err(e.into()),
+    };
+    let list = file
+        .get_mut("refused")
+        .and_then(Value::as_array_mut)
+        .ok_or_else(|| ArchiveError::Rules {
+            path: path.clone(),
+            detail: "refused is not a list".to_string(),
+        })?;
+    list.retain(|item| item.get("runId") != Some(&entry["runId"]));
+    list.push(entry);
+    list.sort_by(|a, b| {
+        let key = |v: &Value| {
+            v.get("runId")
+                .and_then(Value::as_str)
+                .map(str::to_string)
+                .unwrap_or_else(|| {
+                    format!(
+                        "~{}",
+                        v.pointer("/source/path").and_then(Value::as_str).unwrap_or("")
+                    )
+                })
+        };
+        key(a).cmp(&key(b))
+    });
+
+    std::fs::create_dir_all(dir)?;
+    let body = serde_json::to_string_pretty(&file)
+        .map_err(|e| ArchiveError::Io(std::io::Error::other(e)))?;
+    write_atomically(&path, &format!("{body}\n"))?;
+    Ok(Some(path))
+}
+
 pub fn archive(doc: &Value, root: &Path) -> Result<ArchiveEntry, ArchiveError> {
     let text =
         serde_json::to_string(doc).map_err(|e| ArchiveError::Io(std::io::Error::other(e)))?;
