@@ -8,7 +8,9 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { spawnSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -91,4 +93,42 @@ test('the scratch tree is removed by mounting its parent, not itself', () => {
 
 test('the capture refuses to measure on a machine that never settled', () => {
   assert.match(script, /refusing to measure/);
+});
+
+function cloneWithHistory(name) {
+  const dir = mkdtempSync(join(tmpdir(), `g17-${name}-`));
+  const git = (...args) => spawnSync('git', ['-C', dir, ...args], { encoding: 'utf8' });
+  git('init', '-q');
+  git('config', 'user.email', 'a@b.c');
+  git('config', 'user.name', 'n');
+  writeFileSync(join(dir, 'Cargo.toml'), 'version = "0.6.1"\n');
+  git('add', '.');
+  git('commit', '-q', '-m', 'one');
+  return { dir, sha: git('rev-parse', 'HEAD').stdout.trim() };
+}
+
+test('--plan walks the image build and finds both clones with their history', () => {
+  const core = cloneWithHistory('core');
+  const bench = cloneWithHistory('bench');
+  const run = spawnSync(
+    'bash',
+    [join(here, 'capture-writer.sh'), '--plan', '--core-rev', 'HEAD', '--core-repo', core.dir, '--bench-rev', 'HEAD', '--bench-repo', bench.dir],
+    { encoding: 'utf8', env: { ...process.env, NAS: 'nobody@host.invalid' } },
+  );
+  assert.equal(run.status, 0, run.stderr);
+  assert.match(run.stdout, new RegExp(`libviprs ${core.sha} .git present`));
+  assert.match(run.stdout, new RegExp(`libviprs-bench ${bench.sha} .git present`));
+  assert.match(run.stdout, /docker build --platform linux\/amd64 -f libviprs-bench\/Dockerfile --target writer/);
+  assert.match(run.stdout, /cargo fetch --locked/);
+  assert.ok(!/ssh|nobody@host/.test(run.stdout + run.stderr), 'a plan touches no host');
+});
+
+test('--plan refuses a clone without its .git', () => {
+  const core = cloneWithHistory('core');
+  const run = spawnSync(
+    'bash',
+    [join(here, 'capture-writer.sh'), '--plan', '--core-rev', 'HEAD', '--core-repo', join(core.dir, 'nothing-here'), '--bench-rev', 'HEAD', '--bench-repo', core.dir],
+    { encoding: 'utf8', env: { ...process.env, NAS: 'nobody@host.invalid' } },
+  );
+  assert.notEqual(run.status, 0);
 });

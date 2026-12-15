@@ -15,6 +15,7 @@ use libviprs::{
 };
 use serde::{Deserialize, Serialize};
 
+pub mod cross_version_store;
 pub mod emulation;
 /// Monolithic against streaming against mapreduce, with repetitions and an
 /// archivable document (issue #75).
