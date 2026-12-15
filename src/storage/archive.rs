@@ -1,3 +1,4 @@
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
 use serde_json::{Map, Value, json};
@@ -9,6 +10,7 @@ use crate::storage::verdict::{Adopt, Metric, Point, RULES_SCHEMA, Rules, Verdict
 pub const ARCHIVE_ROOT: &str = "archive";
 pub const ARCHIVE_DIR: &str = "archive/storage";
 pub const INDEX_FILE: &str = "index.json";
+const MAX_TIME_LOAD: f64 = 2.0;
 
 pub fn is_bench_run(doc: &Value) -> bool {
     non_empty_str(doc, "family") == Some("bench-run")
@@ -417,7 +419,6 @@ fn check_bench_run(doc: &Value, refusals: &mut Vec<Refusal>) {
     let run_roles = ["aa-1", "aa-2", "baseline", "candidate", "release"];
     let row_kinds = ["time", "count", "bytes", "peak"];
     let time_host = "MERCURY";
-    let max_time_load = 2.0;
     for path in [
         "suite",
         "startedAt",
@@ -584,12 +585,12 @@ fn check_bench_run(doc: &Value, refusals: &mut Vec<Refusal>) {
         .iter()
         .flatten()
         .copied()
-        .filter(|l| *l > max_time_load)
+        .filter(|l| *l > MAX_TIME_LOAD)
         .reduce(f64::max)
     {
         refusals.push(refuse(
             "time-load",
-            format!("a load sample reached {worst}, above {max_time_load}; a pass that ran this hot is thrown away"),
+            format!("a load sample reached {worst}, above {MAX_TIME_LOAD}; a pass that ran this hot is thrown away"),
         ));
     }
 }
@@ -1087,15 +1088,31 @@ pub fn read_rules(archive_root: &Path, suite: &str) -> Result<Rules, ArchiveErro
     Ok(rules)
 }
 
-fn run_point(doc: &Value, metric: &str) -> Point {
-    let value = doc
+fn series(doc: &Value) -> BTreeMap<String, &Value> {
+    let mut found = BTreeMap::new();
+    for row in doc
         .get("rows")
         .and_then(Value::as_array)
         .into_iter()
         .flatten()
-        .find(|row| row.get("metric").and_then(Value::as_str) == Some(metric))
-        .and_then(|row| row.get("value"))
-        .and_then(Value::as_f64);
+    {
+        let Some(metric) = row.get("metric").and_then(Value::as_str) else {
+            continue;
+        };
+        let key = match row.get("cell").filter(|cell| !cell.is_null()) {
+            Some(cell) => format!(
+                "{metric} {}",
+                integrity::canonical_json(cell).unwrap_or_else(|_| cell.to_string())
+            ),
+            None => metric.to_string(),
+        };
+        found.entry(key).or_insert(row);
+    }
+    found
+}
+
+fn run_point(doc: &Value, row: Option<&Value>) -> Point {
+    let value = row.and_then(|row| row.get("value")).and_then(Value::as_f64);
     let load = doc.get("load");
     let samples: Vec<&Value> = load
         .and_then(|l| l.get("before"))
@@ -1108,24 +1125,80 @@ fn run_point(doc: &Value, metric: &str) -> Point {
         )
         .chain(load.and_then(|l| l.get("after")))
         .collect();
-    let calm = |sample: &&Value| match (
-        sample.get("loadAvg1m").and_then(Value::as_f64),
-        sample.get("cores").and_then(Value::as_f64),
-    ) {
-        (Some(load), Some(cores)) if cores > 0.0 => load / cores < 1.0,
-        _ => false,
+    let calm = |sample: &&Value| {
+        sample
+            .get("loadAvg1m")
+            .and_then(Value::as_f64)
+            .is_some_and(|load| load <= MAX_TIME_LOAD)
     };
     let provenance = doc.get("provenance");
-    let field = |name: &str| {
+    let text = |name: &str| {
         provenance
             .and_then(|p| p.get(name))
             .and_then(Value::as_str)
             .unwrap_or("unknown")
     };
+    let protocol = |name: &str| {
+        doc.get("protocol")
+            .and_then(|p| p.get(name))
+            .map_or_else(|| "unknown".to_string(), Value::to_string)
+    };
+    let harness_major = doc
+        .get("harness")
+        .and_then(|h| h.get("version"))
+        .and_then(Value::as_str)
+        .and_then(|version| version.split('.').next())
+        .unwrap_or("unknown");
+    let suite = doc.get("suite").and_then(Value::as_str).unwrap_or("");
+    let fixtures: Vec<&Value> = doc
+        .get("fixtures")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .collect();
+    let cell = row.and_then(|row| row.get("cell"));
+    let wanted = cell
+        .and_then(|cell| cell.get("cell").or_else(|| cell.get("fixture")))
+        .and_then(Value::as_str)
+        .or_else(|| {
+            row.and_then(|row| row.get("metric"))
+                .and_then(Value::as_str)
+                .and_then(|metric| metric.split('/').next())
+        });
+    let digest_of = |fixture: &Value| {
+        fixture
+            .get("digest")
+            .and_then(Value::as_str)
+            .unwrap_or("unknown")
+            .to_string()
+    };
+    let chosen = fixtures.iter().find(|fixture| {
+        let id = fixture.get("id").and_then(Value::as_str).unwrap_or("");
+        let local = id.strip_prefix(&format!("{suite}/")).unwrap_or(id);
+        Some(local) == wanted
+    });
+    let fixture_digest = match chosen {
+        Some(fixture) => digest_of(fixture),
+        None => {
+            let mut all: Vec<String> = fixtures.iter().map(|f| digest_of(f)).collect();
+            all.sort();
+            all.join(",")
+        }
+    };
     Point {
         value,
         quiet: !samples.is_empty() && samples.iter().all(calm),
-        era: format!("{}/{}", field("hostName"), field("arch")),
+        era: [
+            text("hostName").to_string(),
+            text("arch").to_string(),
+            text("cpuModel").to_string(),
+            harness_major.to_string(),
+            protocol("warmups"),
+            protocol("runs"),
+            protocol("statistic"),
+            fixture_digest,
+        ]
+        .join("|"),
     }
 }
 
@@ -1135,12 +1208,25 @@ pub fn compare_runs(
     base: &Value,
     head: &Value,
 ) -> Vec<(String, Verdict)> {
-    metrics
-        .iter()
-        .filter_map(|metric| {
-            let (before, after) = (run_point(base, &metric.name), run_point(head, &metric.name));
-            (before.value.is_some() || after.value.is_some())
-                .then(|| (metric.name.clone(), verdict(rules, metric, &before, &after)))
+    let (before, after) = (series(base), series(head));
+    let keys: BTreeSet<&String> = before.keys().chain(after.keys()).collect();
+    keys.into_iter()
+        .filter_map(|key| {
+            let (base_row, head_row) = (before.get(key).copied(), after.get(key).copied());
+            let name = base_row
+                .or(head_row)?
+                .get("metric")?
+                .as_str()?
+                .rsplit('/')
+                .next()?;
+            let metric = metrics.iter().find(|metric| metric.name == name)?;
+            let verdict = verdict(
+                rules,
+                metric,
+                &run_point(base, base_row),
+                &run_point(head, head_row),
+            );
+            Some((key.clone(), verdict))
         })
         .collect()
 }
