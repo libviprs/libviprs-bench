@@ -367,7 +367,10 @@
         "pvec.identity/industrial-1e5",
         "pvec.identity/spline-heavy-1e5",
         "pvec.identity/architectural-1e6",
-        "pvec.identity/spline-heavy-1e6"
+        "pvec.identity/spline-heavy-1e6",
+        "pvec.identity/two-revisions@r1",
+        "pvec.identity/revision-chain@r1",
+        "pvec.identity/revision-chain@r2"
       ],
       "arms": [
         "pvec"
@@ -403,7 +406,9 @@
         "pvec.leaf/industrial-1e5",
         "pvec.leaf/huge-coordinate-1e5",
         "pvec.leaf/spline-heavy-1e5",
-        "pvec.leaf/spline-heavy-1e6"
+        "pvec.leaf/spline-heavy-1e6",
+        "pvec.leaf/pathological-1e3",
+        "pvec.leaf/architectural-1e3"
       ],
       "arms": [
         "leaf",
@@ -1262,6 +1267,24 @@
       "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
     },
     {
+      "id": "pvec.identity/two-revisions@r1",
+      "suite": "pvec.identity",
+      "pinnedBy": "crates/pvec-bench/tests/issue_e38_identity_counts.rs",
+      "digestRule": "generated: the pinned source file builds the chain, its blob sha is the digest"
+    },
+    {
+      "id": "pvec.identity/revision-chain@r1",
+      "suite": "pvec.identity",
+      "pinnedBy": "crates/pvec-bench/tests/issue_e38_identity_counts.rs",
+      "digestRule": "generated: the pinned source file builds the chain, its blob sha is the digest"
+    },
+    {
+      "id": "pvec.identity/revision-chain@r2",
+      "suite": "pvec.identity",
+      "pinnedBy": "crates/pvec-bench/tests/issue_e38_identity_counts.rs",
+      "digestRule": "generated: the pinned source file builds the chain, its blob sha is the digest"
+    },
+    {
       "id": "pvec.leaf/architectural-1e5",
       "suite": "pvec.leaf",
       "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
@@ -1299,6 +1322,18 @@
     },
     {
       "id": "pvec.leaf/spline-heavy-1e6",
+      "suite": "pvec.leaf",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.leaf/pathological-1e3",
+      "suite": "pvec.leaf",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.leaf/architectural-1e3",
       "suite": "pvec.leaf",
       "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
       "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
