@@ -52,7 +52,7 @@ fn generated(suite: &str) -> Rules {
 }
 
 fn path_of(suite: &str) -> PathBuf {
-    root().join("archive").join(suite).join("rules.json")
+    libviprs_bench::storage::archive::suite_dir(&root().join("archive"), suite).join("rules.json")
 }
 
 fn toml_spread() -> BTreeMap<String, f64> {

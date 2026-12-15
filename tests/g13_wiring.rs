@@ -242,6 +242,38 @@ fn a_rules_file_that_does_not_parse_is_refused_naming_the_file() {
 }
 
 #[test]
+fn a_small_spread_arms_both_lines_of_its_time_metric() {
+    let root = root_with_rules("armed-small", json!({"pass_s_p95": 0.01}), true);
+    let inventory = manifest().join("bench/suites.json");
+    let out = aggregate(&[
+        "--armed",
+        "pvec.layout",
+        "--root",
+        root.to_str().unwrap(),
+        "--inventory",
+        inventory.to_str().unwrap(),
+    ]);
+    let text = String::from_utf8_lossy(&out.stdout).to_string();
+    assert!(
+        text.lines().any(|l| l == "pass_s_p95\t5%:armed\t15%:armed"),
+        "{text}"
+    );
+    assert!(
+        text.lines()
+            .any(|l| l == "pass_s_p99\t5%:unarmed\t15%:unarmed"),
+        "{text}"
+    );
+}
+
+#[test]
+fn the_rules_the_archive_resolves_for_a_suite_are_the_committed_ones() {
+    let rules = libviprs_bench::storage::archive::read_rules(&manifest().join("archive"), "pvec.layout")
+        .expect("committed rules read");
+    assert_eq!(rules.source.split(':').next(), Some("libviprs/pvec@4601a4e9fee8e6bb298fdee3dc56ce9e376bd1ee"));
+    assert!(rules.spread.contains_key("pass_s_p95"));
+}
+
+#[test]
 fn the_armed_lines_of_the_committed_pvec_layout_rules_are_printed_per_metric() {
     let root = manifest().join("archive");
     let inventory = manifest().join("bench/suites.json");
