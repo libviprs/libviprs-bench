@@ -218,8 +218,8 @@ COPY libviprs-bench/ libviprs-bench/
 
 WORKDIR /src/libviprs-bench
 
-# PVec's crates are registry crates, but the fetch keeps its read access to GitHub. It
-# comes from a BuildKit secret (`docker build --secret id=gh_token,env=GH_TOKEN`), read into git's
+# The fetch still mounts a GitHub token, but nothing uses it: every git source in Cargo.lock is public
+# (libviprs-bench#185). The token comes from a BuildKit secret (`docker build --secret id=gh_token,env=GH_TOKEN`), read into git's
 # environment for this one command: never an ARG or ENV, never a file, so it is in no layer and
 # not in the history. `Cargo.lock` already names the pins, so `--locked` has nothing to rewrite
 # and the tree the run reports stays clean (libviprs-bench#143). The build after it is offline.

@@ -80,9 +80,4 @@ fn issue_181_readme_and_dockerfile_do_not_call_pvec_a_git_dependency() {
             "{path} still says git dependency"
         );
     }
-    let readme = read("README.md");
-    assert!(
-        !readme.contains("the libviprs branch with the same name"),
-        "README still says the hook builds a libviprs branch"
-    );
 }

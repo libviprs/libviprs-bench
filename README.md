@@ -479,7 +479,7 @@ archive/storage/
 
 The pre-commit hook runs the `check` job's cells (the four `cargo check` runs and the libvips clippy)
 on MARS, not on this machine. It ships the staged tree and builds it against the core CI would use
-(the libviprs rev `ci.yml` pins as `LIBVIPRS_REV`), with libvips in the container. The scripts live in
+(the libviprs branch with the same name, else main), with libvips in the container. That is not the rev `ci.yml` pins as `LIBVIPRS_REV` yet (libviprs-tests#394). The scripts live in
 libviprs-tests (`tools/install-hooks.sh` installs them, `tools/mars-run.sh` does the shipping).
 
 If MARS is down the hook fails and says so, and `LIBVIPRS_HOOKS_SKIP_MARS=1 git commit ...` skips it
