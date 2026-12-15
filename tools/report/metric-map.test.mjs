@@ -23,7 +23,13 @@ const template = readJson(
 const mapOf = (suite) => table.suites[suite] ?? { map: [], unmapped: {} };
 const listed = (suite) => new Set(inventory.suites.find((s) => s.id === suite).metrics.map((m) => m.name));
 
-for (const [suite, metrics] of Object.entries(writers)) {
+for (const [suite, entries] of Object.entries(writers)) {
+  const metrics = [...new Set(entries.flatMap((e) => e.metrics))];
+  test('192: every ' + suite + ' fixture entry names the writer file and the libviprs rev it was read from', () => {
+    for (const e of entries) assert.ok(typeof e.source === 'string' && e.source.length > 0 && Array.isArray(e.metrics));
+    if (suite !== 'libviprs.conv-fixed') assert.ok(entries.some((e) => /tests\/common\/\w+\.rs .* at libviprs 2d6bce9c$/.test(e.source)));
+  });
+
   test('192: every metric ' + suite + ' writes is listed, mapped or named unmapped', () => {
     const entry = mapOf(suite);
     const known = listed(suite);
@@ -108,6 +114,33 @@ test('192: a pmtiles document lands each figure on the series the inventory name
   assert.equal(byMetric.get('generation_ms').points[0].value, 120);
   assert.equal(byMetric.get('cold_open_ms').points[0].value, 3);
   assert.equal(byMetric.get('reads_per_s').direction, 'higher');
+});
+
+test('192: a row shaped as archive_json_rows writes it lands on the inventory series, with the legacy median on the same one', () => {
+  const cell = { bench: 'generate', cell: 'block_heavy', strategy: 'direct', scale: '10000' };
+  const found = benchmarksOf('libviprs.pvec-convert', 'libviprs-pvec-convert', [
+    row('wall_secs', 1.5, cell, 'time', 's'),
+    row('wall_secs_median', 1.4, { ...cell, strategy: 'legacy' }, 'time', 's'),
+    row('peak_queue_depth', 7, cell, 'count', 'count'),
+    row('ns_per_entity', 90, cell, 'time', 'ns/entity'),
+    row('entities_per_s', 11000, cell, 'time', 'entities/s'),
+  ]);
+  const byMetric = new Map(found.map((b) => [b.metric, b]));
+  assert.equal(byMetric.get('wall_secs').direction, 'lower');
+  assert.equal(byMetric.get('wall_secs').unit, 's');
+  assert.equal(byMetric.get('ns_per_entity').direction, 'lower');
+  assert.equal(byMetric.get('entities_per_s').direction, 'higher');
+  assert.equal(byMetric.get('peak_queue_depth').direction, null);
+  assert.ok(!byMetric.has('wall_secs_median'), 'the legacy median kept its own series');
+  assert.equal(found.filter((b) => b.metric === 'wall_secs').length, 2);
+});
+
+test('192: the inventory kinds and units match the writers where they agree', () => {
+  const metrics = new Map(inventory.suites.find((s) => s.id === 'libviprs.pmtiles').metrics.map((m) => [m.name, m]));
+  assert.equal(metrics.get('peak_rss_mb').unit, 'MiB');
+  assert.equal(metrics.get('tracked_memory_mb').unit, 'MiB');
+  const pvec = new Map(inventory.suites.find((s) => s.id === 'libviprs.pvec-convert').metrics.map((m) => [m.name, m]));
+  assert.equal(pvec.get('allocated_bytes').kind, 'bytes');
 });
 
 test('192: an unmapped writer name keeps its own series with no direction, so the report can say so', () => {
