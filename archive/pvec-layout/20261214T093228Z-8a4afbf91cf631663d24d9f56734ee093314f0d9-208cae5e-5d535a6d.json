@@ -1,0 +1,3999 @@
+{
+  "schema": "bench-run",
+  "schemaVersion": 1,
+  "family": "bench-run",
+  "suite": "pvec.layout",
+  "role": "baseline",
+  "startedAt": "2026-12-14T09:32:28Z",
+  "finishedAt": null,
+  "legacy": true,
+  "disturbed": false,
+  "source": {
+    "repo": "libviprs/pvec",
+    "commit": "88ee82f625b6ebbe7355f8c5008af21c3fe42d55",
+    "path": "docs/bench/e14b/baseline/linux-aarch64/layout.rows.csv",
+    "rows": 294,
+    "startedAtFrom": "the commit date of the source commit, not a measured start",
+    "measuredCommit": true,
+    "cleanTree": "recorded",
+    "hostFrom": "docs/bench/BASELINE.md: Quiet turn of 2026-12-14, four MERCURY turns",
+    "why": null
+  },
+  "provenance": {
+    "hostName": "MERCURY",
+    "os": "linux",
+    "arch": "aarch64",
+    "cpuModel": "Apple M1",
+    "ncpu": null,
+    "kernel": "Linux 6.8.0-117-generic",
+    "containerLimits": null,
+    "emulated": false,
+    "commit": "8a4afbf91cf631663d24d9f56734ee093314f0d9",
+    "dirty": false,
+    "allowDirty": false,
+    "library": null,
+    "pvec": {
+      "commit": "8a4afbf91cf631663d24d9f56734ee093314f0d9",
+      "dirty": false
+    },
+    "node": {
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "cargo": "unrecorded",
+      "buildProfile": "release",
+      "buildFlags": "",
+      "rustflags": "",
+      "debugAssertions": false,
+      "features": [
+        "default"
+      ]
+    },
+    "lockfileHash": "03ab2464c605959b"
+  },
+  "load": null,
+  "harness": {
+    "name": "pvec-bench",
+    "version": "unrecorded",
+    "commit": "8a4afbf91cf631663d24d9f56734ee093314f0d9",
+    "driver": "unrecorded",
+    "queueJob": null,
+    "ticket": null
+  },
+  "fixtures": [
+    {
+      "id": "pvec.layout/corpus",
+      "digest": "9df09435a433a1d2"
+    }
+  ],
+  "corpusLockDigest": null,
+  "protocol": {
+    "warmups": 5,
+    "runs": 30,
+    "statistic": "p95"
+  },
+  "rows": [
+    {
+      "metric": "pass_s_p95",
+      "kind": "time",
+      "value": 0.0006654666592920354,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "soa"
+      }
+    },
+    {
+      "metric": "pass_s_p99",
+      "kind": "time",
+      "value": 0.0006700902008928571,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "soa"
+      }
+    },
+    {
+      "metric": "pass_s_spread",
+      "kind": "time",
+      "value": 0.017011253365372483,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "soa"
+      }
+    },
+    {
+      "metric": "pass_s_p95",
+      "kind": "time",
+      "value": 0.0007881587277486911,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "record"
+      }
+    },
+    {
+      "metric": "pass_s_p99",
+      "kind": "time",
+      "value": 0.0008080536344086021,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "record"
+      }
+    },
+    {
+      "metric": "pass_s_spread",
+      "kind": "time",
+      "value": 0.03525911555547694,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "record"
+      }
+    },
+    {
+      "metric": "pass_s_p95",
+      "kind": "time",
+      "value": 0.00026653763055062166,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "aos"
+      }
+    },
+    {
+      "metric": "pass_s_p99",
+      "kind": "time",
+      "value": 0.0002683388783542039,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "aos"
+      }
+    },
+    {
+      "metric": "pass_s_spread",
+      "kind": "time",
+      "value": 0.020041933888943354,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "aos"
+      }
+    },
+    {
+      "metric": "entities_per_s",
+      "kind": "time",
+      "value": 150125635.54014793,
+      "unit": "per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "soa"
+      }
+    },
+    {
+      "metric": "mib_per_s",
+      "kind": "time",
+      "value": 6847.871127018928,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "soa"
+      }
+    },
+    {
+      "metric": "entities_per_s",
+      "kind": "time",
+      "value": 126745910.77879843,
+      "unit": "per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "record"
+      }
+    },
+    {
+      "metric": "mib_per_s",
+      "kind": "time",
+      "value": 5901.642456597301,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "record"
+      }
+    },
+    {
+      "metric": "entities_per_s",
+      "kind": "time",
+      "value": 375141760.34597415,
+      "unit": "per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "aos"
+      }
+    },
+    {
+      "metric": "mib_per_s",
+      "kind": "time",
+      "value": 17350.463105930954,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "aos"
+      }
+    },
+    {
+      "metric": "pass_s_p95",
+      "kind": "time",
+      "value": 0.00012068908527755431,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "arena"
+      }
+    },
+    {
+      "metric": "pass_s_p99",
+      "kind": "time",
+      "value": 0.00012096941451612905,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "arena"
+      }
+    },
+    {
+      "metric": "pass_s_spread",
+      "kind": "time",
+      "value": 0.01135997670977742,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "arena"
+      }
+    },
+    {
+      "metric": "pass_s_p95",
+      "kind": "time",
+      "value": 0.00002114826237135204,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "variable"
+      }
+    },
+    {
+      "metric": "pass_s_p99",
+      "kind": "time",
+      "value": 0.000021258101034433893,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "variable"
+      }
+    },
+    {
+      "metric": "pass_s_spread",
+      "kind": "time",
+      "value": 0.014829154395032657,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "variable"
+      }
+    },
+    {
+      "metric": "entities_per_s",
+      "kind": "time",
+      "value": 7713127.063382718,
+      "unit": "per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "arena"
+      }
+    },
+    {
+      "metric": "mib_per_s",
+      "kind": "time",
+      "value": 884.987583294158,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "arena"
+      }
+    },
+    {
+      "metric": "entities_per_s",
+      "kind": "time",
+      "value": 44084122.68593196,
+      "unit": "per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "variable"
+      }
+    },
+    {
+      "metric": "mib_per_s",
+      "kind": "time",
+      "value": 7389.556269021484,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "variable"
+      }
+    },
+    {
+      "metric": "ranges_mean",
+      "kind": "count",
+      "value": 2.56,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "shipped",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "bytes_mean",
+      "kind": "bytes",
+      "value": 2421695.52,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "shipped",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 424,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "shipped",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 633335736,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "shipped",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 633335736,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "block",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "shipped"
+      }
+    },
+    {
+      "metric": "index_bytes",
+      "kind": "bytes",
+      "value": 304,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "shipped"
+      }
+    },
+    {
+      "metric": "dup_bytes",
+      "kind": "bytes",
+      "value": 0,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "shipped"
+      }
+    },
+    {
+      "metric": "file_bytes",
+      "kind": "bytes",
+      "value": 4852280,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "shipped"
+      }
+    },
+    {
+      "metric": "index_share",
+      "kind": "count",
+      "value": 0.00006265095996109045,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "shipped"
+      }
+    },
+    {
+      "metric": "mean_block_bytes",
+      "kind": "bytes",
+      "value": 296172.5,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "block",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "shipped"
+      }
+    },
+    {
+      "metric": "ranges_mean",
+      "kind": "count",
+      "value": 2.56,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "default",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "shipped",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "bytes_mean",
+      "kind": "bytes",
+      "value": 912856.2,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "default",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "shipped",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 424,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "default",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "shipped",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 237841569,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "default",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "shipped",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "file_bytes",
+      "kind": "bytes",
+      "value": 1810416,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "default",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "shipped"
+      }
+    },
+    {
+      "metric": "ranges_mean",
+      "kind": "count",
+      "value": 8.54,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "quadtree",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "bytes_mean",
+      "kind": "bytes",
+      "value": 496006.02,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "quadtree",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 1836,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "quadtree",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 273113837,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "quadtree",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "index_bytes",
+      "kind": "bytes",
+      "value": 1741504,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "quadtree"
+      }
+    },
+    {
+      "metric": "index_share",
+      "kind": "count",
+      "value": 0.38748947005624423,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "quadtree"
+      }
+    },
+    {
+      "metric": "duplication",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "quadtree"
+      }
+    },
+    {
+      "metric": "ranges_mean",
+      "kind": "count",
+      "value": 5.08,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "rtree-512-64",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "bytes_mean",
+      "kind": "bytes",
+      "value": 314274.08,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "rtree-512-64",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 1112,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "rtree-512-64",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 171759750,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "rtree-512-64",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "index_bytes",
+      "kind": "bytes",
+      "value": 6496,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "rtree-512-64"
+      }
+    },
+    {
+      "metric": "index_share",
+      "kind": "count",
+      "value": 0.0014453780166369774,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "rtree-512-64"
+      }
+    },
+    {
+      "metric": "duplication",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "rtree-512-64"
+      }
+    },
+    {
+      "metric": "ranges_mean",
+      "kind": "count",
+      "value": 4.74,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "rtree-64-32",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "bytes_mean",
+      "kind": "bytes",
+      "value": 234019.8,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "rtree-64-32",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 1061,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "rtree-64-32",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 152417674,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "rtree-64-32",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "index_bytes",
+      "kind": "bytes",
+      "value": 51744,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "rtree-64-32"
+      }
+    },
+    {
+      "metric": "index_share",
+      "kind": "count",
+      "value": 0.011513183511832475,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "rtree-64-32"
+      }
+    },
+    {
+      "metric": "duplication",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "rtree-64-32"
+      }
+    },
+    {
+      "metric": "ranges_mean",
+      "kind": "count",
+      "value": 19.44,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref12",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "bytes_mean",
+      "kind": "bytes",
+      "value": 958499.14,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref12",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 3881,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref12",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 432223629,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref12",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "index_bytes",
+      "kind": "bytes",
+      "value": 3635420,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref12"
+      }
+    },
+    {
+      "metric": "index_share",
+      "kind": "count",
+      "value": 0.8088910328267241,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref12"
+      }
+    },
+    {
+      "metric": "duplication",
+      "kind": "count",
+      "value": 2.08825,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref12"
+      }
+    },
+    {
+      "metric": "ranges_mean",
+      "kind": "count",
+      "value": 13.44,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref28",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "bytes_mean",
+      "kind": "bytes",
+      "value": 596809.8,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref28",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 3399,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref28",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 436176684,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref28",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "index_bytes",
+      "kind": "bytes",
+      "value": 6976620,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref28"
+      }
+    },
+    {
+      "metric": "index_share",
+      "kind": "count",
+      "value": 1.55231729963514,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref28"
+      }
+    },
+    {
+      "metric": "duplication",
+      "kind": "count",
+      "value": 2.08825,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref28"
+      }
+    },
+    {
+      "metric": "ranges_mean",
+      "kind": "count",
+      "value": 5.26,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "buckets-7",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "bytes_mean",
+      "kind": "bytes",
+      "value": 284863.4,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "buckets-7",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 1417,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "buckets-7",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 181514053,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "buckets-7",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "index_bytes",
+      "kind": "bytes",
+      "value": 165488,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "buckets-7"
+      }
+    },
+    {
+      "metric": "index_share",
+      "kind": "count",
+      "value": 0.03682153898048339,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "buckets-7"
+      }
+    },
+    {
+      "metric": "duplication",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "buckets-7"
+      }
+    },
+    {
+      "metric": "ranges_mean",
+      "kind": "count",
+      "value": 6.26,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "buckets-8",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "bytes_mean",
+      "kind": "bytes",
+      "value": 310264.26,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "buckets-8",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 1655,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "buckets-8",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 198278183,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "buckets-8",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "index_bytes",
+      "kind": "bytes",
+      "value": 369200,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "buckets-8"
+      }
+    },
+    {
+      "metric": "index_share",
+      "kind": "count",
+      "value": 0.08214802397511885,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "buckets-8"
+      }
+    },
+    {
+      "metric": "duplication",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "buckets-8"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 163488853,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "block",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "rtree-16"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 1115,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "block",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "rtree-16"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 221390384,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "block",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "rtree-64"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 954,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "block",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "rtree-64"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 358932411,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "block",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "rtree-256"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 562,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "block",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "rtree-256"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 571924451,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "block",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "rtree-1024"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 325,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "block",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "rtree-1024"
+      }
+    },
+    {
+      "metric": "ratio",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "none",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "stored_bytes",
+      "kind": "bytes",
+      "value": 4850048,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "none",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "compress_mib_s",
+      "kind": "time",
+      "value": 2660.3036537528014,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "none",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "decompress_mib_s",
+      "kind": "time",
+      "value": 4645.6771112679635,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "none",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "ratio",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "none",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "stored_bytes",
+      "kind": "bytes",
+      "value": 4850048,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "none",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "compress_mib_s",
+      "kind": "time",
+      "value": 2750.2065975577125,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "none",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "decompress_mib_s",
+      "kind": "time",
+      "value": 4648.791471160679,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "none",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "ratio",
+      "kind": "count",
+      "value": 0.5872310954448285,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "lz4",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "stored_bytes",
+      "kind": "bytes",
+      "value": 2848099,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "lz4",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "compress_mib_s",
+      "kind": "time",
+      "value": 598.3259855152544,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "lz4",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "decompress_mib_s",
+      "kind": "time",
+      "value": 2021.6698024198238,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "lz4",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "ratio",
+      "kind": "count",
+      "value": 0.5864556392019213,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "lz4",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "stored_bytes",
+      "kind": "bytes",
+      "value": 2844338,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "lz4",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "compress_mib_s",
+      "kind": "time",
+      "value": 572.0255770956461,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "lz4",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "decompress_mib_s",
+      "kind": "time",
+      "value": 2032.1070385021942,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "lz4",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "ratio",
+      "kind": "count",
+      "value": 0.3964606123485788,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd3",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "stored_bytes",
+      "kind": "bytes",
+      "value": 1922853,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd3",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "compress_mib_s",
+      "kind": "time",
+      "value": 238.76209774675465,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd3",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "decompress_mib_s",
+      "kind": "time",
+      "value": 1038.1369444330976,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd3",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "ratio",
+      "kind": "count",
+      "value": 0.3862617442136655,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd3",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "stored_bytes",
+      "kind": "bytes",
+      "value": 1873388,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd3",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "compress_mib_s",
+      "kind": "time",
+      "value": 249.68192829969976,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd3",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "decompress_mib_s",
+      "kind": "time",
+      "value": 1021.720885952395,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd3",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "ratio",
+      "kind": "count",
+      "value": 0.3657145248871764,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd9",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "stored_bytes",
+      "kind": "bytes",
+      "value": 1773733,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd9",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "compress_mib_s",
+      "kind": "time",
+      "value": 85.73777634016952,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd9",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "decompress_mib_s",
+      "kind": "time",
+      "value": 1170.4697073367836,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd9",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "ratio",
+      "kind": "count",
+      "value": 0.34572338253147183,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd9",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "stored_bytes",
+      "kind": "bytes",
+      "value": 1676775,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd9",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "compress_mib_s",
+      "kind": "time",
+      "value": 80.64437953853518,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd9",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "decompress_mib_s",
+      "kind": "time",
+      "value": 1157.2059856056223,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd9",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "ratio",
+      "kind": "count",
+      "value": 0.2975026226544562,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd19",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "stored_bytes",
+      "kind": "bytes",
+      "value": 1442902,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd19",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "compress_mib_s",
+      "kind": "time",
+      "value": 8.863165906204006,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd19",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "decompress_mib_s",
+      "kind": "time",
+      "value": 820.5548979501234,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd19",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "ratio",
+      "kind": "count",
+      "value": 0.29189298745084585,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd19",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "stored_bytes",
+      "kind": "bytes",
+      "value": 1415695,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd19",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "compress_mib_s",
+      "kind": "time",
+      "value": 5.868973709832588,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd19",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "decompress_mib_s",
+      "kind": "time",
+      "value": 858.9700030451557,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "zstd19",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "pass_s_p95",
+      "kind": "time",
+      "value": 0.006670847000000001,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "soa"
+      }
+    },
+    {
+      "metric": "pass_s_p99",
+      "kind": "time",
+      "value": 0.006742094695652174,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "soa"
+      }
+    },
+    {
+      "metric": "pass_s_spread",
+      "kind": "time",
+      "value": 0.018255219875563486,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "soa"
+      }
+    },
+    {
+      "metric": "pass_s_p95",
+      "kind": "time",
+      "value": 0.007949798473684211,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "record"
+      }
+    },
+    {
+      "metric": "pass_s_p99",
+      "kind": "time",
+      "value": 0.007956027263157894,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "record"
+      }
+    },
+    {
+      "metric": "pass_s_spread",
+      "kind": "time",
+      "value": 0.009631906273469873,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "record"
+      }
+    },
+    {
+      "metric": "pass_s_p95",
+      "kind": "time",
+      "value": 0.00281416012962963,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "aos"
+      }
+    },
+    {
+      "metric": "pass_s_p99",
+      "kind": "time",
+      "value": 0.0028172928703703703,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "aos"
+      }
+    },
+    {
+      "metric": "pass_s_spread",
+      "kind": "time",
+      "value": 0.009912948835815697,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "aos"
+      }
+    },
+    {
+      "metric": "entities_per_s",
+      "kind": "time",
+      "value": 149416492.17599237,
+      "unit": "per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "soa"
+      }
+    },
+    {
+      "metric": "mib_per_s",
+      "kind": "time",
+      "value": 6830.7206213172285,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "soa"
+      }
+    },
+    {
+      "metric": "entities_per_s",
+      "kind": "time",
+      "value": 125464089.62272598,
+      "unit": "per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "record"
+      }
+    },
+    {
+      "metric": "mib_per_s",
+      "kind": "time",
+      "value": 5854.864502138394,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "record"
+      }
+    },
+    {
+      "metric": "entities_per_s",
+      "kind": "time",
+      "value": 354556282.98886484,
+      "unit": "per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "aos"
+      }
+    },
+    {
+      "metric": "mib_per_s",
+      "kind": "time",
+      "value": 16438.10647718398,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "aos"
+      }
+    },
+    {
+      "metric": "pass_s_p95",
+      "kind": "time",
+      "value": 0.001139599121212121,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "arena"
+      }
+    },
+    {
+      "metric": "pass_s_p99",
+      "kind": "time",
+      "value": 0.001139660696969697,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "arena"
+      }
+    },
+    {
+      "metric": "pass_s_spread",
+      "kind": "time",
+      "value": 0.010649156349074276,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "arena"
+      }
+    },
+    {
+      "metric": "pass_s_p95",
+      "kind": "time",
+      "value": 0.00021636226801152736,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "variable"
+      }
+    },
+    {
+      "metric": "pass_s_p99",
+      "kind": "time",
+      "value": 0.00021770176086956524,
+      "unit": "s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "variable"
+      }
+    },
+    {
+      "metric": "pass_s_spread",
+      "kind": "time",
+      "value": 0.012915574928021692,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "variable"
+      }
+    },
+    {
+      "metric": "entities_per_s",
+      "kind": "time",
+      "value": 8333474.7114168,
+      "unit": "per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "arena"
+      }
+    },
+    {
+      "metric": "mib_per_s",
+      "kind": "time",
+      "value": 958.4454781183784,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "arena"
+      }
+    },
+    {
+      "metric": "entities_per_s",
+      "kind": "time",
+      "value": 43873617.066551514,
+      "unit": "per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "variable"
+      }
+    },
+    {
+      "metric": "mib_per_s",
+      "kind": "time",
+      "value": 7381.4865791015,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "variable"
+      }
+    },
+    {
+      "metric": "ranges_mean",
+      "kind": "count",
+      "value": 6.94,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "shipped",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "bytes_mean",
+      "kind": "bytes",
+      "value": 7804076.48,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "shipped",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 1239,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "shipped",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 2609576624,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "shipped",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 2609576624,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "block",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "shipped"
+      }
+    },
+    {
+      "metric": "index_bytes",
+      "kind": "bytes",
+      "value": 1600,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "shipped"
+      }
+    },
+    {
+      "metric": "dup_bytes",
+      "kind": "bytes",
+      "value": 0,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "shipped"
+      }
+    },
+    {
+      "metric": "file_bytes",
+      "kind": "bytes",
+      "value": 48636496,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "shipped"
+      }
+    },
+    {
+      "metric": "index_share",
+      "kind": "count",
+      "value": 0.00003289710673236,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "shipped"
+      }
+    },
+    {
+      "metric": "mean_block_bytes",
+      "kind": "bytes",
+      "value": 382936.70967741933,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "block",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "shipped"
+      }
+    },
+    {
+      "metric": "ranges_mean",
+      "kind": "count",
+      "value": 6.92,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "default",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "shipped",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "bytes_mean",
+      "kind": "bytes",
+      "value": 2907460,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "default",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "shipped",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 1238,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "default",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "shipped",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 962507059,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "default",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "shipped",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "file_bytes",
+      "kind": "bytes",
+      "value": 17824896,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "default",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "shipped"
+      }
+    },
+    {
+      "metric": "ranges_mean",
+      "kind": "count",
+      "value": 19.28,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "quadtree",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "bytes_mean",
+      "kind": "bytes",
+      "value": 1833232.38,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "quadtree",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 5317,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "quadtree",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 1458290291,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "quadtree",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "index_bytes",
+      "kind": "bytes",
+      "value": 12927264,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "quadtree"
+      }
+    },
+    {
+      "metric": "index_share",
+      "kind": "count",
+      "value": 0.2867970874949528,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "quadtree"
+      }
+    },
+    {
+      "metric": "duplication",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "quadtree"
+      }
+    },
+    {
+      "metric": "ranges_mean",
+      "kind": "count",
+      "value": 8.78,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "rtree-512-64",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "bytes_mean",
+      "kind": "bytes",
+      "value": 1470237.56,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "rtree-512-64",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 2045,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "rtree-512-64",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 1084854126,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "rtree-512-64",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "index_bytes",
+      "kind": "bytes",
+      "value": 63616,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "rtree-512-64"
+      }
+    },
+    {
+      "metric": "index_share",
+      "kind": "count",
+      "value": 0.0014113491855723623,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "rtree-512-64"
+      }
+    },
+    {
+      "metric": "duplication",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "rtree-512-64"
+      }
+    },
+    {
+      "metric": "ranges_mean",
+      "kind": "count",
+      "value": 10.72,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "rtree-64-32",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "bytes_mean",
+      "kind": "bytes",
+      "value": 1290316.16,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "rtree-64-32",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 2502,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "rtree-64-32",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 1051852244,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "rtree-64-32",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "index_bytes",
+      "kind": "bytes",
+      "value": 516256,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "rtree-64-32"
+      }
+    },
+    {
+      "metric": "index_share",
+      "kind": "count",
+      "value": 0.01145336841591495,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "rtree-64-32"
+      }
+    },
+    {
+      "metric": "duplication",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "rtree-64-32"
+      }
+    },
+    {
+      "metric": "ranges_mean",
+      "kind": "count",
+      "value": 52.1,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref12",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "bytes_mean",
+      "kind": "bytes",
+      "value": 3510506.4,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref12",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 11848,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref12",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 2157490590,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref12",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "index_bytes",
+      "kind": "bytes",
+      "value": 32382900,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref12"
+      }
+    },
+    {
+      "metric": "index_share",
+      "kind": "count",
+      "value": 0.7184290043616582,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref12"
+      }
+    },
+    {
+      "metric": "duplication",
+      "kind": "count",
+      "value": 1.999343,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref12"
+      }
+    },
+    {
+      "metric": "ranges_mean",
+      "kind": "count",
+      "value": 25.86,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref28",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "bytes_mean",
+      "kind": "bytes",
+      "value": 3015778.86,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref28",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 8068,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref28",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 2612876858,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref28",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "index_bytes",
+      "kind": "bytes",
+      "value": 64372388,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref28"
+      }
+    },
+    {
+      "metric": "index_share",
+      "kind": "count",
+      "value": 1.428129988951649,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref28"
+      }
+    },
+    {
+      "metric": "duplication",
+      "kind": "count",
+      "value": 1.999343,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "cells-ref28"
+      }
+    },
+    {
+      "metric": "ranges_mean",
+      "kind": "count",
+      "value": 9.02,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "buckets-7",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "bytes_mean",
+      "kind": "bytes",
+      "value": 1223623.1,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "buckets-7",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 2771,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "buckets-7",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 1063172586,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "buckets-7",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "index_bytes",
+      "kind": "bytes",
+      "value": 190272,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "buckets-7"
+      }
+    },
+    {
+      "metric": "index_share",
+      "kind": "count",
+      "value": 0.004221268741153555,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "buckets-7"
+      }
+    },
+    {
+      "metric": "duplication",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "buckets-7"
+      }
+    },
+    {
+      "metric": "ranges_mean",
+      "kind": "count",
+      "value": 10.2,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "buckets-8",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "bytes_mean",
+      "kind": "bytes",
+      "value": 1337494.7,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "buckets-8",
+        "param": "mid"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 3249,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "buckets-8",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 1104550570,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "buckets-8",
+        "param": "all"
+      }
+    },
+    {
+      "metric": "index_bytes",
+      "kind": "bytes",
+      "value": 734832,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "buckets-8"
+      }
+    },
+    {
+      "metric": "index_share",
+      "kind": "count",
+      "value": 0.01630257395517653,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "buckets-8"
+      }
+    },
+    {
+      "metric": "duplication",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "index",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "buckets-8"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 1078894209,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "block",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "rtree-16"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 2010,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "block",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "rtree-16"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 1176539622,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "block",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "rtree-64"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 1940,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "block",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "rtree-64"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 1537430248,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "block",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "rtree-256"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 1261,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "block",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "rtree-256"
+      }
+    },
+    {
+      "metric": "bytes_total",
+      "kind": "bytes",
+      "value": 2491190706,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "block",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "rtree-1024"
+      }
+    },
+    {
+      "metric": "ranges_total",
+      "kind": "count",
+      "value": 804,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "table": "block",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "rtree-1024"
+      }
+    },
+    {
+      "metric": "ratio",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "none",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "stored_bytes",
+      "kind": "bytes",
+      "value": 48622600,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "none",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "compress_mib_s",
+      "kind": "time",
+      "value": 2761.2409995304965,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "none",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "decompress_mib_s",
+      "kind": "time",
+      "value": 4620.17011355749,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "none",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "ratio",
+      "kind": "count",
+      "value": 1,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "none",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "stored_bytes",
+      "kind": "bytes",
+      "value": 48622600,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "none",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "compress_mib_s",
+      "kind": "time",
+      "value": 4620.112111585274,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "none",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "decompress_mib_s",
+      "kind": "time",
+      "value": 2820.946932631171,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "none",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "ratio",
+      "kind": "count",
+      "value": 0.5796516229078659,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "lz4",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "stored_bytes",
+      "kind": "bytes",
+      "value": 28184169,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "lz4",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "compress_mib_s",
+      "kind": "time",
+      "value": 591.222110786725,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "lz4",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "decompress_mib_s",
+      "kind": "time",
+      "value": 2054.625727553309,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "lz4",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "ratio",
+      "kind": "count",
+      "value": 0.5792941759593275,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "lz4",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "stored_bytes",
+      "kind": "bytes",
+      "value": 28166789,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "lz4",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "compress_mib_s",
+      "kind": "time",
+      "value": 580.9352257324989,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "lz4",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "decompress_mib_s",
+      "kind": "time",
+      "value": 1620.900606477871,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "lz4",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "ratio",
+      "kind": "count",
+      "value": 0.39874317704112905,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd3",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "stored_bytes",
+      "kind": "bytes",
+      "value": 19387930,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd3",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "compress_mib_s",
+      "kind": "time",
+      "value": 239.9923004802676,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd3",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "decompress_mib_s",
+      "kind": "time",
+      "value": 1058.598432162059,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd3",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "ratio",
+      "kind": "count",
+      "value": 0.3844517158687524,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd3",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "stored_bytes",
+      "kind": "bytes",
+      "value": 18693042,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd3",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "compress_mib_s",
+      "kind": "time",
+      "value": 261.6098409452812,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd3",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "decompress_mib_s",
+      "kind": "time",
+      "value": 1021.78624009313,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd3",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "ratio",
+      "kind": "count",
+      "value": 0.37367279824608307,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd9",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "stored_bytes",
+      "kind": "bytes",
+      "value": 18168943,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd9",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "compress_mib_s",
+      "kind": "time",
+      "value": 87.77731215355946,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd9",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "decompress_mib_s",
+      "kind": "time",
+      "value": 1166.1402866482938,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd9",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "ratio",
+      "kind": "count",
+      "value": 0.3446225212144147,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd9",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "stored_bytes",
+      "kind": "bytes",
+      "value": 16756443,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd9",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "compress_mib_s",
+      "kind": "time",
+      "value": 78.65342205784306,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd9",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "decompress_mib_s",
+      "kind": "time",
+      "value": 1120.3680851529286,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd9",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "ratio",
+      "kind": "count",
+      "value": 0.29451055681925686,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd19",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "stored_bytes",
+      "kind": "bytes",
+      "value": 14319869,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd19",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "compress_mib_s",
+      "kind": "time",
+      "value": 9.1734713606008,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd19",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "decompress_mib_s",
+      "kind": "time",
+      "value": 853.9965876858762,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd19",
+        "param": "block"
+      }
+    },
+    {
+      "metric": "ratio",
+      "kind": "count",
+      "value": 0.2900678902403409,
+      "unit": "ratio",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd19",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "stored_bytes",
+      "kind": "bytes",
+      "value": 14103855,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd19",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "compress_mib_s",
+      "kind": "time",
+      "value": 3.8339211245599967,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd19",
+        "param": "file"
+      }
+    },
+    {
+      "metric": "decompress_mib_s",
+      "kind": "time",
+      "value": 892.619403297076,
+      "unit": "mib_per_s",
+      "host": "MERCURY",
+      "cell": {
+        "table": "compression",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "zstd19",
+        "param": "file"
+      }
+    }
+  ],
+  "notTaken": [
+    {
+      "metric": "instr_per_entity",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "soa"
+      },
+      "note": "perf is not available in the container; so no instruction or cache-miss count"
+    },
+    {
+      "metric": "cache_miss_per_entity",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "soa"
+      },
+      "note": "perf is not available in the container; so no instruction or cache-miss count"
+    },
+    {
+      "metric": "instr_per_entity",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "record"
+      },
+      "note": "perf is not available in the container; so no instruction or cache-miss count"
+    },
+    {
+      "metric": "cache_miss_per_entity",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "record"
+      },
+      "note": "perf is not available in the container; so no instruction or cache-miss count"
+    },
+    {
+      "metric": "instr_per_entity",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "aos"
+      },
+      "note": "perf is not available in the container; so no instruction or cache-miss count"
+    },
+    {
+      "metric": "cache_miss_per_entity",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "aos"
+      },
+      "note": "perf is not available in the container; so no instruction or cache-miss count"
+    },
+    {
+      "metric": "instr_per_entity",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "arena"
+      },
+      "note": "perf is not available in the container; so no instruction or cache-miss count"
+    },
+    {
+      "metric": "cache_miss_per_entity",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "arena"
+      },
+      "note": "perf is not available in the container; so no instruction or cache-miss count"
+    },
+    {
+      "metric": "instr_per_entity",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "variable"
+      },
+      "note": "perf is not available in the container; so no instruction or cache-miss count"
+    },
+    {
+      "metric": "cache_miss_per_entity",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e5",
+        "platform": "linux-aarch64",
+        "arm": "variable"
+      },
+      "note": "perf is not available in the container; so no instruction or cache-miss count"
+    },
+    {
+      "metric": "instr_per_entity",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "soa"
+      },
+      "note": "perf is not available in the container; so no instruction or cache-miss count"
+    },
+    {
+      "metric": "cache_miss_per_entity",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "soa"
+      },
+      "note": "perf is not available in the container; so no instruction or cache-miss count"
+    },
+    {
+      "metric": "instr_per_entity",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "record"
+      },
+      "note": "perf is not available in the container; so no instruction or cache-miss count"
+    },
+    {
+      "metric": "cache_miss_per_entity",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "record"
+      },
+      "note": "perf is not available in the container; so no instruction or cache-miss count"
+    },
+    {
+      "metric": "instr_per_entity",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "aos"
+      },
+      "note": "perf is not available in the container; so no instruction or cache-miss count"
+    },
+    {
+      "metric": "cache_miss_per_entity",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "aos"
+      },
+      "note": "perf is not available in the container; so no instruction or cache-miss count"
+    },
+    {
+      "metric": "instr_per_entity",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "arena"
+      },
+      "note": "perf is not available in the container; so no instruction or cache-miss count"
+    },
+    {
+      "metric": "cache_miss_per_entity",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "arena"
+      },
+      "note": "perf is not available in the container; so no instruction or cache-miss count"
+    },
+    {
+      "metric": "instr_per_entity",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "variable"
+      },
+      "note": "perf is not available in the container; so no instruction or cache-miss count"
+    },
+    {
+      "metric": "cache_miss_per_entity",
+      "cell": {
+        "table": "decode",
+        "entry": "architectural-1e6",
+        "platform": "linux-aarch64",
+        "arm": "variable"
+      },
+      "note": "perf is not available in the container; so no instruction or cache-miss count"
+    }
+  ],
+  "outOfPlainRange": [],
+  "combinedAt": "2026-12-15T05:16:45.661Z",
+  "integrity": {
+    "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "document": "sha256:61abf44b9489bbb5c2141e36dec0bab28a6fd47776a6ca1cba82295d3891459d"
+  }
+}

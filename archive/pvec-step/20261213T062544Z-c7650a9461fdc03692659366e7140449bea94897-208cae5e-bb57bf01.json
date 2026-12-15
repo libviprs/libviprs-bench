@@ -1,0 +1,1735 @@
+{
+  "schema": "bench-run",
+  "schemaVersion": 1,
+  "family": "bench-run",
+  "suite": "pvec.step",
+  "role": "aa-1",
+  "startedAt": "2026-12-13T06:25:44Z",
+  "finishedAt": null,
+  "legacy": true,
+  "disturbed": true,
+  "source": {
+    "repo": "libviprs/pvec",
+    "commit": "eebaea55d3642e3278f6e928a974c710c40d9506",
+    "path": "docs/bench/e14/aa/step/linux-aarch64/rows.csv",
+    "rows": 15,
+    "startedAtFrom": "the commit date of the source commit, not a measured start",
+    "measuredCommit": true,
+    "cleanTree": "recorded",
+    "hostFrom": "docs/bench/BASELINE.md: the raw rows of the MERCURY runs",
+    "why": "BASELINE.md: the first A/A step run reads 0.051 ms for the arc-seam viewport p95 against 0.007 ms in the second"
+  },
+  "provenance": {
+    "hostName": "MERCURY",
+    "os": "linux",
+    "arch": "aarch64",
+    "cpuModel": "Apple M1",
+    "ncpu": null,
+    "kernel": "Linux 6.8.0-117-generic",
+    "containerLimits": null,
+    "emulated": false,
+    "commit": "c7650a9461fdc03692659366e7140449bea94897",
+    "dirty": false,
+    "allowDirty": false,
+    "library": null,
+    "pvec": {
+      "commit": "c7650a9461fdc03692659366e7140449bea94897",
+      "dirty": false
+    },
+    "node": {
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "cargo": "unrecorded",
+      "buildProfile": "release",
+      "buildFlags": "",
+      "rustflags": "",
+      "debugAssertions": false,
+      "features": [
+        "default"
+      ]
+    },
+    "lockfileHash": "d278c993cd36605b"
+  },
+  "load": null,
+  "harness": {
+    "name": "pvec-bench",
+    "version": "unrecorded",
+    "commit": "c7650a9461fdc03692659366e7140449bea94897",
+    "driver": "unrecorded",
+    "queueJob": null,
+    "ticket": null
+  },
+  "fixtures": [
+    {
+      "id": "pvec.step/corpus",
+      "digest": "9df09435a433a1d2"
+    }
+  ],
+  "corpusLockDigest": null,
+  "protocol": {
+    "warmups": 5,
+    "runs": 30,
+    "statistic": "p95"
+  },
+  "rows": [
+    {
+      "metric": "encoded_bytes",
+      "kind": "bytes",
+      "value": 416,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      }
+    },
+    {
+      "metric": "compressed_bytes",
+      "kind": "bytes",
+      "value": 416,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      }
+    },
+    {
+      "metric": "cold_open_ms",
+      "kind": "time",
+      "value": 0.0054165,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      }
+    },
+    {
+      "metric": "viewport_p50_ms",
+      "kind": "time",
+      "value": 0.028834,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      }
+    },
+    {
+      "metric": "viewport_p95_ms",
+      "kind": "time",
+      "value": 0.050709,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      }
+    },
+    {
+      "metric": "viewport_bytes_max",
+      "kind": "bytes",
+      "value": 526,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      }
+    },
+    {
+      "metric": "peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      }
+    },
+    {
+      "metric": "encoded_bytes",
+      "kind": "bytes",
+      "value": 801,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      }
+    },
+    {
+      "metric": "compressed_bytes",
+      "kind": "bytes",
+      "value": 509,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      }
+    },
+    {
+      "metric": "cold_open_ms",
+      "kind": "time",
+      "value": 14.922,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      }
+    },
+    {
+      "metric": "viewport_p50_ms",
+      "kind": "time",
+      "value": 14.922,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      }
+    },
+    {
+      "metric": "viewport_p95_ms",
+      "kind": "time",
+      "value": 14.922,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      }
+    },
+    {
+      "metric": "viewport_bytes_max",
+      "kind": "bytes",
+      "value": 801,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      }
+    },
+    {
+      "metric": "peak_rss_kib",
+      "kind": "peak",
+      "value": 68524,
+      "unit": "kib",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      }
+    },
+    {
+      "metric": "encoded_bytes",
+      "kind": "bytes",
+      "value": 6560,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      }
+    },
+    {
+      "metric": "compressed_bytes",
+      "kind": "bytes",
+      "value": 4788,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      }
+    },
+    {
+      "metric": "cold_open_ms",
+      "kind": "time",
+      "value": 0.314172,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      }
+    },
+    {
+      "metric": "viewport_p50_ms",
+      "kind": "time",
+      "value": 0.780807,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      }
+    },
+    {
+      "metric": "viewport_p95_ms",
+      "kind": "time",
+      "value": 1.449696,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      }
+    },
+    {
+      "metric": "viewport_bytes_max",
+      "kind": "bytes",
+      "value": 5265,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      }
+    },
+    {
+      "metric": "peak_rss_kib",
+      "kind": "peak",
+      "value": 12900,
+      "unit": "kib",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      }
+    },
+    {
+      "metric": "encoded_bytes",
+      "kind": "bytes",
+      "value": 944,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      }
+    },
+    {
+      "metric": "compressed_bytes",
+      "kind": "bytes",
+      "value": 904,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      }
+    },
+    {
+      "metric": "cold_open_ms",
+      "kind": "time",
+      "value": 0.0040835,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      }
+    },
+    {
+      "metric": "viewport_p50_ms",
+      "kind": "time",
+      "value": 0.014417,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      }
+    },
+    {
+      "metric": "viewport_p95_ms",
+      "kind": "time",
+      "value": 0.024375,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      }
+    },
+    {
+      "metric": "viewport_bytes_max",
+      "kind": "bytes",
+      "value": 1599,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      }
+    },
+    {
+      "metric": "peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      }
+    },
+    {
+      "metric": "encoded_bytes",
+      "kind": "bytes",
+      "value": 834,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      }
+    },
+    {
+      "metric": "compressed_bytes",
+      "kind": "bytes",
+      "value": 501,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      }
+    },
+    {
+      "metric": "cold_open_ms",
+      "kind": "time",
+      "value": 2.697,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      }
+    },
+    {
+      "metric": "viewport_p50_ms",
+      "kind": "time",
+      "value": 2.697,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      }
+    },
+    {
+      "metric": "viewport_p95_ms",
+      "kind": "time",
+      "value": 2.697,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      }
+    },
+    {
+      "metric": "viewport_bytes_max",
+      "kind": "bytes",
+      "value": 834,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      }
+    },
+    {
+      "metric": "peak_rss_kib",
+      "kind": "peak",
+      "value": 69428,
+      "unit": "kib",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      }
+    },
+    {
+      "metric": "encoded_bytes",
+      "kind": "bytes",
+      "value": 7704,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      }
+    },
+    {
+      "metric": "compressed_bytes",
+      "kind": "bytes",
+      "value": 6845,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      }
+    },
+    {
+      "metric": "cold_open_ms",
+      "kind": "time",
+      "value": 0.330424,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      }
+    },
+    {
+      "metric": "viewport_p50_ms",
+      "kind": "time",
+      "value": 1.1525649999999998,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      }
+    },
+    {
+      "metric": "viewport_p95_ms",
+      "kind": "time",
+      "value": 2.4335910000000003,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      }
+    },
+    {
+      "metric": "viewport_bytes_max",
+      "kind": "bytes",
+      "value": 8045,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      }
+    },
+    {
+      "metric": "peak_rss_kib",
+      "kind": "peak",
+      "value": 12632,
+      "unit": "kib",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      }
+    },
+    {
+      "metric": "encoded_bytes",
+      "kind": "bytes",
+      "value": 19584,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      }
+    },
+    {
+      "metric": "compressed_bytes",
+      "kind": "bytes",
+      "value": 19480,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      }
+    },
+    {
+      "metric": "cold_open_ms",
+      "kind": "time",
+      "value": 0.006709,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      }
+    },
+    {
+      "metric": "viewport_p50_ms",
+      "kind": "time",
+      "value": 0.36184,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      }
+    },
+    {
+      "metric": "viewport_p95_ms",
+      "kind": "time",
+      "value": 0.6729299999999999,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      }
+    },
+    {
+      "metric": "viewport_bytes_max",
+      "kind": "bytes",
+      "value": 23407,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      }
+    },
+    {
+      "metric": "peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      }
+    },
+    {
+      "metric": "encoded_bytes",
+      "kind": "bytes",
+      "value": 246904,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      }
+    },
+    {
+      "metric": "compressed_bytes",
+      "kind": "bytes",
+      "value": 50585,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      }
+    },
+    {
+      "metric": "cold_open_ms",
+      "kind": "time",
+      "value": 30.91,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      }
+    },
+    {
+      "metric": "viewport_p50_ms",
+      "kind": "time",
+      "value": 30.91,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      }
+    },
+    {
+      "metric": "viewport_p95_ms",
+      "kind": "time",
+      "value": 30.91,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      }
+    },
+    {
+      "metric": "viewport_bytes_max",
+      "kind": "bytes",
+      "value": 246904,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      }
+    },
+    {
+      "metric": "peak_rss_kib",
+      "kind": "peak",
+      "value": 72804,
+      "unit": "kib",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      }
+    },
+    {
+      "metric": "encoded_bytes",
+      "kind": "bytes",
+      "value": 88616,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      }
+    },
+    {
+      "metric": "compressed_bytes",
+      "kind": "bytes",
+      "value": 60055,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      }
+    },
+    {
+      "metric": "cold_open_ms",
+      "kind": "time",
+      "value": 0.39100799999999997,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      }
+    },
+    {
+      "metric": "viewport_p50_ms",
+      "kind": "time",
+      "value": 2.350548,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      }
+    },
+    {
+      "metric": "viewport_p95_ms",
+      "kind": "time",
+      "value": 7.865494000000001,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      }
+    },
+    {
+      "metric": "viewport_bytes_max",
+      "kind": "bytes",
+      "value": 92242,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      }
+    },
+    {
+      "metric": "peak_rss_kib",
+      "kind": "peak",
+      "value": 12900,
+      "unit": "kib",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      }
+    },
+    {
+      "metric": "encoded_bytes",
+      "kind": "bytes",
+      "value": 1810416,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      }
+    },
+    {
+      "metric": "compressed_bytes",
+      "kind": "bytes",
+      "value": 1789976,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      }
+    },
+    {
+      "metric": "cold_open_ms",
+      "kind": "time",
+      "value": 0.0366465,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      }
+    },
+    {
+      "metric": "viewport_p50_ms",
+      "kind": "time",
+      "value": 28.952180000000002,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      }
+    },
+    {
+      "metric": "viewport_p95_ms",
+      "kind": "time",
+      "value": 46.661758,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      }
+    },
+    {
+      "metric": "viewport_bytes_max",
+      "kind": "bytes",
+      "value": 1814235,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      }
+    },
+    {
+      "metric": "peak_rss_kib",
+      "kind": "peak",
+      "value": 10964,
+      "unit": "kib",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      }
+    },
+    {
+      "metric": "encoded_bytes",
+      "kind": "bytes",
+      "value": 27302184,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      }
+    },
+    {
+      "metric": "compressed_bytes",
+      "kind": "bytes",
+      "value": 5145801,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      }
+    },
+    {
+      "metric": "cold_open_ms",
+      "kind": "time",
+      "value": 10646.958,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      }
+    },
+    {
+      "metric": "viewport_p50_ms",
+      "kind": "time",
+      "value": 10646.958,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      }
+    },
+    {
+      "metric": "viewport_p95_ms",
+      "kind": "time",
+      "value": 10646.958,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      }
+    },
+    {
+      "metric": "viewport_bytes_max",
+      "kind": "bytes",
+      "value": 27302184,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      }
+    },
+    {
+      "metric": "peak_rss_kib",
+      "kind": "peak",
+      "value": 377576,
+      "unit": "kib",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      }
+    },
+    {
+      "metric": "encoded_bytes",
+      "kind": "bytes",
+      "value": 8062146,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      }
+    },
+    {
+      "metric": "compressed_bytes",
+      "kind": "bytes",
+      "value": 4575980,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      }
+    },
+    {
+      "metric": "cold_open_ms",
+      "kind": "time",
+      "value": 20.047767,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      }
+    },
+    {
+      "metric": "viewport_p50_ms",
+      "kind": "time",
+      "value": 38.352373,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      }
+    },
+    {
+      "metric": "viewport_p95_ms",
+      "kind": "time",
+      "value": 78.924488,
+      "unit": "ms",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      }
+    },
+    {
+      "metric": "viewport_bytes_max",
+      "kind": "bytes",
+      "value": 4767771,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      }
+    },
+    {
+      "metric": "peak_rss_kib",
+      "kind": "peak",
+      "value": 43012,
+      "unit": "kib",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      }
+    },
+    {
+      "metric": "wasm_gz_bytes",
+      "kind": "bytes",
+      "value": 0,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      }
+    },
+    {
+      "metric": "wasm_gz_bytes",
+      "kind": "bytes",
+      "value": 152677,
+      "unit": "bytes",
+      "host": "MERCURY",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      }
+    }
+  ],
+  "notTaken": [
+    {
+      "metric": "wasm_gz_bytes",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      },
+      "note": "compressed is the smaller of lz4 (416) and deflate (416) per block; encoded bytes and timings are of the default file as the writer makes it (compressed since P8.6); viewport bytes include the open; at most 3 ranges; cold open over 30 runs after 5 warm-ups: p95 0.009042000000000001 ms; p99 0.012792000000000001 ms; spread 1.6307578694729068; viewport p99 0.092252 ms"
+    },
+    {
+      "metric": "wasm_gz_bytes",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      },
+      "note": "compressed is the whole file deflated at level 6; cold open is the OCCT read of the independent evaluator (the 2D to 3D lift of 0.533 ms is not counted); edges 1; reference parse 0.128586 ms for 9 instances at 2364 KiB; no random access; so each viewport is the full read of the whole file"
+    },
+    {
+      "metric": "wasm_gz_bytes",
+      "cell": {
+        "entry": "arc-seam-001",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "26a3763933294cda"
+      },
+      "note": "H2 layout of the phase 1 spike; viewport numbers from the configuration with the best p95 (chunk 4096 + shuffle + deflate 6 + latest) with a 256 MiB chunk cache; all three: contiguous: p95 1.911 ms / chunk 65536 + shuffle + deflate 6: p95 1.706 ms / chunk 4096 + shuffle + deflate 6 + latest: p95 1.450 ms; compressed is the smaller of the two compressed files; the layout has no spatial index so every viewport scans the bounds table; round trip bit exact: true"
+    },
+    {
+      "metric": "wasm_gz_bytes",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      },
+      "note": "compressed is the smaller of lz4 (944) and deflate (904) per block; encoded bytes and timings are of the default file as the writer makes it (compressed since P8.6); viewport bytes include the open; at most 3 ranges; cold open over 30 runs after 5 warm-ups: p95 0.007666999999999999 ms; p99 0.012709 ms; spread 2.1430145708338433; viewport p99 0.21271199999999998 ms"
+    },
+    {
+      "metric": "wasm_gz_bytes",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      },
+      "note": "compressed is the whole file deflated at level 6; cold open is the OCCT read of the independent evaluator (the 2D to 3D lift of 1.213 ms is not counted); edges 1; reference parse 0.038417999999999994 ms for 9 instances at 2368 KiB; no random access; so each viewport is the full read of the whole file"
+    },
+    {
+      "metric": "wasm_gz_bytes",
+      "cell": {
+        "entry": "bezier-d3-001",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1",
+        "geometry": "861fcb3426b1f549"
+      },
+      "note": "H2 layout of the phase 1 spike; viewport numbers from the configuration with the best p95 (chunk 4096 + shuffle + deflate 6 + latest) with a 256 MiB chunk cache; all three: contiguous: p95 3.058 ms / chunk 65536 + shuffle + deflate 6: p95 2.579 ms / chunk 4096 + shuffle + deflate 6 + latest: p95 2.434 ms; compressed is the smaller of the two compressed files; the layout has no spatial index so every viewport scans the bounds table; round trip bit exact: true"
+    },
+    {
+      "metric": "wasm_gz_bytes",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      },
+      "note": "compressed is the smaller of lz4 (28176) and deflate (19480) per block; encoded bytes and timings are of the default file as the writer makes it (compressed since P8.6); viewport bytes include the open; at most 5 ranges; cold open over 30 runs after 5 warm-ups: p95 0.010917000000000001 ms; p99 0.011708 ms; spread 0.7638992398270978; viewport p99 1.880455 ms"
+    },
+    {
+      "metric": "wasm_gz_bytes",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      },
+      "note": "compressed is the whole file deflated at level 6; cold open is the OCCT read of the independent evaluator (the 2D to 3D lift of 7.789 ms is not counted); edges 1000; reference parse 3.806869 ms for 5000 instances at 2692 KiB; no random access; so each viewport is the full read of the whole file"
+    },
+    {
+      "metric": "wasm_gz_bytes",
+      "cell": {
+        "entry": "architectural-1e3",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "1000",
+        "geometry": "3803c20a0c2e5593"
+      },
+      "note": "H2 layout of the phase 1 spike; viewport numbers from the configuration with the best p95 (contiguous) with a 256 MiB chunk cache; all three: contiguous: p95 7.865 ms / chunk 65536 + shuffle + deflate 6: p95 10.590 ms / chunk 4096 + shuffle + deflate 6 + latest: p95 9.893 ms; compressed is the smaller of the two compressed files; the layout has no spatial index so every viewport scans the bounds table; round trip bit exact: true"
+    },
+    {
+      "metric": "wasm_gz_bytes",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      },
+      "note": "compressed is the smaller of lz4 (2850408) and deflate (1789976) per block; encoded bytes and timings are of the default file as the writer makes it (compressed since P8.6); viewport bytes include the open; at most 6 ranges; cold open over 30 runs after 5 warm-ups: p95 0.072085 ms; p99 0.094169 ms; spread 2.07618735759213; viewport p99 52.868275 ms"
+    },
+    {
+      "metric": "wasm_gz_bytes",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      },
+      "note": "compressed is the whole file deflated at level 6; cold open is the OCCT read of the independent evaluator (the 2D to 3D lift of 443.706 ms is not counted); edges 100000; reference parse 543.145022 ms for 502525 instances at 37972 KiB; no random access; so each viewport is the full read of the whole file"
+    },
+    {
+      "metric": "wasm_gz_bytes",
+      "cell": {
+        "entry": "architectural-1e5",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury",
+        "entities": "100000",
+        "geometry": "925c8a46b1786659"
+      },
+      "note": "H2 layout of the phase 1 spike; viewport numbers from the configuration with the best p95 (chunk 4096 + shuffle + deflate 6 + latest) with a 256 MiB chunk cache; all three: contiguous: p95 164.663 ms / chunk 65536 + shuffle + deflate 6: p95 16334.896 ms / chunk 4096 + shuffle + deflate 6 + latest: p95 78.924 ms; compressed is the smaller of the two compressed files; the layout has no spatial index so every viewport scans the bounds table; round trip bit exact: true"
+    },
+    {
+      "metric": "encoded_bytes",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      },
+      "note": "stand-in for pvec-wasm (P7.3 is not built): the container reader; spatial directory; viewport plan; LZ4 and deflate behind two exports; wasm32-unknown-unknown; opt-level s; LTO; stripped; gzip -9;  bytes before gzip; decode_lines=? (non-blank non-comment lines of the decode path files; writer code in the same files included); run under Node 22 on the whole drawing: not run on this host"
+    },
+    {
+      "metric": "compressed_bytes",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      },
+      "note": "stand-in for pvec-wasm (P7.3 is not built): the container reader; spatial directory; viewport plan; LZ4 and deflate behind two exports; wasm32-unknown-unknown; opt-level s; LTO; stripped; gzip -9;  bytes before gzip; decode_lines=? (non-blank non-comment lines of the decode path files; writer code in the same files included); run under Node 22 on the whole drawing: not run on this host"
+    },
+    {
+      "metric": "cold_open_ms",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      },
+      "note": "stand-in for pvec-wasm (P7.3 is not built): the container reader; spatial directory; viewport plan; LZ4 and deflate behind two exports; wasm32-unknown-unknown; opt-level s; LTO; stripped; gzip -9;  bytes before gzip; decode_lines=? (non-blank non-comment lines of the decode path files; writer code in the same files included); run under Node 22 on the whole drawing: not run on this host"
+    },
+    {
+      "metric": "viewport_p50_ms",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      },
+      "note": "stand-in for pvec-wasm (P7.3 is not built): the container reader; spatial directory; viewport plan; LZ4 and deflate behind two exports; wasm32-unknown-unknown; opt-level s; LTO; stripped; gzip -9;  bytes before gzip; decode_lines=? (non-blank non-comment lines of the decode path files; writer code in the same files included); run under Node 22 on the whole drawing: not run on this host"
+    },
+    {
+      "metric": "viewport_p95_ms",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      },
+      "note": "stand-in for pvec-wasm (P7.3 is not built): the container reader; spatial directory; viewport plan; LZ4 and deflate behind two exports; wasm32-unknown-unknown; opt-level s; LTO; stripped; gzip -9;  bytes before gzip; decode_lines=? (non-blank non-comment lines of the decode path files; writer code in the same files included); run under Node 22 on the whole drawing: not run on this host"
+    },
+    {
+      "metric": "viewport_bytes_max",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      },
+      "note": "stand-in for pvec-wasm (P7.3 is not built): the container reader; spatial directory; viewport plan; LZ4 and deflate behind two exports; wasm32-unknown-unknown; opt-level s; LTO; stripped; gzip -9;  bytes before gzip; decode_lines=? (non-blank non-comment lines of the decode path files; writer code in the same files included); run under Node 22 on the whole drawing: not run on this host"
+    },
+    {
+      "metric": "peak_rss_kib",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "pvec",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      },
+      "note": "stand-in for pvec-wasm (P7.3 is not built): the container reader; spatial directory; viewport plan; LZ4 and deflate behind two exports; wasm32-unknown-unknown; opt-level s; LTO; stripped; gzip -9;  bytes before gzip; decode_lines=? (non-blank non-comment lines of the decode path files; writer code in the same files included); run under Node 22 on the whole drawing: not run on this host"
+    },
+    {
+      "metric": "encoded_bytes",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      },
+      "note": "no browser decode of Part 21 exists in the repository and the independent evaluator is OCCT in a container; decode_lines=? is the reference parse only (instances to values; no geometry)"
+    },
+    {
+      "metric": "compressed_bytes",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      },
+      "note": "no browser decode of Part 21 exists in the repository and the independent evaluator is OCCT in a container; decode_lines=? is the reference parse only (instances to values; no geometry)"
+    },
+    {
+      "metric": "cold_open_ms",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      },
+      "note": "no browser decode of Part 21 exists in the repository and the independent evaluator is OCCT in a container; decode_lines=? is the reference parse only (instances to values; no geometry)"
+    },
+    {
+      "metric": "viewport_p50_ms",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      },
+      "note": "no browser decode of Part 21 exists in the repository and the independent evaluator is OCCT in a container; decode_lines=? is the reference parse only (instances to values; no geometry)"
+    },
+    {
+      "metric": "viewport_p95_ms",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      },
+      "note": "no browser decode of Part 21 exists in the repository and the independent evaluator is OCCT in a container; decode_lines=? is the reference parse only (instances to values; no geometry)"
+    },
+    {
+      "metric": "viewport_bytes_max",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      },
+      "note": "no browser decode of Part 21 exists in the repository and the independent evaluator is OCCT in a container; decode_lines=? is the reference parse only (instances to values; no geometry)"
+    },
+    {
+      "metric": "peak_rss_kib",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      },
+      "note": "no browser decode of Part 21 exists in the repository and the independent evaluator is OCCT in a container; decode_lines=? is the reference parse only (instances to values; no geometry)"
+    },
+    {
+      "metric": "wasm_gz_bytes",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "part21",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      },
+      "note": "no browser decode of Part 21 exists in the repository and the independent evaluator is OCCT in a container; decode_lines=? is the reference parse only (instances to values; no geometry)"
+    },
+    {
+      "metric": "encoded_bytes",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      },
+      "note": "browser footprint of the only reader that builds for wasm32: the pure-Rust read-only hdf5-reader 0.9 with a decode harness; same flags; 482547 bytes before gzip; newest-format files only; libhdf5 itself does not build for wasm32-unknown-unknown (phase 1; docs/spikes/01-4-step-hdf.md section 5); decode_lines=? for the H2 reader plus ? for the wasm harness"
+    },
+    {
+      "metric": "compressed_bytes",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      },
+      "note": "browser footprint of the only reader that builds for wasm32: the pure-Rust read-only hdf5-reader 0.9 with a decode harness; same flags; 482547 bytes before gzip; newest-format files only; libhdf5 itself does not build for wasm32-unknown-unknown (phase 1; docs/spikes/01-4-step-hdf.md section 5); decode_lines=? for the H2 reader plus ? for the wasm harness"
+    },
+    {
+      "metric": "cold_open_ms",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      },
+      "note": "browser footprint of the only reader that builds for wasm32: the pure-Rust read-only hdf5-reader 0.9 with a decode harness; same flags; 482547 bytes before gzip; newest-format files only; libhdf5 itself does not build for wasm32-unknown-unknown (phase 1; docs/spikes/01-4-step-hdf.md section 5); decode_lines=? for the H2 reader plus ? for the wasm harness"
+    },
+    {
+      "metric": "viewport_p50_ms",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      },
+      "note": "browser footprint of the only reader that builds for wasm32: the pure-Rust read-only hdf5-reader 0.9 with a decode harness; same flags; 482547 bytes before gzip; newest-format files only; libhdf5 itself does not build for wasm32-unknown-unknown (phase 1; docs/spikes/01-4-step-hdf.md section 5); decode_lines=? for the H2 reader plus ? for the wasm harness"
+    },
+    {
+      "metric": "viewport_p95_ms",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      },
+      "note": "browser footprint of the only reader that builds for wasm32: the pure-Rust read-only hdf5-reader 0.9 with a decode harness; same flags; 482547 bytes before gzip; newest-format files only; libhdf5 itself does not build for wasm32-unknown-unknown (phase 1; docs/spikes/01-4-step-hdf.md section 5); decode_lines=? for the H2 reader plus ? for the wasm harness"
+    },
+    {
+      "metric": "viewport_bytes_max",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      },
+      "note": "browser footprint of the only reader that builds for wasm32: the pure-Rust read-only hdf5-reader 0.9 with a decode harness; same flags; 482547 bytes before gzip; newest-format files only; libhdf5 itself does not build for wasm32-unknown-unknown (phase 1; docs/spikes/01-4-step-hdf.md section 5); decode_lines=? for the H2 reader plus ? for the wasm harness"
+    },
+    {
+      "metric": "peak_rss_kib",
+      "cell": {
+        "entry": "(artefact)",
+        "arm": "step-hdf",
+        "platform": "linux-aarch64",
+        "host": "mercury"
+      },
+      "note": "browser footprint of the only reader that builds for wasm32: the pure-Rust read-only hdf5-reader 0.9 with a decode harness; same flags; 482547 bytes before gzip; newest-format files only; libhdf5 itself does not build for wasm32-unknown-unknown (phase 1; docs/spikes/01-4-step-hdf.md section 5); decode_lines=? for the H2 reader plus ? for the wasm harness"
+    }
+  ],
+  "outOfPlainRange": [],
+  "combinedAt": "2026-12-15T05:16:44.753Z",
+  "integrity": {
+    "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "document": "sha256:7d4a5a28b925cf28d1726e537b37ee5a9ec67ab3ef867e3792f6bb11472e10ab"
+  }
+}

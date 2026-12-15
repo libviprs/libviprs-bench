@@ -1,0 +1,20 @@
+{
+  "schema": "refused",
+  "schemaVersion": 1,
+  "suite": "pvec.progressive",
+  "refused": [
+    {
+      "source": {
+        "repo": "libviprs/pvec",
+        "commit": "2439e1cfaabe18f71f7ec8403943611e326f4409",
+        "committedAt": "2026-10-28T10:42:48Z",
+        "path": "docs/bench/progressive.csv",
+        "rows": 1674
+      },
+      "class": "duplicate",
+      "duplicateOf": "docs/bench/p8/progressive.csv",
+      "reason": "byte-identical to docs/bench/p8/progressive.csv (blob e253e8de at pvec 81622877), which is imported there once, split by platform into its MARS and MERCURY documents; a second import would put the same 1,674 rows in again under another commit and date",
+      "codes": []
+    }
+  ]
+}
