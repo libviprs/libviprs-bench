@@ -2,6 +2,7 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rankCss, rankScript, rankSection } from './ranking.mjs';
+import { themeBoot, themeSwitch } from './theme-page.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const theme = JSON.parse(readFileSync(join(here, 'theme.json'), 'utf8'));
@@ -291,18 +292,6 @@ card.querySelector('[data-fallback]').hidden=shown>0;
 }
 doc.getElementById('report-run').addEventListener('change',applyChips);
 doc.getElementById('report-ref').addEventListener('change',applyChips);
-var themeButton=doc.getElementById('report-theme');
-function effective(){
-var t=root.getAttribute('data-theme');
-if(t){return t;}
-return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-}
-function labelTheme(){themeButton.textContent='Theme: '+effective();}
-themeButton.addEventListener('click',function(){
-root.setAttribute('data-theme',effective()==='dark'?'light':'dark');
-labelTheme();
-});
-labelTheme();
 })();`;
 
 const verdictKeys = ['regressed', 'improved', 'changed', 'within-noise', 'unarmed', 'not-comparable', 'not-taken'];
@@ -364,7 +353,7 @@ export function renderReport({ dataText, refused }) {
   return (
     '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>libviprs benchmarks over time</title><style>' +
     css +
-    '</style></head><body><main>' +
+    '</style><script>' + themeBoot + '</script></head><body><main>' +
     '<header class="report-hero"><h1>libviprs benchmarks over time</h1>' +
     '<p>Every benchmark in the store, one card per fixture and metric, one point per archived run. A card says regressed or improved only when the move crosses the line that metric armed in the noise rules, in the direction that metric counts as worse. An unarmed metric shows its delta and no flag.</p>' +
     '<p>Each chip compares the latest run with the previous run in the same era, or with a baseline you pick. The dashed rule marks an era change, the diamond a baseline run, the green band the armed line around the previous value.</p></header>' +
@@ -378,7 +367,7 @@ export function renderReport({ dataText, refused }) {
     '<ul class="report-legend">' + verdictKeys.map((k) => '<li><span class="report-key report-key--' + k + '">' + esc(WORDS[k]) + '</span> ' + esc(verdictMeaning[k]) + '</li>').join('') + '</ul>' +
     suites +
     '<h2>Runs</h2><div class="report-table-wrap"><table class="report-runs"><thead><tr>' + header.map((h) => '<th scope="col">' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
-    '</main><script type="application/json" id="report-data">' + dataText.replaceAll('</', '<\\/') + '</script><script>' + script + '</script><script>' + rankScript + '</script></body></html>\n'
+    '</main><script type="application/json" id="report-data">' + dataText.replaceAll('</', '<\\/') + '</script><script>' + script + '</script><script>' + themeSwitch + '</script><script>' + rankScript + '</script></body></html>\n'
   );
 }
 
