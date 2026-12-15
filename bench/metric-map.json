@@ -74,6 +74,36 @@
           "to": "entities_per_s"
         }
       ],
+      "project": {
+        "when": "bench",
+        "keep": [
+          "bench",
+          "cell",
+          "strategy",
+          "scale",
+          "capacity",
+          "class",
+          "mix",
+          "spill_budget"
+        ],
+        "numeric": [
+          "scale",
+          "capacity",
+          "mix",
+          "spill_budget"
+        ],
+        "absent": {
+          "spill_budget": [
+            "none"
+          ]
+        },
+        "derive": {
+          "mix": {
+            "from": "key",
+            "pattern": "/mix(\\d+)$"
+          }
+        }
+      },
       "unmapped": {
         "advanced_curve_share": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
         "artifact_pct_of_source": "the harness writes it and the report has no series for it yet; the report shows it with no direction",

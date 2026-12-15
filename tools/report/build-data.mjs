@@ -61,24 +61,40 @@ function seriesKey(row) {
   return row.metric + ' ' + cell;
 }
 
-function remap(entries, row) {
+function project(spec, cell) {
+  if (!spec || cell === null || cell[spec.when] === undefined) return cell;
+  const kept = {};
+  for (const field of spec.keep) if (cell[field] !== undefined) kept[field] = cell[field];
+  for (const [field, rule] of Object.entries(spec.derive ?? {})) {
+    const found = kept[field] === undefined && typeof cell[rule.from] === 'string' ? new RegExp(rule.pattern).exec(cell[rule.from]) : null;
+    if (found) kept[field] = found[1];
+  }
+  for (const [field, values] of Object.entries(spec.absent ?? {})) if (values.includes(String(kept[field]))) delete kept[field];
+  for (const field of spec.numeric ?? []) {
+    if (typeof kept[field] === 'string' && kept[field].trim() !== '' && Number.isFinite(Number(kept[field]))) kept[field] = Number(kept[field]);
+  }
+  return kept;
+}
+
+function remap({ map: entries, project: spec }, row) {
   const slash = row.metric.lastIndexOf('/') + 1;
   const name = row.metric.slice(slash);
   const cell = row.cell !== null && typeof row.cell === 'object' && !Array.isArray(row.cell) ? row.cell : null;
+  const joined = project(spec, cell);
   const entry = entries.find(
     (e) =>
       e.from === name &&
       Object.entries(e.when ?? {}).every(([field, allowed]) => cell !== null && allowed.includes(String(cell[field]))),
   );
-  if (!entry) return row;
-  return { ...row, metric: row.metric.slice(0, slash) + entry.to, cell: entry.cell ? { ...cell, ...entry.cell } : row.cell };
+  if (!entry) return joined === cell ? row : { ...row, cell: joined };
+  return { ...row, metric: row.metric.slice(0, slash) + entry.to, cell: entry.cell ? { ...joined, ...entry.cell } : joined === null ? row.cell : joined };
 }
 
-function rowsByKey(doc, entries) {
+function rowsByKey(doc, mapping) {
   const found = new Map();
   for (const source of Array.isArray(doc.rows) ? doc.rows : []) {
     if (typeof source.metric !== 'string') continue;
-    const row = remap(entries, source);
+    const row = remap(mapping, source);
     const key = seriesKey(row);
     if (!found.has(key)) found.set(key, row);
   }
@@ -194,15 +210,15 @@ function compare(rules, metric, spread, base, head, baseRunId) {
 
 const byGain = (a, b) => (b.gain === a.gain ? a.benchmarkId.localeCompare(b.benchmarkId) : b.gain - a.gain);
 
-function buildSuite({ rules, runs, suite, refused }, entries) {
+function buildSuite({ rules, runs, suite, refused }, mapping) {
   const known = new Map(suite.metrics.map((m) => [m.name, m]));
   const baselineIds = runs.filter((r) => r.entry.role === 'baseline').map((r) => r.entry.runId);
-  const rowsOf = runs.map(({ doc }) => rowsByKey(doc, entries));
+  const rowsOf = runs.map(({ doc }) => rowsByKey(doc, mapping));
   const notTakenOf = runs.map(({ doc }) => {
     const found = new Map();
     for (const item of Array.isArray(doc.notTaken) ? doc.notTaken : []) {
       if (item !== null && typeof item === 'object' && typeof item.metric === 'string' && typeof item.note === 'string') {
-        found.set(seriesKey(remap(entries, item)), item.note);
+        found.set(seriesKey(remap(mapping, item)), item.note);
       }
     }
     return found;
@@ -323,7 +339,7 @@ export function buildData({ archive, suites, metricMap }) {
     suites: dirs
       .map((dir) => loadSuite(archive, dir, inventory))
       .filter((loaded) => loaded !== null)
-      .map((loaded) => buildSuite(loaded, table.suites[loaded.suite.id]?.map ?? [])),
+      .map((loaded) => buildSuite(loaded, { map: [], ...table.suites[loaded.suite.id] })),
   };
 }
 
