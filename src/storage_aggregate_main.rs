@@ -205,7 +205,8 @@ fn do_archive(path: &Path, root: Option<&Path>) -> Result<u8, String> {
     let value =
         integrity::parse_document(&text).map_err(|err| format!("{}: {err}", path.display()))?;
     let archived = if archive::is_bench_run(&value) {
-        archive::archive_run_text(&text, root.unwrap_or(Path::new(archive::ARCHIVE_ROOT)))
+        let archive_root = root.unwrap_or(Path::new(archive::ARCHIVE_ROOT));
+        archive::archive_run_text(&text, archive_root)
     } else {
         let root = root
             .map(Path::to_path_buf)
@@ -239,6 +240,14 @@ fn do_archive(path: &Path, root: Option<&Path>) -> Result<u8, String> {
             );
             for refusal in &refusals {
                 eprintln!("  {refusal}");
+            }
+            if archive::is_bench_run(&value) {
+                let archive_root = root.unwrap_or(Path::new(archive::ARCHIVE_ROOT));
+                match archive::record_refusal(&value, archive_root, &refusals) {
+                    Ok(Some(path)) => eprintln!("  recorded in {}", path.display()),
+                    Ok(None) => eprintln!("  not recorded: the run id could not be derived"),
+                    Err(err) => eprintln!("  not recorded: {err}"),
+                }
             }
             Ok(REFUSED)
         }
