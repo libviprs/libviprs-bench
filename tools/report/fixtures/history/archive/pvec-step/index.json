@@ -1,0 +1,50 @@
+[
+  {
+    "runId": "20261202T070000Z-7231beaf1598c75d3e8c6e82bf0e3f442f42c10c-208cae5e",
+    "documentDigest": "sha256:ad50db150ea9b1bb9b26438d160cd97a6d32e0d8cf537a3aa4f6e7f27ef53afd",
+    "startedAt": "2026-12-02T07:00:00Z",
+    "libraryCommit": null,
+    "emulated": false,
+    "fsType": null,
+    "file": "20261202T070000Z-7231beaf1598c75d3e8c6e82bf0e3f442f42c10c-208cae5e.json",
+    "suite": "pvec.step",
+    "role": "aa-1",
+    "hostName": "MERCURY"
+  },
+  {
+    "runId": "20261202T072000Z-7231beaf1598c75d3e8c6e82bf0e3f442f42c10c-208cae5e",
+    "documentDigest": "sha256:446643a242570c0bf5bccf13c486d77eaf2d38de7d270041be40c0e75ee3cef0",
+    "startedAt": "2026-12-02T07:20:00Z",
+    "libraryCommit": null,
+    "emulated": false,
+    "fsType": null,
+    "file": "20261202T072000Z-7231beaf1598c75d3e8c6e82bf0e3f442f42c10c-208cae5e.json",
+    "suite": "pvec.step",
+    "role": "aa-2",
+    "hostName": "MERCURY"
+  },
+  {
+    "runId": "20261204T070000Z-7231beaf1598c75d3e8c6e82bf0e3f442f42c10c-208cae5e",
+    "documentDigest": "sha256:9afa689521350174acabb82e1675501d1cd4646299377fa3cbdec766ffb7fd13",
+    "startedAt": "2026-12-04T07:00:00Z",
+    "libraryCommit": null,
+    "emulated": false,
+    "fsType": null,
+    "file": "20261204T070000Z-7231beaf1598c75d3e8c6e82bf0e3f442f42c10c-208cae5e.json",
+    "suite": "pvec.step",
+    "role": "baseline",
+    "hostName": "MERCURY"
+  },
+  {
+    "runId": "20261210T070000Z-134ec4ae166209314997fd809f7f4ce0e0295e08-208cae5e",
+    "documentDigest": "sha256:58a14ac4e13e67d30c763ec3a0d8bf3c8da0dad5e05c85dd32a1438f3ac01ebe",
+    "startedAt": "2026-12-10T07:00:00Z",
+    "libraryCommit": null,
+    "emulated": false,
+    "fsType": null,
+    "file": "20261210T070000Z-134ec4ae166209314997fd809f7f4ce0e0295e08-208cae5e.json",
+    "suite": "pvec.step",
+    "role": "candidate",
+    "hostName": "MERCURY"
+  }
+]
