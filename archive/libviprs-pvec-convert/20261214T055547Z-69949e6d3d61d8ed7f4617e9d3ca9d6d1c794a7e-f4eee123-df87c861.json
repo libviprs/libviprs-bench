@@ -1,0 +1,466 @@
+{
+  "schema": "bench-run",
+  "schemaVersion": 1,
+  "family": "bench-run",
+  "suite": "libviprs.pvec-convert",
+  "role": "history",
+  "startedAt": "2026-12-14T05:55:47Z",
+  "finishedAt": null,
+  "legacy": true,
+  "disturbed": false,
+  "source": {
+    "repo": "libviprs/libviprs",
+    "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+    "path": "docs/pvec-benchmarks.md",
+    "rows": 16,
+    "startedAtFrom": "the commit date of the source commit, not a measured start",
+    "measuredCommit": false,
+    "cleanTree": "unrecorded",
+    "hostFrom": "the heading of the section the table sits in, or the nearest heading above it that names a host",
+    "why": null
+  },
+  "provenance": {
+    "hostName": "MERCURY",
+    "os": "linux",
+    "arch": "aarch64",
+    "cpuModel": "unrecorded",
+    "ncpu": null,
+    "kernel": "unrecorded",
+    "containerLimits": null,
+    "emulated": false,
+    "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+    "dirty": false,
+    "allowDirty": false,
+    "library": {
+      "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+      "dirty": false
+    },
+    "pvec": null,
+    "node": {
+      "rustc": "unrecorded",
+      "cargo": "unrecorded",
+      "buildProfile": "release",
+      "buildFlags": "",
+      "rustflags": "",
+      "debugAssertions": false,
+      "features": []
+    },
+    "lockfileHash": "unrecorded"
+  },
+  "load": null,
+  "harness": {
+    "name": "pvec-bench",
+    "version": "unrecorded",
+    "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+    "driver": "unrecorded",
+    "queueJob": null,
+    "ticket": null
+  },
+  "fixtures": [
+    {
+      "id": "libviprs.pvec-convert/corpus",
+      "digest": "unrecorded"
+    }
+  ],
+  "corpusLockDigest": null,
+  "protocol": {
+    "warmups": null,
+    "runs": null,
+    "statistic": "median"
+  },
+  "rows": [
+    {
+      "metric": "instances",
+      "kind": "count",
+      "value": 65535,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "1"
+      }
+    },
+    {
+      "metric": "ns_per_instance",
+      "kind": "time",
+      "value": 1398.7,
+      "unit": "ns",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "1"
+      }
+    },
+    {
+      "metric": "instances",
+      "kind": "count",
+      "value": 65535,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "2"
+      }
+    },
+    {
+      "metric": "ns_per_instance",
+      "kind": "time",
+      "value": 1768.9,
+      "unit": "ns",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "2"
+      }
+    },
+    {
+      "metric": "instances",
+      "kind": "count",
+      "value": 65541,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "3"
+      }
+    },
+    {
+      "metric": "ns_per_instance",
+      "kind": "time",
+      "value": 2358.4,
+      "unit": "ns",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "3"
+      }
+    },
+    {
+      "metric": "instances",
+      "kind": "count",
+      "value": 65535,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "4"
+      }
+    },
+    {
+      "metric": "ns_per_instance",
+      "kind": "time",
+      "value": 2386.5,
+      "unit": "ns",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "4"
+      }
+    },
+    {
+      "metric": "instances",
+      "kind": "count",
+      "value": 65565,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "5"
+      }
+    },
+    {
+      "metric": "ns_per_instance",
+      "kind": "time",
+      "value": 2974.9,
+      "unit": "ns",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "5"
+      }
+    },
+    {
+      "metric": "instances",
+      "kind": "count",
+      "value": 65583,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "6"
+      }
+    },
+    {
+      "metric": "ns_per_instance",
+      "kind": "time",
+      "value": 3275.8,
+      "unit": "ns",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "6"
+      }
+    },
+    {
+      "metric": "instances",
+      "kind": "count",
+      "value": 65659,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "7"
+      }
+    },
+    {
+      "metric": "ns_per_instance",
+      "kind": "time",
+      "value": 3633.6,
+      "unit": "ns",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "7"
+      }
+    },
+    {
+      "metric": "instances",
+      "kind": "count",
+      "value": 65535,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "8"
+      }
+    },
+    {
+      "metric": "ns_per_instance",
+      "kind": "time",
+      "value": 3970.2,
+      "unit": "ns",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "8"
+      }
+    },
+    {
+      "metric": "instances",
+      "kind": "count",
+      "value": 65919,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "9"
+      }
+    },
+    {
+      "metric": "ns_per_instance",
+      "kind": "time",
+      "value": 4546.3,
+      "unit": "ns",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "9"
+      }
+    },
+    {
+      "metric": "instances",
+      "kind": "count",
+      "value": 66495,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "10"
+      }
+    },
+    {
+      "metric": "ns_per_instance",
+      "kind": "time",
+      "value": 5288.1,
+      "unit": "ns",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "10"
+      }
+    },
+    {
+      "metric": "instances",
+      "kind": "count",
+      "value": 67551,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "11"
+      }
+    },
+    {
+      "metric": "ns_per_instance",
+      "kind": "time",
+      "value": 5685.9,
+      "unit": "ns",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "11"
+      }
+    },
+    {
+      "metric": "instances",
+      "kind": "count",
+      "value": 69615,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "12"
+      }
+    },
+    {
+      "metric": "ns_per_instance",
+      "kind": "time",
+      "value": 6112.6,
+      "unit": "ns",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "12"
+      }
+    },
+    {
+      "metric": "instances",
+      "kind": "count",
+      "value": 73719,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "13"
+      }
+    },
+    {
+      "metric": "ns_per_instance",
+      "kind": "time",
+      "value": 6694.6,
+      "unit": "ns",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "13"
+      }
+    },
+    {
+      "metric": "instances",
+      "kind": "count",
+      "value": 81915,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "14"
+      }
+    },
+    {
+      "metric": "ns_per_instance",
+      "kind": "time",
+      "value": 7227.3,
+      "unit": "ns",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "14"
+      }
+    },
+    {
+      "metric": "instances",
+      "kind": "count",
+      "value": 98301,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "15"
+      }
+    },
+    {
+      "metric": "ns_per_instance",
+      "kind": "time",
+      "value": 8130.4,
+      "unit": "ns",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "15"
+      }
+    },
+    {
+      "metric": "instances",
+      "kind": "count",
+      "value": 65535,
+      "unit": "count",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "16"
+      }
+    },
+    {
+      "metric": "ns_per_instance",
+      "kind": "time",
+      "value": 8162.1,
+      "unit": "ns",
+      "host": "MERCURY",
+      "cell": {
+        "section": "Provider extraction, arm64",
+        "tableLine": 360,
+        "depth": "16"
+      }
+    }
+  ],
+  "notTaken": [],
+  "outOfPlainRange": [],
+  "combinedAt": "2026-12-15T08:19:58.283Z",
+  "integrity": {
+    "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "document": "sha256:498286cea47caee25b6ab9b797b4614370dca9ecd276421e7cc025edb97de594"
+  }
+}
