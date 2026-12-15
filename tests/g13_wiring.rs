@@ -27,21 +27,43 @@ fn rules_json(suite: &str, spread: Value, quiet: bool) -> Value {
     })
 }
 
-fn run_doc(host: &str, load: f64, rows: &[(&str, f64)]) -> Value {
+fn run_doc_rows(host: &str, load: f64, cores: u64, rows: Vec<Value>) -> Value {
     json!({
         "family": "bench-run",
         "suite": "pvec.layout",
-        "provenance": {"hostName": host, "arch": "aarch64"},
+        "provenance": {"hostName": host, "arch": "aarch64", "cpuModel": "m1"},
+        "harness": {"version": "1.4.2"},
+        "protocol": {"warmups": 1, "runs": 5, "statistic": "p95"},
+        "fixtures": [
+            {"id": "pvec.layout/a", "digest": "sha256:aaa"},
+            {"id": "pvec.layout/b", "digest": "sha256:bbb"}
+        ],
         "load": {
-            "before": {"cores": 4, "loadAvg1m": load},
-            "during": [{"cores": 4, "loadAvg1m": load}],
-            "after": {"cores": 4, "loadAvg1m": load}
+            "before": {"cores": cores, "loadAvg1m": load},
+            "during": [{"cores": cores, "loadAvg1m": load}],
+            "after": {"cores": cores, "loadAvg1m": load}
         },
         "rows": rows
-            .iter()
-            .map(|(metric, value)| json!({"metric": metric, "value": value, "host": host}))
-            .collect::<Vec<_>>()
     })
+}
+
+fn run_doc(host: &str, load: f64, rows: &[(&str, f64)]) -> Value {
+    run_doc_rows(
+        host,
+        load,
+        4,
+        rows.iter()
+            .map(|(metric, value)| json!({"metric": metric, "value": value, "host": host}))
+            .collect(),
+    )
+}
+
+fn row(metric: &str, value: f64) -> Value {
+    json!({"metric": metric, "value": value, "host": "MERCURY"})
+}
+
+fn cell_row(metric: &str, cell: Value, value: f64) -> Value {
+    json!({"metric": metric, "cell": cell, "value": value, "host": "MERCURY"})
 }
 
 fn write(dir: &Path, name: &str, value: &Value) -> PathBuf {
@@ -325,4 +347,165 @@ fn the_armed_lines_of_the_committed_pvec_layout_rules_are_printed_per_metric() {
         "{lines:?}"
     );
     assert_eq!(lines.len(), 6, "{lines:?}");
+}
+
+#[test]
+fn a_sample_over_two_reads_unarmed_whatever_the_core_count() {
+    let root = root_with_rules("load-2-5", json!({"pass_s_p95": 0.01}), true);
+    let compared = compare_in(
+        &root,
+        &run_doc_rows("MERCURY", 0.2, 8, vec![row("pass_s_p95", 1.0)]),
+        &run_doc_rows("MERCURY", 2.5, 8, vec![row("pass_s_p95", 1.5)]),
+    );
+    assert_eq!(verdict_of(&compared, "pass_s_p95"), "unarmed");
+}
+
+#[test]
+fn a_load_of_one_and_a_half_on_one_core_is_quiet_by_the_store_rule() {
+    let root = root_with_rules("load-1-5", json!({"pass_s_p95": 0.01}), true);
+    let compared = compare_in(
+        &root,
+        &run_doc_rows("MERCURY", 1.5, 1, vec![row("pass_s_p95", 1.0)]),
+        &run_doc_rows("MERCURY", 1.5, 1, vec![row("pass_s_p95", 1.5)]),
+    );
+    assert_eq!(verdict_of(&compared, "pass_s_p95"), "regressed");
+}
+
+#[test]
+fn a_sample_with_no_load_average_reads_unarmed() {
+    let root = root_with_rules("load-missing", json!({"pass_s_p95": 0.01}), true);
+    let mut head = run_doc_rows("MERCURY", 0.2, 4, vec![row("pass_s_p95", 1.5)]);
+    head["load"]["after"] = json!({"cores": 4});
+    let compared = compare_in(
+        &root,
+        &run_doc_rows("MERCURY", 0.2, 4, vec![row("pass_s_p95", 1.0)]),
+        &head,
+    );
+    assert_eq!(verdict_of(&compared, "pass_s_p95"), "unarmed");
+}
+
+#[test]
+fn rows_of_two_cases_with_one_metric_are_compared_one_by_one() {
+    let root = root_with_rules("per-case", json!({"pass_s_p95": 0.01}), true);
+    let compared = compare_in(
+        &root,
+        &run_doc_rows(
+            "MERCURY",
+            0.2,
+            4,
+            vec![row("a/pass_s_p95", 1.0), row("b/pass_s_p95", 1.0)],
+        ),
+        &run_doc_rows(
+            "MERCURY",
+            0.2,
+            4,
+            vec![row("a/pass_s_p95", 1.5), row("b/pass_s_p95", 0.5)],
+        ),
+    );
+    assert_eq!(verdict_of(&compared, "a/pass_s_p95"), "regressed");
+    assert_eq!(verdict_of(&compared, "b/pass_s_p95"), "improved");
+    assert_eq!(compared.lines.len(), 2, "{:?}", compared.lines);
+}
+
+#[test]
+fn rows_of_one_metric_in_two_cells_are_compared_cell_by_cell() {
+    let root = root_with_rules("per-cell", json!({"pass_s_p95": 0.01}), true);
+    let a = json!({"cell": "a", "arm": "x"});
+    let b = json!({"arm": "x", "cell": "b"});
+    let compared = compare_in(
+        &root,
+        &run_doc_rows(
+            "MERCURY",
+            0.2,
+            4,
+            vec![
+                cell_row("pass_s_p95", a.clone(), 1.0),
+                cell_row("pass_s_p95", b.clone(), 1.0),
+            ],
+        ),
+        &run_doc_rows(
+            "MERCURY",
+            0.2,
+            4,
+            vec![
+                cell_row("pass_s_p95", a, 1.5),
+                cell_row("pass_s_p95", b, 0.5),
+            ],
+        ),
+    );
+    let mut verdicts: Vec<&str> = compared
+        .lines
+        .iter()
+        .filter_map(|line| line.rsplit_once('\t').map(|(_, v)| v))
+        .collect();
+    verdicts.sort();
+    assert_eq!(verdicts, ["improved", "regressed"], "{:?}", compared.lines);
+}
+
+#[test]
+fn a_changed_fixture_digest_makes_only_its_own_rows_not_comparable() {
+    let root = root_with_rules("digest", json!({"pass_s_p95": 0.01}), true);
+    let rows = || vec![row("a/pass_s_p95", 1.0), row("b/pass_s_p95", 1.0)];
+    let base = run_doc_rows("MERCURY", 0.2, 4, rows());
+    let mut head = run_doc_rows("MERCURY", 0.2, 4, rows());
+    head["fixtures"][0]["digest"] = json!("sha256:changed");
+    head["rows"][0]["value"] = json!(1.5);
+    head["rows"][1]["value"] = json!(1.5);
+    let compared = compare_in(&root, &base, &head);
+    assert_eq!(verdict_of(&compared, "a/pass_s_p95"), "not-comparable");
+    assert_eq!(verdict_of(&compared, "b/pass_s_p95"), "regressed");
+}
+
+#[test]
+fn a_harness_major_bump_makes_everything_not_comparable() {
+    let root = root_with_rules("harness-major", json!({"pass_s_p95": 0.01}), true);
+    let base = run_doc_rows("MERCURY", 0.2, 4, vec![row("pass_s_p95", 1.0)]);
+    let mut head = run_doc_rows("MERCURY", 0.2, 4, vec![row("pass_s_p95", 1.5)]);
+    head["harness"]["version"] = json!("2.0.0");
+    let compared = compare_in(&root, &base, &head);
+    assert_eq!(verdict_of(&compared, "pass_s_p95"), "not-comparable");
+}
+
+#[test]
+fn a_harness_minor_bump_stays_comparable() {
+    let root = root_with_rules("harness-minor", json!({"pass_s_p95": 0.01}), true);
+    let base = run_doc_rows("MERCURY", 0.2, 4, vec![row("pass_s_p95", 1.0)]);
+    let mut head = run_doc_rows("MERCURY", 0.2, 4, vec![row("pass_s_p95", 1.5)]);
+    head["harness"]["version"] = json!("1.9.0");
+    let compared = compare_in(&root, &base, &head);
+    assert_eq!(verdict_of(&compared, "pass_s_p95"), "regressed");
+}
+
+#[test]
+fn a_changed_cpu_model_or_protocol_makes_runs_not_comparable() {
+    let root = root_with_rules("cpu-protocol", json!({"pass_s_p95": 0.01}), true);
+    let base = run_doc_rows("MERCURY", 0.2, 4, vec![row("pass_s_p95", 1.0)]);
+    let mut cpu = run_doc_rows("MERCURY", 0.2, 4, vec![row("pass_s_p95", 1.5)]);
+    cpu["provenance"]["cpuModel"] = json!("m2");
+    assert_eq!(
+        verdict_of(&compare_in(&root, &base, &cpu), "pass_s_p95"),
+        "not-comparable"
+    );
+    let mut protocol = run_doc_rows("MERCURY", 0.2, 4, vec![row("pass_s_p95", 1.5)]);
+    protocol["protocol"]["runs"] = json!(9);
+    assert_eq!(
+        verdict_of(&compare_in(&root, &base, &protocol), "pass_s_p95"),
+        "not-comparable"
+    );
+}
+
+#[test]
+fn rules_that_name_no_quiet_pair_read_time_unarmed_even_when_the_file_says_quiet() {
+    let root = scratch("no-pair");
+    let suite = libviprs_bench::storage::archive::suite_dir(&root, "pvec.layout");
+    std::fs::create_dir_all(&suite).expect("suite dir");
+    let mut rules = rules_json("pvec.layout", json!({"pass_s_p95": 0.01}), false);
+    rules["aaRuns"] = json!(["a", "b"]);
+    write(&suite, "rules.json", &rules);
+    let compared = compare_in(
+        &root,
+        &run_doc("MERCURY", 0.2, &[("pass_s_p95", 1.0)]),
+        &run_doc("MERCURY", 0.2, &[("pass_s_p95", 1.5)]),
+    );
+    assert_eq!(verdict_of(&compared, "pass_s_p95"), "unarmed");
 }

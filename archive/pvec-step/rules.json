@@ -22,5 +22,5 @@
     "wasm_gz_bytes": 0
   },
   "aaRuns": [],
-  "aaQuiet": true
+  "aaQuiet": false
 }

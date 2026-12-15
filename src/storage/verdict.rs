@@ -231,6 +231,6 @@ pub fn rules_from_pvec_toml(
         },
         spread,
         aa_runs: Vec::new(),
-        aa_quiet: true,
+        aa_quiet: false,
     })
 }
