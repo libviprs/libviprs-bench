@@ -137,3 +137,17 @@ test('171: the run and baseline selects switch the chip on a card', async ({ pag
   await page.selectOption('#report-run', { index: 2 });
   await expect(card(page, p50).locator('.report-chip:visible')).toHaveCount(1);
 });
+
+test('171: the role chip filters the run table rows by role', async ({ page }) => {
+  await page.goto(built.plain);
+  await expect(page.locator('button.report-filter[data-group="arm"]')).toHaveCount(0);
+  const chip = page.locator('button.report-filter[data-group="role"][data-value="baseline"]');
+  const all = await page.locator('tr[data-role]:visible').count();
+  await chip.click();
+  await expect(chip).toHaveAttribute('aria-pressed', 'true');
+  const rows = page.locator('tr[data-role]:visible');
+  const shown = await rows.count();
+  expect(shown).toBeGreaterThan(0);
+  expect(shown).toBeLessThan(all);
+  for (const role of await rows.evaluateAll((els) => els.map((el) => el.getAttribute('data-role')))) expect(role).toBe('baseline');
+});
