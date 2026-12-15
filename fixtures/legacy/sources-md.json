@@ -1,0 +1,126 @@
+{
+  "schema": "legacy-sources",
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "libviprs-pvec-benchmarks-md",
+      "path": "docs/pvec-benchmarks.md",
+      "suite": "libviprs.pvec-benchmarks",
+      "repo": "libviprs/libviprs",
+      "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+      "committedAt": "2026-12-14T05:55:47Z",
+      "format": "md-tables",
+      "role": "history",
+      "disturbed": false,
+      "why": null,
+      "cleanTree": "unrecorded",
+      "hostFrom": "the heading of the section the table sits in, or the nearest heading above it that names a host",
+      "protocol": {
+        "warmups": null,
+        "runs": null,
+        "statistic": "median"
+      },
+      "cellColumns": [
+        "cell",
+        "mix",
+        "depth",
+        "class",
+        "backend"
+      ],
+      "columnUnits": {
+        "visibility": [
+          "time",
+          "ns"
+        ],
+        "records": [
+          "time",
+          "ns"
+        ],
+        "transform": [
+          "time",
+          "ns"
+        ],
+        "bounds": [
+          "time",
+          "ns"
+        ],
+        "min": [
+          "time",
+          "ns"
+        ],
+        "max": [
+          "time",
+          "ns"
+        ],
+        "unattributed": [
+          "count",
+          "percent"
+        ],
+        "tier_0_share_of_bytes": [
+          "count",
+          "percent"
+        ]
+      }
+    },
+    {
+      "id": "libviprs-pmtiles-benchmarks-md",
+      "path": "docs/pmtiles-benchmarks.md",
+      "suite": "libviprs.pmtiles-benchmarks",
+      "repo": "libviprs/libviprs",
+      "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+      "committedAt": "2026-12-14T05:55:47Z",
+      "format": "md-tables",
+      "role": "history",
+      "disturbed": false,
+      "why": null,
+      "cleanTree": "unrecorded",
+      "hostFrom": "the heading of the section the table sits in, or the nearest heading above it that names a host",
+      "protocol": {
+        "warmups": null,
+        "runs": null,
+        "statistic": "median"
+      },
+      "cellColumns": [
+        "cell",
+        "mix",
+        "depth",
+        "class",
+        "backend"
+      ],
+      "columnUnits": {
+        "visibility": [
+          "time",
+          "ns"
+        ],
+        "records": [
+          "time",
+          "ns"
+        ],
+        "transform": [
+          "time",
+          "ns"
+        ],
+        "bounds": [
+          "time",
+          "ns"
+        ],
+        "min": [
+          "time",
+          "ns"
+        ],
+        "max": [
+          "time",
+          "ns"
+        ],
+        "unattributed": [
+          "count",
+          "percent"
+        ],
+        "tier_0_share_of_bytes": [
+          "count",
+          "percent"
+        ]
+      }
+    }
+  ]
+}
