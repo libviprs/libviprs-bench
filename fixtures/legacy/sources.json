@@ -753,6 +753,72 @@
       "arch": "aarch64",
       "rustc": "rustc 1.99.1",
       "cpu": "Apple silicon"
+    },
+    {
+      "id": "libviprs-pvec-bench-baseline-aarch64-linux-mercury",
+      "repo": "libviprs/libviprs",
+      "commit": "1b142ad03a95646e446061ea1dbeeb3372682354",
+      "committedAt": "2026-11-06T11:36:51Z",
+      "path": "tests/fixtures/pvec_bench_baseline.json",
+      "format": "baseline-json",
+      "platform": "aarch64-linux-mercury",
+      "suite": "libviprs.pvec-convert",
+      "role": "history",
+      "disturbed": false,
+      "why": null,
+      "cleanTree": "unrecorded",
+      "hostFrom": "the platform key of each row, <arch>-<os>-<host>, set by LIBVIPRS_BENCH_HOST",
+      "host": "MERCURY",
+      "arch": "aarch64",
+      "protocol": {
+        "warmups": null,
+        "runs": 3,
+        "statistic": "median"
+      }
+    },
+    {
+      "id": "libviprs-pvec-bench-baseline-x86_64-linux-mars",
+      "repo": "libviprs/libviprs",
+      "commit": "1b142ad03a95646e446061ea1dbeeb3372682354",
+      "committedAt": "2026-11-06T11:36:51Z",
+      "path": "tests/fixtures/pvec_bench_baseline.json",
+      "format": "baseline-json",
+      "platform": "x86_64-linux-mars",
+      "suite": "libviprs.pvec-convert",
+      "role": "history",
+      "disturbed": false,
+      "why": null,
+      "cleanTree": "unrecorded",
+      "hostFrom": "the platform key of each row, <arch>-<os>-<host>, set by LIBVIPRS_BENCH_HOST",
+      "host": "MARS",
+      "arch": "x86_64",
+      "protocol": {
+        "warmups": null,
+        "runs": 3,
+        "statistic": "median"
+      }
+    },
+    {
+      "id": "libviprs-pvec-bench-baseline-x86_64-linux-nas",
+      "repo": "libviprs/libviprs",
+      "commit": "1b142ad03a95646e446061ea1dbeeb3372682354",
+      "committedAt": "2026-11-06T11:36:51Z",
+      "path": "tests/fixtures/pvec_bench_baseline.json",
+      "format": "baseline-json",
+      "platform": "x86_64-linux-nas",
+      "suite": "libviprs.pvec-convert",
+      "role": "history",
+      "disturbed": false,
+      "why": null,
+      "cleanTree": "unrecorded",
+      "hostFrom": "the platform key of each row, <arch>-<os>-<host>, set by LIBVIPRS_BENCH_HOST",
+      "host": "NAS",
+      "arch": "x86_64",
+      "protocol": {
+        "warmups": null,
+        "runs": 3,
+        "statistic": "median"
+      }
     }
   ]
 }
