@@ -194,15 +194,6 @@ fn check_source_trees(doc: &Value, refusals: &mut Vec<Refusal>) {
     }
     let mut any_dirty = false;
     for (label, base) in &trees {
-        if at(doc, base).is_none_or(Value::is_null) {
-            refusals.push(refuse(
-                "commit",
-                format!(
-                    "{base} is absent for {label}, so this run cannot be tied to a source tree"
-                ),
-            ));
-            continue;
-        }
         let commit_path = format!("{base}.commit");
         let dirty_path = format!("{base}.dirty");
         if non_empty_str(doc, &commit_path).is_none() {
