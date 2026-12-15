@@ -192,9 +192,9 @@ CMD ["/src/libviprs-bench/target/release/pmtiles-writer", "--profile", "ci"]
 # (`provenance.invocation.resolved.externalTools`), with the SHA-256 of each
 # binary. python3 lists the zip libvips writes.
 #
-# Built with `--features pvec`, which pulls in PVec's crates as a git dependency,
-# so the build needs read access to libviprs/pvec; the `engines` and `storage`
-# stages do not and are unchanged. x86_64 is the published architecture; there
+# Built with `--features pvec`, which pulls in PVec's crates from crates.io at the
+# versions `Cargo.lock` pins; the `engines` and `storage` stages do not and are
+# unchanged. x86_64 is the published architecture; there
 # is no arm64 result for this row (see `notRun` in the document).
 #
 #   GH_TOKEN=$(gh auth token) docker build --platform linux/amd64 --secret id=gh_token,env=GH_TOKEN \
@@ -218,7 +218,7 @@ COPY libviprs-bench/ libviprs-bench/
 
 WORKDIR /src/libviprs-bench
 
-# PVec's crates are a private git dependency, so the fetch needs read access to libviprs/pvec. It
+# PVec's crates are registry crates, but the fetch keeps its read access to GitHub. It
 # comes from a BuildKit secret (`docker build --secret id=gh_token,env=GH_TOKEN`), read into git's
 # environment for this one command: never an ARG or ENV, never a file, so it is in no layer and
 # not in the history. `Cargo.lock` already names the pins, so `--locked` has nothing to rewrite
