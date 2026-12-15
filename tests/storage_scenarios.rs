@@ -594,31 +594,6 @@ fn median_of(samples: &[f64]) -> f64 {
     sorted[sorted.len() / 2]
 }
 
-/// The two write phases add up to the combined `generate` row.
-///
-/// RED against the sweep as it stands, because there is no `generate_ingest`
-/// and no `generate_finalize` to sum: `scenario_named` answers `None` and the
-/// panic names the phase that is missing. That is the whole point of running it
-/// first. Every other issue in the epic would otherwise be sized against a
-/// guess about which half of `generate` is expensive.
-///
-/// Once the phases exist it is RED against a split that measures some other
-/// piece of work: an ingest that stops before the last tile, a finalize timed
-/// around a `finish` the engine had already called, a hand walk that builds its
-/// raster inside the timed section when the combined row builds it outside.
-///
-/// The share assertion is the half that is easy to leave out and the one that
-/// makes the drift assertion mean anything. A split that dropped the finalize
-/// entirely drifts by exactly the finalize's own share, so on a cell where the
-/// finalize is 3% of the pass the sum reconciles whether or not the finalize
-/// was ever measured. This cell's finalize is over half the pass, optimised.
-///
-/// `#[ignore]`d and release-only, in the shape
-/// `the_cold_split_accounts_for_the_whole_combined_row` settled on:
-/// `storage-measured.yml` runs it. An unoptimised PNG encode is about thirty
-/// times slower while the finalize is disk-bound and barely moves, so in a
-/// debug build the finalize collapses to 3% of the pass and there is nothing
-/// left to reconcile against.
 #[test]
 #[ignore = "generates the 728-tile cell and needs release timings; run with --release --ignored"]
 fn the_write_split_accounts_for_the_whole_generate_row() {

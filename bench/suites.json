@@ -273,7 +273,7 @@
         "tools/tier0-cost-bench.sh"
       ],
       "fixtures": [
-        "pvec.tier0-cost/corpus"
+        "pvec.tier0-cost/spline-heavy-1e5"
       ],
       "arms": [
         "pvec"
@@ -302,7 +302,9 @@
         "crates/pvec-bench/src/prefetch_bench.rs"
       ],
       "fixtures": [
-        "pvec.prefetch/corpus"
+        "pvec.prefetch/architectural-1e5",
+        "pvec.prefetch/architectural-1e6",
+        "pvec.prefetch/spline-heavy-1e5"
       ],
       "arms": [
         "pvec"
@@ -331,7 +333,7 @@
         "crates/pvec-bench/src/raster_bench.rs"
       ],
       "fixtures": [
-        "pvec.raster/corpus"
+        "pvec.raster/architectural-1e6+r10"
       ],
       "arms": [
         "pvec"
@@ -360,7 +362,12 @@
         "crates/pvec-bench/tests/issue_e38_identity_counts.rs"
       ],
       "fixtures": [
-        "pvec.identity/corpus"
+        "pvec.identity/architectural-1e5",
+        "pvec.identity/mep-1e5",
+        "pvec.identity/industrial-1e5",
+        "pvec.identity/spline-heavy-1e5",
+        "pvec.identity/architectural-1e6",
+        "pvec.identity/spline-heavy-1e6"
       ],
       "arms": [
         "pvec"
@@ -390,7 +397,13 @@
         "crates/pvec-bench/tests/issue_e34_rejudge.rs"
       ],
       "fixtures": [
-        "pvec.leaf/gate-entries"
+        "pvec.leaf/architectural-1e5",
+        "pvec.leaf/architectural-1e6",
+        "pvec.leaf/mep-1e5",
+        "pvec.leaf/industrial-1e5",
+        "pvec.leaf/huge-coordinate-1e5",
+        "pvec.leaf/spline-heavy-1e5",
+        "pvec.leaf/spline-heavy-1e6"
       ],
       "arms": [
         "leaf",
@@ -615,7 +628,12 @@
         "bench.storage/4096x6256@46+gradient",
         "bench.storage/8192x8192@256+gradient",
         "bench.storage/8192x8192@64+gradient",
-        "bench.storage/18720x13240@256+gradient"
+        "bench.storage/scan@18720x13240",
+        "bench.storage/4096x6256@46+noise",
+        "bench.storage/8192x8192@64+noise",
+        "bench.storage/synthetic@z9",
+        "bench.storage/synthetic@z10",
+        "bench.storage/synthetic@z11"
       ],
       "arms": [
         "pmtiles",
@@ -880,8 +898,8 @@
     {
       "id": "pvec.progressive/architectural-1e6+r10",
       "suite": "pvec.progressive",
-      "pinnedBy": "crates/pvec-bench/src/progressive_bench.rs",
-      "digestRule": "the corpus.lock.json digest of architectural-1e6 plus the refine rule the pinned file names"
+      "pinnedBy": "crates/pvec-bench/src/raster_bench.rs",
+      "digestRule": "the corpus.lock.json sha256 of architectural-1e6 plus the pinned source file"
     },
     {
       "id": "pvec.step/arc-seam-001",
@@ -1058,36 +1076,6 @@
       "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
     },
     {
-      "id": "pvec.tier0-cost/corpus",
-      "suite": "pvec.tier0-cost",
-      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
-      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
-    },
-    {
-      "id": "pvec.prefetch/corpus",
-      "suite": "pvec.prefetch",
-      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
-      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
-    },
-    {
-      "id": "pvec.raster/corpus",
-      "suite": "pvec.raster",
-      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
-      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
-    },
-    {
-      "id": "pvec.identity/corpus",
-      "suite": "pvec.identity",
-      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
-      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
-    },
-    {
-      "id": "pvec.leaf/gate-entries",
-      "suite": "pvec.leaf",
-      "pinnedBy": "docs/bench/LEAF-GATE.md",
-      "digestRule": "the seven entries are corpus.lock.json entries, each with the sha256 the lock carries"
-    },
-    {
       "id": "pvec.profiles/default",
       "suite": "pvec.profiles",
       "pinnedBy": "docs/bench/PROFILES.md",
@@ -1184,6 +1172,138 @@
       "digestRule": "the drawings of the byte model table, pinned by that issue before this suite runs"
     },
     {
+      "id": "bench.engines/ci",
+      "suite": "bench.engines",
+      "pinnedBy": "src/engines/cells.rs",
+      "digestRule": "the profile name is the id, its cell list is the pinned source file"
+    },
+    {
+      "id": "bench.engines/full",
+      "suite": "bench.engines",
+      "pinnedBy": "src/engines/cells.rs",
+      "digestRule": "the profile name is the id, its cell list is the pinned source file"
+    },
+    {
+      "id": "bench.engines/xl",
+      "suite": "bench.engines",
+      "pinnedBy": "src/engines/cells.rs",
+      "digestRule": "the profile name is the id, its cell list is the pinned source file"
+    },
+    {
+      "id": "bench.format/fidelity",
+      "suite": "bench.format",
+      "pinnedBy": "src/format/fidelity.rs",
+      "digestRule": "generated: the pinned source file builds the cells, its blob sha is the digest"
+    },
+    {
+      "id": "pvec.tier0-cost/spline-heavy-1e5",
+      "suite": "pvec.tier0-cost",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.prefetch/architectural-1e5",
+      "suite": "pvec.prefetch",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.prefetch/architectural-1e6",
+      "suite": "pvec.prefetch",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.prefetch/spline-heavy-1e5",
+      "suite": "pvec.prefetch",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.raster/architectural-1e6+r10",
+      "suite": "pvec.raster",
+      "pinnedBy": "crates/pvec-bench/src/raster_bench.rs",
+      "digestRule": "the corpus.lock.json sha256 of architectural-1e6 plus the pinned source file"
+    },
+    {
+      "id": "pvec.identity/architectural-1e5",
+      "suite": "pvec.identity",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.identity/mep-1e5",
+      "suite": "pvec.identity",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.identity/industrial-1e5",
+      "suite": "pvec.identity",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.identity/spline-heavy-1e5",
+      "suite": "pvec.identity",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.identity/architectural-1e6",
+      "suite": "pvec.identity",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.identity/spline-heavy-1e6",
+      "suite": "pvec.identity",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.leaf/architectural-1e5",
+      "suite": "pvec.leaf",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.leaf/architectural-1e6",
+      "suite": "pvec.leaf",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.leaf/mep-1e5",
+      "suite": "pvec.leaf",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.leaf/industrial-1e5",
+      "suite": "pvec.leaf",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.leaf/huge-coordinate-1e5",
+      "suite": "pvec.leaf",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.leaf/spline-heavy-1e5",
+      "suite": "pvec.leaf",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
+      "id": "pvec.leaf/spline-heavy-1e6",
+      "suite": "pvec.leaf",
+      "pinnedBy": "crates/pvec-bench/benches/corpus/corpus.lock.json",
+      "digestRule": "the entry sha256 in corpus.lock.json, whose own digest is PVEC_PIN_CORPUS_DIGEST"
+    },
+    {
       "id": "bench.storage/2048x2048@256+gradient",
       "suite": "bench.storage",
       "pinnedBy": "src/storage/cells.rs",
@@ -1208,34 +1328,40 @@
       "digestRule": "the cell string is the id, the source is generated from a fixed seed, and the archive carries the four digests"
     },
     {
-      "id": "bench.storage/18720x13240@256+gradient",
+      "id": "bench.storage/scan@18720x13240",
+      "suite": "bench.storage",
+      "pinnedBy": "src/storage/pvec_sweep.rs",
+      "digestRule": "the cell string is the id, the source is generated from a fixed seed, and the archive carries the four digests"
+    },
+    {
+      "id": "bench.storage/4096x6256@46+noise",
       "suite": "bench.storage",
       "pinnedBy": "src/storage/cells.rs",
       "digestRule": "the cell string is the id, the source is generated from a fixed seed, and the archive carries the four digests"
     },
     {
-      "id": "bench.engines/ci",
-      "suite": "bench.engines",
-      "pinnedBy": "src/engines/cells.rs",
-      "digestRule": "the profile name is the id, its cell list is the pinned source file"
+      "id": "bench.storage/8192x8192@64+noise",
+      "suite": "bench.storage",
+      "pinnedBy": "src/storage/cells.rs",
+      "digestRule": "the cell string is the id, the source is generated from a fixed seed, and the archive carries the four digests"
     },
     {
-      "id": "bench.engines/full",
-      "suite": "bench.engines",
-      "pinnedBy": "src/engines/cells.rs",
-      "digestRule": "the profile name is the id, its cell list is the pinned source file"
+      "id": "bench.storage/synthetic@z9",
+      "suite": "bench.storage",
+      "pinnedBy": "src/storage/writer_sweep.rs",
+      "digestRule": "the cell string is the id, the source is generated from a fixed seed, and the archive carries the four digests"
     },
     {
-      "id": "bench.engines/xl",
-      "suite": "bench.engines",
-      "pinnedBy": "src/engines/cells.rs",
-      "digestRule": "the profile name is the id, its cell list is the pinned source file"
+      "id": "bench.storage/synthetic@z10",
+      "suite": "bench.storage",
+      "pinnedBy": "src/storage/writer_sweep.rs",
+      "digestRule": "the cell string is the id, the source is generated from a fixed seed, and the archive carries the four digests"
     },
     {
-      "id": "bench.format/fidelity",
-      "suite": "bench.format",
-      "pinnedBy": "src/format/fidelity.rs",
-      "digestRule": "generated: the pinned source file builds the cells, its blob sha is the digest"
+      "id": "bench.storage/synthetic@z11",
+      "suite": "bench.storage",
+      "pinnedBy": "src/storage/writer_sweep.rs",
+      "digestRule": "the cell string is the id, the source is generated from a fixed seed, and the archive carries the four digests"
     }
   ]
 }

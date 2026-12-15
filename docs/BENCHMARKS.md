@@ -1,6 +1,6 @@
 # Benchmark rulebook
 
-This is the one place the benchmark rules live. `archive/storage/README.md` here, the "Rules every row follows" list in `docs/pvec-benchmarks.md`, and `docs/bench/rules.toml` and `BASELINE.md` in pvec link to this file instead of restating it. The suites, their metrics and their fixtures are in `bench/suites.json`, and `tests/g11_suite_inventory.rs` holds that file to what's written here.
+This is the one place the benchmark rules live. `archive/storage/README.md` here, the "Rules every row follows" list in `docs/pvec-benchmarks.md`, and `docs/bench/rules.toml` and `BASELINE.md` in pvec are to link here instead of restating it (#174 makes the three repos point at it). The suites, their metrics and their fixtures are in `bench/suites.json`, and `tests/g11_suite_inventory.rs` holds that file to what's written here.
 
 ## Host
 
@@ -12,7 +12,7 @@ A timed run takes its turn through `/Users/rom/workspace/bench-queue.sh`, one jo
 
 ## Quiet rule
 
-A pass counts only if the host was quiet before, during and after it. The load samples are part of the run document. A run that wasn't quiet is archived as not quiet and is never a baseline, and a timed row from it isn't published.
+A pass counts only if the host was quiet before, during and after it. The load samples are part of the run document. A run that wasn't quiet is archived as not quiet and is never a baseline, and a timed row from it isn't published. The in-container load is sampled through the whole pass, not once at the end, and a pass with any sample above 2 isn't quiet. The target is about 1.0 with an empty queue.
 
 ## A/A and margins
 
