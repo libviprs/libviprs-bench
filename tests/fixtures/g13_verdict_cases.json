@@ -1,0 +1,1448 @@
+{
+ "schema": "libviprs-bench.g13-verdict-cases",
+ "cases": [
+  {
+   "name": "lower is better, up past the line, regressed",
+   "metric": {
+    "name": "t",
+    "direction": "lower",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 100,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 110,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "regressed"
+  },
+  {
+   "name": "lower is better, down past the line, improved",
+   "metric": {
+    "name": "t",
+    "direction": "lower",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 100,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 90,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "improved"
+  },
+  {
+   "name": "lower is better, up inside the line, within noise",
+   "metric": {
+    "name": "t",
+    "direction": "lower",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 100,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 104,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "within-noise"
+  },
+  {
+   "name": "lower is better, down inside the line, within noise",
+   "metric": {
+    "name": "t",
+    "direction": "lower",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 100,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 96.5,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "within-noise"
+  },
+  {
+   "name": "higher is better, up past the line, improved",
+   "metric": {
+    "name": "hi",
+    "direction": "higher",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 100,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 110,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "improved"
+  },
+  {
+   "name": "higher is better, down past the line, regressed",
+   "metric": {
+    "name": "hi",
+    "direction": "higher",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 100,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 90,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "regressed"
+  },
+  {
+   "name": "higher is better, down inside the line, within noise",
+   "metric": {
+    "name": "hi",
+    "direction": "higher",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 100,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 97,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "within-noise"
+  },
+  {
+   "name": "higher is better, up inside the line, within noise",
+   "metric": {
+    "name": "hi",
+    "direction": "higher",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 100,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 103,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "within-noise"
+  },
+  {
+   "name": "the resolve times spread line beats max_regression, inside it",
+   "metric": {
+    "name": "t",
+    "direction": "lower",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 100,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 105.5,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "within-noise"
+  },
+  {
+   "name": "the resolve times spread line beats max_regression, past it",
+   "metric": {
+    "name": "t",
+    "direction": "lower",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 100,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 107,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "regressed"
+  },
+  {
+   "name": "a small spread leaves max_regression as the line, past it",
+   "metric": {
+    "name": "s",
+    "direction": "lower",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 100,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 106,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "regressed"
+  },
+  {
+   "name": "a small spread leaves max_regression as the line, inside it",
+   "metric": {
+    "name": "s",
+    "direction": "lower",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 100,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 104.9,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "within-noise"
+  },
+  {
+   "name": "peak memory reads the same way",
+   "metric": {
+    "name": "peak",
+    "direction": "lower",
+    "kind": "peak"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 1000,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 1100,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "regressed"
+  },
+  {
+   "name": "peak memory improved",
+   "metric": {
+    "name": "peak",
+    "direction": "lower",
+    "kind": "peak"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 1000,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 900,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "improved"
+  },
+  {
+   "name": "an exact metric that moved up reads regressed",
+   "metric": {
+    "name": "c",
+    "direction": "exact",
+    "kind": "count"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 7,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 8,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "regressed"
+  },
+  {
+   "name": "an exact metric that moved down reads regressed",
+   "metric": {
+    "name": "c",
+    "direction": "exact",
+    "kind": "count"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 7,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 6,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "regressed"
+  },
+  {
+   "name": "an exact metric that stayed reads within noise",
+   "metric": {
+    "name": "c",
+    "direction": "exact",
+    "kind": "count"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 7,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 7,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "within-noise"
+  },
+  {
+   "name": "bytes, lower is better, one byte more, regressed",
+   "metric": {
+    "name": "b",
+    "direction": "lower",
+    "kind": "bytes"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 1000,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 1001,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "regressed"
+  },
+  {
+   "name": "bytes, lower is better, one byte fewer, improved",
+   "metric": {
+    "name": "b",
+    "direction": "lower",
+    "kind": "bytes"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 1000,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 999,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "improved"
+  },
+  {
+   "name": "a count, higher is better, one fewer, regressed",
+   "metric": {
+    "name": "c",
+    "direction": "higher",
+    "kind": "count"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 50,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 49,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "regressed"
+  },
+  {
+   "name": "a count, higher is better, one more, improved",
+   "metric": {
+    "name": "c",
+    "direction": "higher",
+    "kind": "count"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 50,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 51,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "improved"
+  },
+  {
+   "name": "counts need no spread and no quiet run",
+   "metric": {
+    "name": "c",
+    "direction": "exact",
+    "kind": "count"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {},
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 7,
+    "quiet": false,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 8,
+    "quiet": false,
+    "era": "era-1"
+   },
+   "expect": "regressed"
+  },
+  {
+   "name": "no spread for the metric, unarmed",
+   "metric": {
+    "name": "nospread",
+    "direction": "lower",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 100,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 200,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "unarmed"
+  },
+  {
+   "name": "a median spread of the other metrics is never borrowed",
+   "metric": {
+    "name": "nospread",
+    "direction": "lower",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "a": 0.01,
+     "b": 0.02,
+     "c": 0.03
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 100,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 200,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "unarmed"
+  },
+  {
+   "name": "the baseline run was not quiet, unarmed",
+   "metric": {
+    "name": "t",
+    "direction": "lower",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 100,
+    "quiet": false,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 200,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "unarmed"
+  },
+  {
+   "name": "the candidate run was not quiet, unarmed",
+   "metric": {
+    "name": "t",
+    "direction": "lower",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 100,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 200,
+    "quiet": false,
+    "era": "era-1"
+   },
+   "expect": "unarmed"
+  },
+  {
+   "name": "the A/A pair was not quiet, unarmed",
+   "metric": {
+    "name": "t",
+    "direction": "lower",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": false
+   },
+   "base": {
+    "value": 100,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 200,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "unarmed"
+  },
+  {
+   "name": "an era change is not comparable",
+   "metric": {
+    "name": "t",
+    "direction": "lower",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 100,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 100,
+    "quiet": true,
+    "era": "era-2"
+   },
+   "expect": "not-comparable"
+  },
+  {
+   "name": "an era change beats a loud difference",
+   "metric": {
+    "name": "t",
+    "direction": "lower",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 100,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 500,
+    "quiet": true,
+    "era": "era-2"
+   },
+   "expect": "not-comparable"
+  },
+  {
+   "name": "a time metric from a zero baseline is not comparable",
+   "metric": {
+    "name": "t",
+    "direction": "lower",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 0,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 5,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "not-comparable"
+  },
+  {
+   "name": "no baseline value, not taken",
+   "metric": {
+    "name": "t",
+    "direction": "lower",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": null,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 100,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "not-taken"
+  },
+  {
+   "name": "no candidate value, not taken",
+   "metric": {
+    "name": "t",
+    "direction": "lower",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": 100,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": null,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "expect": "not-taken"
+  },
+  {
+   "name": "not taken beats an era change",
+   "metric": {
+    "name": "t",
+    "direction": "lower",
+    "kind": "time"
+   },
+   "rules": {
+    "schema": "libviprs-bench.rules",
+    "schemaVersion": 1,
+    "suite": "fixture.suite",
+    "source": "fixture",
+    "adopt": {
+     "primary_gain": 0.15,
+     "max_regression": 0.05,
+     "resolve": 3,
+     "hard": [
+      "conformance"
+     ]
+    },
+    "spread": {
+     "t": 0.02,
+     "s": 0.005,
+     "peak": 0.01,
+     "hi": 0.02
+    },
+    "aaRuns": [
+     "run-a",
+     "run-b"
+    ],
+    "aaQuiet": true
+   },
+   "base": {
+    "value": null,
+    "quiet": true,
+    "era": "era-1"
+   },
+   "head": {
+    "value": 100,
+    "quiet": true,
+    "era": "era-2"
+   },
+   "expect": "not-taken"
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+  "schema": "bench-run",
+  "schemaVersion": 1,
+  "family": "bench-run",
+  "suite": "pvec.progressive",
+  "role": "candidate",
+  "startedAt": "2026-12-12T08:30:00Z",
+  "finishedAt": "2026-12-12T08:40:00Z",
+  "synthetic": true,
+  "provenance": {
+    "hostName": "HIGARA",
+    "os": "linux",
+    "arch": "x86_64",
+    "cpuModel": "AMD EPYC 7B13",
+    "ncpu": 6,
+    "kernel": "Linux 6.8.0-117-generic",
+    "containerLimits": {
+      "cpus": 6,
+      "memoryBytes": 25769803776
+    },
+    "emulated": false,
+    "commit": "f6b0ce086d87fd6f205d5a2b174f7b482dba399a",
+    "dirty": false,
+    "allowDirty": false,
+    "library": null,
+    "pvec": {
+      "commit": "f6b0ce086d87fd6f205d5a2b174f7b482dba399a",
+      "dirty": false
+    },
+    "node": {
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "cargo": "cargo 1.99.1 (a1b2c3d4e 2026-10-13)",
+      "buildProfile": "release",
+      "buildFlags": "",
+      "rustflags": "",
+      "debugAssertions": false,
+      "features": [
+        "default"
+      ]
+    },
+    "lockfileHash": "2752093d8cbf0751"
+  },
+  "load": {
+    "before": {
+      "at": null,
+      "cores": 6,
+      "loadAvg1m": 0.489197,
+      "contentionPerCore": 0.0815328,
+      "quiet": true
+    },
+    "during": [
+      {
+        "at": null,
+        "cores": 6,
+        "loadAvg1m": 0.554896,
+        "contentionPerCore": 0.0924827,
+        "quiet": true
+      },
+      {
+        "at": null,
+        "cores": 6,
+        "loadAvg1m": 0.443943,
+        "contentionPerCore": 0.0739905,
+        "quiet": true
+      }
+    ],
+    "after": {
+      "at": null,
+      "cores": 6,
+      "loadAvg1m": 0.473622,
+      "contentionPerCore": 0.078937,
+      "quiet": true
+    }
+  },
+  "harness": {
+    "name": "pvec-bench",
+    "version": "0.0.0-synthetic",
+    "commit": "f6b0ce086d87fd6f205d5a2b174f7b482dba399a",
+    "driver": "tools/report/fixtures/make-history.mjs",
+    "queueJob": "libviprs-gsynth-pvec-progressive-candidate",
+    "ticket": null
+  },
+  "fixtures": [
+    {
+      "id": "pvec.progressive/tier-ladder",
+      "digest": "aeb21f2b7b98b3ee"
+    },
+    {
+      "id": "pvec.progressive/refine-curve",
+      "digest": "ee787e48b0e4ef86"
+    }
+  ],
+  "corpusLockDigest": null,
+  "protocol": {
+    "warmups": 5,
+    "runs": 30,
+    "statistic": "p95"
+  },
+  "rows": [
+    {
+      "metric": "tier-ladder/tier0_s",
+      "kind": "time",
+      "value": 0.041203,
+      "unit": "s",
+      "host": "HIGARA"
+    },
+    {
+      "metric": "tier-ladder/refine_first_s",
+      "kind": "time",
+      "value": 0.117905,
+      "unit": "s",
+      "host": "HIGARA"
+    },
+    {
+      "metric": "tier-ladder/bytes_per_tier",
+      "kind": "bytes",
+      "value": 262144,
+      "unit": "bytes",
+      "host": "HIGARA"
+    },
+    {
+      "metric": "tier-ladder/ranges_per_tier",
+      "kind": "count",
+      "value": 48,
+      "unit": "ranges",
+      "host": "HIGARA"
+    }
+  ],
+  "integrity": {
+    "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "document": "sha256:7989408191ee2ba9d8e0b70aec9d48479f81d78ff880923e1f7806bc9e5257f4"
+  }
+}
