@@ -1,23 +1,3 @@
-//! Round trips and bytes, which is the quantity the remote-storage question
-//! actually turns on.
-//!
-//! The whole argument for one archive entry over a tree of millions is about
-//! what happens when the pyramid lives somewhere that charges per request. The
-//! crate has no HTTP range reader and its object-store sink is put-only, so
-//! nothing in a normal run can time that. What a run *can* do is count, because
-//! `pmtiles::Reader::try_new` is generic over `RangeReader` and
-//! [`CountingSource`](super::counting::CountingSource) sits underneath it.
-//!
-//! # One column is observed and one is declared, and they must never look alike
-//!
-//! The archive's counts come out of a reader that really made those requests.
-//! The tree's do not: a lookup there is `plan.tile_path(...)` and
-//! `std::fs::read(...)`, with the index work happening in the kernel one path
-//! resolution at a time and nothing underneath it to count. Its numbers are a
-//! declaration from the model "one whole object per tile", they are correct,
-//! and rendering them beside the archive's observed counts without saying so
-//! would be the single most misleading thing this family could publish.
-
 use libviprs::planner::TileCoord;
 
 use super::super::cells::{Backend, Profile};
@@ -28,7 +8,6 @@ use super::{
     Series, Skip, TileReader, Unit, Warmup,
 };
 
-/// The operations a request count is broken down by.
 pub const OPERATIONS: [&str; 5] = [
     "open",
     "root_lookup",
@@ -37,8 +16,6 @@ pub const OPERATIONS: [&str; 5] = [
     "random_walk",
 ];
 
-/// What one operation cost in round trips and bytes, and where those numbers
-/// came from.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OperationCount {
     pub operation: &'static str,
@@ -47,11 +24,6 @@ pub struct OperationCount {
     pub origin: Origin,
 }
 
-/// Count what the archive really asks for, operation by operation.
-///
-/// `leaf_coord` is `None` on a root-only archive, and the two leaf rows then
-/// carry no count at all rather than a zero: a root-only archive does not
-/// perform a free leaf lookup, it performs none.
 pub fn pmtiles(
     readers: &CountingFactory,
     root_coord: TileCoord,
@@ -93,10 +65,6 @@ pub fn pmtiles(
     Ok(out)
 }
 
-/// What the tree costs, from the model rather than from a counter.
-///
-/// One whole object per tile, at the object's size on disk. Every row is
-/// [`Origin::Declared`] and the page has to render it as declared.
 pub fn directory(
     tiles_in_archive: u64,
     bytes_per_tile: u64,
@@ -110,9 +78,6 @@ pub fn directory(
         origin: Origin::Declared,
     };
 
-    // Opening a tree reads nothing. `DirectoryPyramidReader::try_open` is one
-    // `is_dir()` stat, so the declared request count is zero and that zero is a
-    // real measurement of the model rather than a hole.
     let mut out = vec![OperationCount {
         operation: "open",
         requests: 0,
@@ -128,31 +93,14 @@ pub fn directory(
     out
 }
 
-/// Whether every row of a set was observed.
 pub fn all_observed(counts: &[OperationCount]) -> bool {
     counts.iter().all(|row| row.origin == Origin::Observed)
 }
 
-/// Whether every row of a set was declared.
 pub fn all_declared(counts: &[OperationCount]) -> bool {
     counts.iter().all(|row| row.origin == Origin::Declared)
 }
 
-// ---------------------------------------------------------------------------
-// The scenario
-// ---------------------------------------------------------------------------
-
-/// `requests`: round trips and bytes, counted on the archive and declared on
-/// the tree.
-///
-/// Deterministic, so one repetition is the whole measurement and a dispersion
-/// figure over it would be a measurement of the clock.
-///
-/// The two backends publish under **different metric names**, and that is the
-/// point rather than an oversight: the archive's row is `requests.requests` and
-/// the tree's is `requests.requests_declared`. The document keys on
-/// `scenario.metric`, so a page cannot plot one as the other by accident, and
-/// nothing had to change in the document schema to say so.
 pub struct Requests;
 
 pub const OBSERVED_REQUESTS: MetricSpec = MetricSpec {
@@ -263,10 +211,6 @@ impl Scenario for Requests {
     }
 }
 
-/// Mean stored bytes a tile occupies in a tree, for the declared model.
-///
-/// `None` when the tree cannot be walked, so the model publishes nothing rather
-/// than a zero it would price at no transfer cost.
 fn mean_tile_bytes(root: &std::path::Path, tiles: u64) -> Option<u64> {
     if tiles == 0 {
         return None;
