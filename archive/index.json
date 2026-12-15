@@ -3,12 +3,6 @@
     "suite": "engines"
   },
   {
-    "suite": "libviprs-pmtiles-benchmarks"
-  },
-  {
-    "suite": "libviprs-pvec-benchmarks"
-  },
-  {
     "suite": "libviprs-pvec-convert"
   },
   {
@@ -16,6 +10,9 @@
   },
   {
     "suite": "pvec-layout"
+  },
+  {
+    "suite": "pvec-progressive"
   },
   {
     "suite": "pvec-raster"

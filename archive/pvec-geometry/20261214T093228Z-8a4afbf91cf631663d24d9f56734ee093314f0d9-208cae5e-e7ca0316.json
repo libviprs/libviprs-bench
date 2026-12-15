@@ -8601,9 +8601,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 276.71875,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -8676,9 +8676,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 140.609375,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -8751,9 +8751,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 141.84375,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -8826,9 +8826,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 141.90625,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -8901,9 +8901,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 87.25,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -8976,9 +8976,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 85.328125,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -9051,9 +9051,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 86.03125,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -9126,9 +9126,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 86.015625,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -9201,9 +9201,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 69534.296875,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -9291,9 +9291,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 44643.734375,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -9381,9 +9381,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 32325.046875,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -9471,9 +9471,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 25009.75,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -9561,9 +9561,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 77844.390625,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -9651,9 +9651,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 47690.09375,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -9741,9 +9741,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 34525.65625,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -9831,9 +9831,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 22893.234375,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -9921,9 +9921,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 21753.828125,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -10011,9 +10011,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 15478.25,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -10101,9 +10101,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 10946.859375,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -10191,9 +10191,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 9584.875,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -10281,9 +10281,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 108211.078125,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -10371,9 +10371,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 73571.515625,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -10461,9 +10461,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 60633.734375,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -10551,9 +10551,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 48852.78125,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -10641,9 +10641,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 142082.359375,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -10731,9 +10731,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 95095.546875,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -10821,9 +10821,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 69481.609375,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -10911,9 +10911,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 53711.65625,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -11001,9 +11001,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 91422.859375,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -11091,9 +11091,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 57269,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -11181,9 +11181,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 40952.84375,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -11271,9 +11271,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 29772.078125,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -11361,9 +11361,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 235138.078125,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -11451,9 +11451,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 148541.515625,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -11541,9 +11541,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 113798.515625,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -11631,9 +11631,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 80814,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -11721,9 +11721,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 145295.984375,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -11811,9 +11811,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 93585.734375,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -11901,9 +11901,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 64568,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -11991,9 +11991,9 @@
     },
     {
       "metric": "ns_per_tess",
-      "kind": "count",
+      "kind": "time",
       "value": 46450.359375,
-      "unit": "count",
+      "unit": "ns",
       "host": "MERCURY",
       "cell": {
         "table": "tess",
@@ -13450,11 +13450,11 @@
       "raw": "0.0000000000007218539297653207"
     }
   ],
-  "combinedAt": "2026-12-15T05:16:45.242Z",
+  "combinedAt": "2026-12-15T08:19:57.092Z",
   "integrity": {
     "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
     "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
     "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-    "document": "sha256:683625001944fbf3617cfc81c0edd982c85070fc2fec618a7498f76a48fab054"
+    "document": "sha256:635a167f6cbc9b021f0e7a9ff290e20f0539dd797e366eb62e9d30e8b74b587c"
   }
 }

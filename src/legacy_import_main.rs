@@ -3,27 +3,6 @@ use std::process::ExitCode;
 
 use serde_json::{Map, Value, json};
 
-const STEP_METRICS: [&str; 8] = [
-    "encoded_bytes",
-    "compressed_bytes",
-    "cold_open_ms",
-    "viewport_p50_ms",
-    "viewport_p95_ms",
-    "viewport_bytes_max",
-    "peak_rss_kib",
-    "wasm_gz_bytes",
-];
-const PIN_COLUMNS: [&str; 7] = [
-    "commit",
-    "lock_hash",
-    "rustc",
-    "features",
-    "corpus_digest",
-    "kernel",
-    "cpu",
-];
-const TIDY_MEASURED: [&str; 3] = ["metric", "value", "note"];
-
 fn text<'a>(entry: &'a Value, key: &str) -> Option<&'a str> {
     entry.get(key).and_then(Value::as_str).filter(|s| !s.is_empty())
 }
@@ -84,6 +63,26 @@ fn plain_range(raw: &str) -> bool {
 }
 
 fn import_source(entry: &Value, csv: &str) -> Result<Value, String> {
+    const STEP_METRICS: [&str; 8] = [
+        "encoded_bytes",
+        "compressed_bytes",
+        "cold_open_ms",
+        "viewport_p50_ms",
+        "viewport_p95_ms",
+        "viewport_bytes_max",
+        "peak_rss_kib",
+        "wasm_gz_bytes",
+    ];
+    const PIN_COLUMNS: [&str; 7] = [
+        "commit",
+        "lock_hash",
+        "rustc",
+        "features",
+        "corpus_digest",
+        "kernel",
+        "cpu",
+    ];
+    const TIDY_MEASURED: [&str; 3] = ["metric", "value", "note"];
     let id = text(entry, "id").ok_or("a source has no id")?;
     let host = text(entry, "host")
         .ok_or_else(|| format!("{id}: hostless, the table names no host, so it is not imported"))?;
@@ -434,31 +433,50 @@ fn import_md_tables(entry: &Value, source: &str) -> Result<Vec<(String, Value)>,
             .find(|hosts| !hosts.is_empty())
             .unwrap_or_default();
         let section = headings.last().cloned().unwrap_or_default();
-        let reason = match named.as_slice() {
-            [host] => {
-                match by_host.iter_mut().find(|(seen, _)| seen == host) {
-                    Some((_, group)) => group.push(table),
-                    None => by_host.push((host, vec![table])),
+        let source = json!({
+            "repo": text(entry, "repo"),
+            "commit": text(entry, "commit"),
+            "committedAt": text(entry, "committedAt"),
+            "path": text(entry, "path"),
+            "line": line,
+            "section": section,
+            "rows": data_rows,
+        });
+        let verdict = &entry["tables"][line.to_string()];
+        let (class, reason, evidence_line) = if let Some(class) = text(verdict, "class") {
+            (
+                class.to_string(),
+                text(verdict, "reason").ok_or_else(|| format!("{id}: table {line} has a class and no reason"))?.to_string(),
+                verdict["evidenceLine"].as_u64().ok_or_else(|| format!("{id}: table {line} has no evidenceLine"))?,
+            )
+        } else {
+            match named.as_slice() {
+                [host] => {
+                    match by_host.iter_mut().find(|(seen, _)| seen == host) {
+                        Some((_, group)) => group.push(table),
+                        None => by_host.push((host, vec![table])),
+                    }
+                    continue;
                 }
-                continue;
+                [] => (
+                    "no-host-in-heading".to_string(),
+                    format!("the table at line {line}, under \"{section}\" and the headings above it, names no host, so it cannot say which machine each number came from; by the rule of #167 a table with no host is not imported"),
+                    line as u64,
+                ),
+                _ => (
+                    "no-host-in-heading".to_string(),
+                    format!("the table at line {line}, under \"{section}\", names more than one host, so it cannot say which machine each number came from"),
+                    line as u64,
+                ),
             }
-            [] => format!(
-                "the section heading \"{section}\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported"
-            ),
-            _ => format!("the section heading \"{section}\" names more than one host, so the table cannot say which machine each number came from"),
         };
+        let hostless = !["transcript", "not-a-measurement", "refused-by-runner"].contains(&class.as_str());
         refused.push(json!({
-            "source": {
-                "repo": text(entry, "repo"),
-                "commit": text(entry, "commit"),
-                "committedAt": text(entry, "committedAt"),
-                "path": text(entry, "path"),
-                "line": line,
-                "section": section,
-                "rows": data_rows,
-            },
+            "source": source,
+            "class": class,
             "reason": reason,
-            "codes": ["bench-run-field", "row-host"],
+            "evidenceLine": evidence_line,
+            "codes": if hostless { json!(["bench-run-field", "row-host"]) } else { json!([]) },
         }));
     }
 

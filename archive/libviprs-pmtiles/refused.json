@@ -1,7 +1,7 @@
 {
   "schema": "refused",
   "schemaVersion": 1,
-  "suite": "libviprs.pmtiles-benchmarks",
+  "suite": "libviprs.pmtiles",
   "refused": [
     {
       "source": {
@@ -13,11 +13,10 @@
         "section": "The cold row, split",
         "rows": 6
       },
-      "reason": "the section heading \"The cold row, split\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
-      "codes": [
-        "bench-run-field",
-        "row-host"
-      ]
+      "class": "not-a-measurement",
+      "reason": "a glossary of the six cold-open phases (line 42), not a measurement",
+      "evidenceLine": 42,
+      "codes": []
     },
     {
       "source": {
@@ -29,11 +28,10 @@
         "section": "Where the numbers came from",
         "rows": 22
       },
-      "reason": "the section heading \"Where the numbers came from\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
-      "codes": [
-        "bench-run-field",
-        "row-host"
-      ]
+      "class": "not-a-measurement",
+      "reason": "a glossary of the exported JSON columns (this table, line 274), not a measurement",
+      "evidenceLine": 274,
+      "codes": []
     },
     {
       "source": {
@@ -45,11 +43,10 @@
         "section": "The numbers, as measured",
         "rows": 5
       },
-      "reason": "the section heading \"The numbers, as measured\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
-      "codes": [
-        "bench-run-field",
-        "row-host"
-      ]
+      "class": "not-a-measurement",
+      "reason": "the description of the two machines (this table, line 318: CPU, kernel, cpus, rustc, load), not a measurement",
+      "evidenceLine": 318,
+      "codes": []
     },
     {
       "source": {
@@ -61,7 +58,9 @@
         "section": "Generation, native arm64",
         "rows": 10
       },
-      "reason": "the section heading \"Generation, native arm64\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "class": "cpu-only",
+      "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number",
+      "evidenceLine": 320,
       "codes": [
         "bench-run-field",
         "row-host"
@@ -77,7 +76,9 @@
         "section": "Generation, native x86_64",
         "rows": 10
       },
-      "reason": "the section heading \"Generation, native x86_64\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "class": "cpu-only",
+      "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number",
+      "evidenceLine": 320,
       "codes": [
         "bench-run-field",
         "row-host"
@@ -93,7 +94,9 @@
         "section": "What generation actually costs, and what this document used to claim",
         "rows": 5
       },
-      "reason": "the section heading \"What generation actually costs, and what this document used to claim\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "class": "cpu-only",
+      "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number",
+      "evidenceLine": 320,
       "codes": [
         "bench-run-field",
         "row-host"
@@ -109,7 +112,9 @@
         "section": "Reads, native arm64",
         "rows": 20
       },
-      "reason": "the section heading \"Reads, native arm64\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "class": "cpu-only",
+      "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number",
+      "evidenceLine": 320,
       "codes": [
         "bench-run-field",
         "row-host"
@@ -125,7 +130,9 @@
         "section": "Reads, native x86_64",
         "rows": 20
       },
-      "reason": "the section heading \"Reads, native x86_64\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "class": "cpu-only",
+      "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number",
+      "evidenceLine": 320,
       "codes": [
         "bench-run-field",
         "row-host"
@@ -141,7 +148,9 @@
         "section": "The ramp, measured to its peak",
         "rows": 5
       },
-      "reason": "the section heading \"The ramp, measured to its peak\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "class": "cpu-only",
+      "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number",
+      "evidenceLine": 320,
       "codes": [
         "bench-run-field",
         "row-host"
@@ -157,7 +166,9 @@
         "section": "The cold open, phase by phase",
         "rows": 5
       },
-      "reason": "the section heading \"The cold open, phase by phase\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "class": "cpu-only",
+      "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number",
+      "evidenceLine": 320,
       "codes": [
         "bench-run-field",
         "row-host"
@@ -173,7 +184,9 @@
         "section": "The cold open, phase by phase",
         "rows": 5
       },
-      "reason": "the section heading \"The cold open, phase by phase\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "class": "cpu-only",
+      "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number",
+      "evidenceLine": 320,
       "codes": [
         "bench-run-field",
         "row-host"
@@ -189,7 +202,9 @@
         "section": "The thread ladder, and where it knees",
         "rows": 5
       },
-      "reason": "the section heading \"The thread ladder, and where it knees\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "class": "cpu-only",
+      "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number",
+      "evidenceLine": 320,
       "codes": [
         "bench-run-field",
         "row-host"
@@ -205,7 +220,9 @@
         "section": "The thread ladder, and where it knees",
         "rows": 5
       },
-      "reason": "the section heading \"The thread ladder, and where it knees\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "class": "cpu-only",
+      "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number",
+      "evidenceLine": 320,
       "codes": [
         "bench-run-field",
         "row-host"
@@ -221,11 +238,10 @@
         "section": "Which cells have leaf directories",
         "rows": 5
       },
-      "reason": "the section heading \"Which cells have leaf directories\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
-      "codes": [
-        "bench-run-field",
-        "row-host"
-      ]
+      "class": "not-a-measurement",
+      "reason": "a property of the writer, the same answer on both machines (line 627), counts and not a timing",
+      "evidenceLine": 627,
+      "codes": []
     },
     {
       "source": {
@@ -237,7 +253,9 @@
         "section": "What an unhelpful filesystem does to this",
         "rows": 4
       },
-      "reason": "the section heading \"What an unhelpful filesystem does to this\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "class": "host-not-recorded",
+      "reason": "measured before the harness recorded a host (line 670: \"none of it says which architecture it ran on and I am not going to invent one\"), so the table has no host to import under",
+      "evidenceLine": 670,
       "codes": [
         "bench-run-field",
         "row-host"
@@ -253,7 +271,9 @@
         "section": "The optimisation pass, and what the measurement asked for",
         "rows": 5
       },
-      "reason": "the section heading \"The optimisation pass, and what the measurement asked for\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "class": "host-not-recorded",
+      "reason": "measured before the harness recorded a host (line 670: \"none of it says which architecture it ran on and I am not going to invent one\"), so the table has no host to import under",
+      "evidenceLine": 670,
       "codes": [
         "bench-run-field",
         "row-host"
@@ -269,7 +289,9 @@
         "section": "The size is a step, not a slope",
         "rows": 5
       },
-      "reason": "the section heading \"The size is a step, not a slope\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "class": "host-not-recorded",
+      "reason": "measured before the harness recorded a host (line 670: \"none of it says which architecture it ran on and I am not going to invent one\"), so the table has no host to import under",
+      "evidenceLine": 670,
       "codes": [
         "bench-run-field",
         "row-host"
@@ -285,11 +307,28 @@
         "section": "The PVec sink (issue #1331)",
         "rows": 2
       },
-      "reason": "the section heading \"The PVec sink (issue #1331)\" and the headings above it name no host, so the table cannot say which machine each number came from; by the rule of #167 a table with no host is not imported",
+      "class": "host-in-prose",
+      "reason": "the host is in the prose of the same file, line 881 (\"The numbers below are one run on MARS (native x86_64, rust 1.99.1, in a container)\"), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from",
+      "evidenceLine": 881,
       "codes": [
         "bench-run-field",
         "row-host"
       ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 894,
+        "section": "Raster sink generation on arm64 (mercury, #1849)",
+        "rows": 4
+      },
+      "class": "refused-by-runner",
+      "reason": "libviprs#1849's runner refused to archive this run (line 901: it could not read the commit of either tree inside the image); it was built from libviprs 428eaab5 and libviprs-bench 8d1c4e45, not the commits of this document, on a loaded host (load 2.3 to 2.6, line 892); #175 (G3.6) archives a new arm64 turn with real commits",
+      "evidenceLine": 901,
+      "codes": []
     }
   ]
 }

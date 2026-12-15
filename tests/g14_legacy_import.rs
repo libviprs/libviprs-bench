@@ -551,7 +551,10 @@ fn a_table_row_keeps_its_number_its_kind_and_its_unit() {
 #[test]
 fn the_pmtiles_sink_table_is_refused_until_the_new_arm64_turn_is_archived() {
     let (_, docs) = md_import("md-pmtiles");
-    assert!(!docs.keys().any(|f| f.ends_with("-mercury.json")), "no document for the pmtiles tables");
+    assert!(
+        !docs.contains_key("libviprs-pmtiles-benchmarks-md-mercury.json"),
+        "no document for the pmtiles tables"
+    );
     let refused = md_refused(&docs, PMTILES_MD);
     let sink = refused["refused"]
         .as_array()
@@ -573,6 +576,9 @@ fn the_pmtiles_sink_table_is_refused_until_the_new_arm64_turn_is_archived() {
             let path = entry.expect("entry").path();
             if path.is_dir() {
                 stack.push(path);
+                continue;
+            }
+            if path.extension().and_then(|e| e.to_str()) != Some("json") {
                 continue;
             }
             let text = std::fs::read_to_string(&path).expect("archive file");

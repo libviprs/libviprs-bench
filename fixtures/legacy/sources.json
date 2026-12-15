@@ -171,6 +171,69 @@
       }
     },
     {
+      "id": "e14-aa-linux-aarch64-progressive-rows",
+      "repo": "libviprs/pvec",
+      "commit": "eebaea55d3642e3278f6e928a974c710c40d9506",
+      "committedAt": "2026-12-13T06:25:44Z",
+      "path": "docs/bench/e14/aa/linux-aarch64/progressive.rows.csv",
+      "format": "tidy",
+      "suite": "pvec.progressive",
+      "role": "aa-1",
+      "disturbed": false,
+      "why": null,
+      "cleanTree": "recorded",
+      "hostFrom": "docs/bench/BASELINE.md lines 3 and 9: the raw rows of the MERCURY runs, and the A/A first row lists progressive.rows.csv",
+      "host": "MERCURY",
+      "arch": "aarch64",
+      "protocol": {
+        "warmups": null,
+        "runs": null,
+        "statistic": "p95"
+      }
+    },
+    {
+      "id": "e14-aa-linux-aarch64-run2-progressive-rows",
+      "repo": "libviprs/pvec",
+      "commit": "eebaea55d3642e3278f6e928a974c710c40d9506",
+      "committedAt": "2026-12-13T06:25:44Z",
+      "path": "docs/bench/e14/aa/linux-aarch64/run2/progressive.rows.csv",
+      "format": "tidy",
+      "suite": "pvec.progressive",
+      "role": "aa-2",
+      "disturbed": false,
+      "why": null,
+      "cleanTree": "recorded",
+      "hostFrom": "docs/bench/BASELINE.md lines 3 and 9: the raw rows of the MERCURY runs, and the A/A second row lists the same file names under run2",
+      "host": "MERCURY",
+      "arch": "aarch64",
+      "protocol": {
+        "warmups": null,
+        "runs": null,
+        "statistic": "p95"
+      }
+    },
+    {
+      "id": "e14-baseline-linux-aarch64-progressive-rows",
+      "repo": "libviprs/pvec",
+      "commit": "6103d9fded257327a54338c36a1903efc6340dff",
+      "committedAt": "2026-12-14T06:34:20Z",
+      "path": "docs/bench/e14/baseline/linux-aarch64/progressive.rows.csv",
+      "format": "tidy",
+      "suite": "pvec.progressive",
+      "role": "history",
+      "disturbed": false,
+      "why": "docs/bench/PROGRESSIVE.md line 7 on pvec main: the baseline progressive run was taken in a later turn than the layout and geometry rows and the load of that turn was not recorded",
+      "cleanTree": "recorded",
+      "hostFrom": "docs/bench/BASELINE.md line 49: four more MERCURY turns, the baseline progressive run (baseline/linux-aarch64/progressive.rows.csv, job pvec-e14-baseline-progressive)",
+      "host": "MERCURY",
+      "arch": "aarch64",
+      "protocol": {
+        "warmups": null,
+        "runs": null,
+        "statistic": "p95"
+      }
+    },
+    {
       "id": "e14-aa-step-linux-aarch64-rows",
       "repo": "libviprs/pvec",
       "commit": "eebaea55d3642e3278f6e928a974c710c40d9506",
@@ -677,6 +740,53 @@
         "warmups": null,
         "runs": null,
         "statistic": "median"
+      },
+      "platform": "linux-aarch64",
+      "host": "MERCURY",
+      "arch": "aarch64",
+      "rustc": "rustc 1.99.1",
+      "cpu": "Apple silicon"
+    },
+    {
+      "id": "p8-progressive-linux-x86_64",
+      "repo": "libviprs/pvec",
+      "commit": "81622877fc868afc1e6a2163f74ebab98a58ee45",
+      "committedAt": "2026-12-14T09:04:39Z",
+      "path": "docs/bench/p8/progressive.csv",
+      "format": "tidy",
+      "suite": "pvec.progressive",
+      "role": "history",
+      "disturbed": true,
+      "why": "docs/bench/p8/PROGRESSIVE.md lines 21 to 23: both hosts were shared and lightly loaded (load averages 1 to 2.1 at the end of each entry)",
+      "cleanTree": "unrecorded",
+      "hostFrom": "docs/bench/p8/PROGRESSIVE.md line 21: native x64 is MARS, arm64 is mercury",
+      "protocol": {
+        "warmups": null,
+        "runs": null,
+        "statistic": "p95"
+      },
+      "platform": "linux-x86_64",
+      "host": "MARS",
+      "arch": "x86_64",
+      "rustc": "rustc 1.99.1"
+    },
+    {
+      "id": "p8-progressive-linux-aarch64",
+      "repo": "libviprs/pvec",
+      "commit": "81622877fc868afc1e6a2163f74ebab98a58ee45",
+      "committedAt": "2026-12-14T09:04:39Z",
+      "path": "docs/bench/p8/progressive.csv",
+      "format": "tidy",
+      "suite": "pvec.progressive",
+      "role": "history",
+      "disturbed": true,
+      "why": "docs/bench/p8/PROGRESSIVE.md lines 21 to 23: both hosts were shared and lightly loaded (load averages 1 to 2.1 at the end of each entry)",
+      "cleanTree": "unrecorded",
+      "hostFrom": "docs/bench/p8/PROGRESSIVE.md line 21: native x64 is MARS, arm64 is mercury",
+      "protocol": {
+        "warmups": null,
+        "runs": null,
+        "statistic": "p95"
       },
       "platform": "linux-aarch64",
       "host": "MERCURY",
