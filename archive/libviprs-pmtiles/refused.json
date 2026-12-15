@@ -1,0 +1,334 @@
+{
+  "schema": "refused",
+  "schemaVersion": 1,
+  "suite": "libviprs.pmtiles",
+  "refused": [
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 45,
+        "section": "The cold row, split",
+        "rows": 6
+      },
+      "class": "not-a-measurement",
+      "reason": "a glossary of the six cold-open phases (line 42), not a measurement",
+      "evidenceLine": 42,
+      "codes": []
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 274,
+        "section": "Where the numbers came from",
+        "rows": 22
+      },
+      "class": "not-a-measurement",
+      "reason": "a glossary of the exported JSON columns (this table, line 274), not a measurement",
+      "evidenceLine": 274,
+      "codes": []
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 318,
+        "section": "The numbers, as measured",
+        "rows": 5
+      },
+      "class": "not-a-measurement",
+      "reason": "the description of the two machines (this table, line 318: CPU, kernel, cpus, rustc, load), not a measurement",
+      "evidenceLine": 318,
+      "codes": []
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 340,
+        "section": "Generation, native arm64",
+        "rows": 10
+      },
+      "class": "cpu-only",
+      "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number",
+      "evidenceLine": 320,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 355,
+        "section": "Generation, native x86_64",
+        "rows": 10
+      },
+      "class": "cpu-only",
+      "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number",
+      "evidenceLine": 320,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 382,
+        "section": "What generation actually costs, and what this document used to claim",
+        "rows": 5
+      },
+      "class": "cpu-only",
+      "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number",
+      "evidenceLine": 320,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 409,
+        "section": "Reads, native arm64",
+        "rows": 20
+      },
+      "class": "cpu-only",
+      "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number",
+      "evidenceLine": 320,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 434,
+        "section": "Reads, native x86_64",
+        "rows": 20
+      },
+      "class": "cpu-only",
+      "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number",
+      "evidenceLine": 320,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 476,
+        "section": "The ramp, measured to its peak",
+        "rows": 5
+      },
+      "class": "cpu-only",
+      "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number",
+      "evidenceLine": 320,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 501,
+        "section": "The cold open, phase by phase",
+        "rows": 5
+      },
+      "class": "cpu-only",
+      "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number",
+      "evidenceLine": 320,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 511,
+        "section": "The cold open, phase by phase",
+        "rows": 5
+      },
+      "class": "cpu-only",
+      "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number",
+      "evidenceLine": 320,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 585,
+        "section": "The thread ladder, and where it knees",
+        "rows": 5
+      },
+      "class": "cpu-only",
+      "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number",
+      "evidenceLine": 320,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 595,
+        "section": "The thread ladder, and where it knees",
+        "rows": 5
+      },
+      "class": "cpu-only",
+      "reason": "the file names the two machines by CPU only (line 320: Apple M5 and Intel Pentium Gold 8505), never by host name, so the importer cannot say which of MERCURY, MARS or NAS took each number",
+      "evidenceLine": 320,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 629,
+        "section": "Which cells have leaf directories",
+        "rows": 5
+      },
+      "class": "not-a-measurement",
+      "reason": "a property of the writer, the same answer on both machines (line 627), counts and not a timing",
+      "evidenceLine": 627,
+      "codes": []
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 684,
+        "section": "What an unhelpful filesystem does to this",
+        "rows": 4
+      },
+      "class": "host-not-recorded",
+      "reason": "measured before the harness recorded a host (line 670: \"none of it says which architecture it ran on and I am not going to invent one\"), so the table has no host to import under",
+      "evidenceLine": 670,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 715,
+        "section": "The optimisation pass, and what the measurement asked for",
+        "rows": 5
+      },
+      "class": "host-not-recorded",
+      "reason": "measured before the harness recorded a host (line 670: \"none of it says which architecture it ran on and I am not going to invent one\"), so the table has no host to import under",
+      "evidenceLine": 670,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 753,
+        "section": "The size is a step, not a slope",
+        "rows": 5
+      },
+      "class": "host-not-recorded",
+      "reason": "measured before the harness recorded a host (line 670: \"none of it says which architecture it ran on and I am not going to invent one\"), so the table has no host to import under",
+      "evidenceLine": 670,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 883,
+        "section": "The PVec sink (issue #1331)",
+        "rows": 2
+      },
+      "class": "host-in-prose",
+      "reason": "the host is in the prose of the same file, line 881 (\"The numbers below are one run on MARS (native x86_64, rust 1.99.1, in a container)\"), and the importer reads section headings only, so it refuses this table instead of guessing which host each number came from",
+      "evidenceLine": 881,
+      "codes": [
+        "bench-run-field",
+        "row-host"
+      ]
+    },
+    {
+      "source": {
+        "repo": "libviprs/libviprs",
+        "commit": "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e",
+        "committedAt": "2026-12-14T05:55:47Z",
+        "path": "docs/pmtiles-benchmarks.md",
+        "line": 894,
+        "section": "Raster sink generation on arm64 (mercury, #1849)",
+        "rows": 4
+      },
+      "class": "refused-by-runner",
+      "reason": "libviprs#1849's runner refused to archive this run (line 901: it could not read the commit of either tree inside the image); it was built from libviprs 428eaab5 and libviprs-bench 8d1c4e45, not the commits of this document, on a loaded host (load 2.3 to 2.6, line 892); #175 (G3.6) archives a new arm64 turn with real commits",
+      "evidenceLine": 901,
+      "codes": []
+    }
+  ]
+}
