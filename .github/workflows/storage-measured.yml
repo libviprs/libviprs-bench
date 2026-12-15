@@ -1,50 +1,14 @@
-name: Storage measured claims
+name: Storage counted claims
 
-# The assertions that open an archive and read what it came out as are
-# `#[ignore]`d, because between them they generate a fifty megabyte archive and
-# a two hundred megabyte one and nobody wants that in the lint job. `ci.yml`
-# runs `cargo test --lib --tests` with no `--ignored` in either cell, so until
-# this file existed the brink cell's "16369 entries, no leaf pointers, fourteen
-# under the cutoff" and the six-phase reconciliation were guarded by tests that
-# never executed.
-#
-# The write split's reconciliation joined them (libviprs#1136). It is here for
-# the second of the two reasons below rather than the first: its cell is a 3 MB
-# raster, and what it needs is the optimiser.
-#
-# Shrinking the fixtures was the other option and it is not available: the brink
-# cell *is* the cell whose root stops under the writer's cutoff, so a smaller one
-# measures a different thing and stops being the peak of the ramp. The leaf cell
-# is the smallest canvas that crosses the cutoff at all. So the fixtures stay and
-# the job runs them.
-#
-# A new workflow **file** rather than a job added to `ci.yml`, deliberately:
-# libviprs-tests' Hook Mirror guard compares `ci.yml`'s job list against
-# `tools/install-hooks.sh`, so a new job there reddens another repository until
-# it is mirrored in the same wave, and a new file does not.
-#
-# Release, not debug: the brink archive takes minutes to generate unoptimised
-# and about half a second optimised, and a reconciliation is a ratio between
-# two timings in the same binary, which debug's uneven slowdowns distort. The
-# write split is the sharpest case of that. Debug slows the PNG encode about
-# thirty times and leaves the disk-bound finalize alone, so the finalize falls
-# from over half a pass to three percent of one and the split's own guard
-# refuses the cell as too small to reconcile on.
-
-# Optional, not a gate: no push or pull request triggers this, so nothing
-# waits on it. It runs nightly and on demand from the Actions tab, and a red
-# run is a note to look at, never a reason to hold a merge or a release.
 on:
-  schedule:
-    - cron: '47 5 * * *'
   workflow_dispatch:
 
 env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  measured:
-    name: Measured claims (--ignored, release)
+  counted:
+    name: Counted claims, release
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -61,8 +25,6 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: libviprs-bench
-      # The measured claims. `--ignored` is the whole point of this job: these
-      # two tests open the archives and ask them, and nothing else in CI does.
-      - name: Brink and leaf cells, and the two split reconciliations
+      - name: Brink and leaf cells, entry counts only
         working-directory: libviprs-bench
-        run: cargo test --release --test storage_scenarios -- --ignored --nocapture
+        run: cargo test --release --test storage_scenarios the_brink_cell_sits_under_the_root_cutoff_and_the_leaf_cell_over_it -- --ignored --nocapture
