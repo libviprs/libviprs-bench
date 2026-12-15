@@ -134,7 +134,7 @@ function chart(suite, benchmark, sibling, peers) {
     lo = 0;
     hi = 1;
   }
-  if (lo === hi) {
+  if (hi - lo <= Math.abs(hi) * 1e-9) {
     const pad = Math.abs(lo) * 0.1 || 1;
     lo -= pad;
     hi += pad;
@@ -146,8 +146,9 @@ function chart(suite, benchmark, sibling, peers) {
   const y = (v) => top + ((yHi - v) / (yHi - yLo)) * (H - top - bottom);
   const runOf = new Map(suite.runs.map((r) => [r.runId, r]));
   let svg = '<svg class="report-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(benchmark.metric + ' over ' + n + ' runs') + '">';
-  for (let t = yLo; t <= yHi + step / 2; t += step) {
-    const tick = Number(t.toPrecision(12));
+  const ticks = Math.round((yHi - yLo) / step);
+  for (let i = 0; i <= ticks; i++) {
+    const tick = Number((yLo + i * step).toPrecision(12));
     svg += '<line class="report-grid-line" x1="' + left + '" x2="' + (W - right) + '" y1="' + y(tick).toFixed(2) + '" y2="' + y(tick).toFixed(2) + '"/>';
     svg += '<text class="report-tick" x="' + (left - 6) + '" y="' + (y(tick) + 4).toFixed(2) + '" text-anchor="end">' + esc(short(tick)) + '</text>';
   }
