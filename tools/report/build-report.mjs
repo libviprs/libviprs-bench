@@ -255,13 +255,13 @@ const refusedRow = (r) =>
 const script = String.raw`(function(){
 var doc=document,root=doc.documentElement;
 function all(s,c){return Array.prototype.slice.call((c||doc).querySelectorAll(s));}
-var picked={suite:[],fixture:[],kind:[],arm:[]};
+var picked={suite:[],fixture:[],kind:[],role:[]};
 function applyFilters(){
 all('article.report-card').forEach(function(card){
 card.hidden=!['suite','fixture','kind'].every(function(g){return !picked[g].length||picked[g].indexOf(card.getAttribute('data-'+g))>-1;});
 });
 all('tr.report-run,tr.report-refused').forEach(function(row){
-row.hidden=picked.arm.length>0&&picked.arm.indexOf(row.getAttribute('data-role'))<0;
+row.hidden=picked.role.length>0&&picked.role.indexOf(row.getAttribute('data-role'))<0;
 });
 all('section.report-suite').forEach(function(s){
 s.hidden=!all('article.report-card',s).some(function(c){return !c.hidden;});
@@ -336,7 +336,7 @@ export function renderReport({ dataText, refused }) {
     ['suite', unique(data.suites.map((s) => s.id))],
     ['fixture', unique(benchmarks.map((b) => b.fixture).filter(Boolean))],
     ['kind', unique(benchmarks.map((b) => b.kind))],
-    ['arm', unique(allRuns.map(({ run }) => run.role))],
+    ['role', unique(allRuns.map(({ run }) => run.role))],
   ];
   const runOptions = allRuns
     .slice()
