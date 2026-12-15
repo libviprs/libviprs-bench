@@ -11,7 +11,8 @@ fn archive_storage() -> PathBuf {
 }
 
 fn real_document() -> Value {
-    let body = std::fs::read_to_string(archive_storage().join(REAL_DOCUMENT)).expect("real document");
+    let body =
+        std::fs::read_to_string(archive_storage().join(REAL_DOCUMENT)).expect("real document");
     serde_json::from_str(&body).expect("real document parses")
 }
 

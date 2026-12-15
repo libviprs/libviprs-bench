@@ -36,9 +36,7 @@ fn median(doc: &Value, backend: &str, key: &str) -> Option<f64> {
         .as_array()
         .into_iter()
         .flatten()
-        .find(|c| {
-            c["backend"] == backend && c["scenario"] == "generate_scan" && c["key"] == key
-        })
+        .find(|c| c["backend"] == backend && c["scenario"] == "generate_scan" && c["key"] == key)
         .and_then(|c| c["median"].as_f64())
 }
 
