@@ -2,6 +2,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
 use libviprs_bench::storage::archive;
+use libviprs_bench::storage::document::BenchRun;
 use serde_json::{Value, json};
 
 fn clean_run() -> Value {
@@ -108,6 +109,11 @@ fn stdout(out: &Output) -> String {
 fn a_complete_peak_and_count_run_from_any_host_is_admitted() {
     let doc = clean_run();
     assert_eq!(codes(&doc), Vec::<&str>::new());
+    let typed: BenchRun = serde_json::from_value(doc.clone()).expect("the document is a BenchRun");
+    assert_eq!(
+        codes(&serde_json::to_value(&typed).expect("serialises")),
+        Vec::<&str>::new()
+    );
     for row in doc["rows"].as_array().expect("rows") {
         assert_eq!(row["host"], "NAS");
     }
@@ -123,7 +129,10 @@ fn a_row_without_its_host_is_refused() {
 #[test]
 fn a_missing_fixture_digest_is_refused_with_the_field_named() {
     let mut doc = clean_run();
-    doc["fixtures"][0].as_object_mut().expect("fixture").remove("digest");
+    doc["fixtures"][0]
+        .as_object_mut()
+        .expect("fixture")
+        .remove("digest");
     let refusals = archive::admit(&doc);
     assert_eq!(refusals.len(), 1);
     assert_eq!(refusals[0].code, "bench-run-field");
@@ -133,7 +142,10 @@ fn a_missing_fixture_digest_is_refused_with_the_field_named() {
 #[test]
 fn a_missing_harness_version_is_refused_with_the_field_named() {
     let mut doc = clean_run();
-    doc["harness"].as_object_mut().expect("harness").remove("version");
+    doc["harness"]
+        .as_object_mut()
+        .expect("harness")
+        .remove("version");
     let refusals = archive::admit(&doc);
     assert_eq!(refusals.len(), 1);
     assert_eq!(refusals[0].code, "bench-run-field");
@@ -160,7 +172,12 @@ fn a_time_row_from_a_pass_with_a_load_sample_above_two_is_refused_and_not_archiv
     doc["load"]["during"][1]["loadAvg1m"] = json!(2.4);
     assert_eq!(codes(&doc), vec!["time-load"]);
     let dir = scratch("hot");
-    let out = aggregate(&["--archive", write_doc(&dir, "run.json", &doc).to_str().unwrap(), "--root", dir.join("archive").to_str().unwrap()]);
+    let out = aggregate(&[
+        "--archive",
+        write_doc(&dir, "run.json", &doc).to_str().unwrap(),
+        "--root",
+        dir.join("archive").to_str().unwrap(),
+    ]);
     assert_eq!(out.status.code(), Some(1));
     assert!(!dir.join("archive").join("libviprs-pmtiles").exists());
 }
@@ -195,7 +212,12 @@ fn check_archive_verify_list_round_trip_and_the_old_archive_still_verifies() {
     let root = archive_root.to_str().unwrap();
 
     assert_eq!(aggregate(&["--check", path]).status.code(), Some(0));
-    assert_eq!(aggregate(&["--archive", path, "--root", root]).status.code(), Some(0));
+    assert_eq!(
+        aggregate(&["--archive", path, "--root", root])
+            .status
+            .code(),
+        Some(0)
+    );
 
     let suite_dir = archive_root.join("libviprs-pmtiles");
     let filed: Vec<_> = std::fs::read_dir(&suite_dir)
@@ -205,7 +227,12 @@ fn check_archive_verify_list_round_trip_and_the_old_archive_still_verifies() {
         .collect();
     assert_eq!(filed.len(), 1);
     let filed_path = suite_dir.join(&filed[0]);
-    assert_eq!(aggregate(&["--verify", filed_path.to_str().unwrap()]).status.code(), Some(0));
+    assert_eq!(
+        aggregate(&["--verify", filed_path.to_str().unwrap()])
+            .status
+            .code(),
+        Some(0)
+    );
 
     let suites = aggregate(&["--list", "--root", root]);
     assert_eq!(suites.status.code(), Some(0));

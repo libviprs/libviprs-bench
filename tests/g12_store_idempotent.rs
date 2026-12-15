@@ -82,10 +82,14 @@ fn aggregate(args: &[&str]) -> Output {
         .expect("storage-aggregate runs")
 }
 
-
 fn archive_into(archive_root: &Path, dir: &Path, name: &str, doc: &Value) -> Output {
     let path = write_doc(dir, name, doc);
-    aggregate(&["--archive", path.to_str().unwrap(), "--root", archive_root.to_str().unwrap()])
+    aggregate(&[
+        "--archive",
+        path.to_str().unwrap(),
+        "--root",
+        archive_root.to_str().unwrap(),
+    ])
 }
 
 fn later_run() -> Value {
@@ -97,6 +101,8 @@ fn later_run() -> Value {
 fn other_suite_run() -> Value {
     let mut doc = clean_run();
     doc["suite"] = json!("pvec.layout");
+    doc["provenance"]["pvec"] =
+        json!({"commit": "4601a4e9fee8e6bb298fdee3dc56ce9e376bd1ee", "dirty": false});
     doc["startedAt"] = json!("2026-12-14T09:00:00.000Z");
     doc
 }
@@ -109,13 +115,21 @@ fn read(path: &Path) -> String {
 fn archiving_the_same_run_twice_files_it_once_and_changes_no_index_byte() {
     let dir = scratch("twice");
     let root = dir.join("archive");
-    assert_eq!(archive_into(&root, &dir, "a.json", &clean_run()).status.code(), Some(0));
+    assert_eq!(
+        archive_into(&root, &dir, "a.json", &clean_run())
+            .status
+            .code(),
+        Some(0)
+    );
     let suite_index = read(&root.join("libviprs-pmtiles").join("index.json"));
     let top_index = read(&root.join("index.json"));
     let again = archive_into(&root, &dir, "a.json", &clean_run());
     assert_eq!(again.status.code(), Some(0));
     assert!(String::from_utf8_lossy(&again.stdout).contains("already archived"));
-    assert_eq!(read(&root.join("libviprs-pmtiles").join("index.json")), suite_index);
+    assert_eq!(
+        read(&root.join("libviprs-pmtiles").join("index.json")),
+        suite_index
+    );
     assert_eq!(read(&root.join("index.json")), top_index);
 }
 
@@ -126,15 +140,38 @@ fn archiving_in_two_orders_gives_the_same_index_bytes() {
     let backward = dir.join("backward");
     let runs = [clean_run(), later_run(), other_suite_run()];
     for (i, doc) in runs.iter().enumerate() {
-        assert_eq!(archive_into(&forward, &dir, &format!("f{i}.json"), doc).status.code(), Some(0));
+        assert_eq!(
+            archive_into(&forward, &dir, &format!("f{i}.json"), doc)
+                .status
+                .code(),
+            Some(0)
+        );
     }
     for (i, doc) in runs.iter().enumerate().rev() {
-        assert_eq!(archive_into(&backward, &dir, &format!("b{i}.json"), doc).status.code(), Some(0));
+        assert_eq!(
+            archive_into(&backward, &dir, &format!("b{i}.json"), doc)
+                .status
+                .code(),
+            Some(0)
+        );
     }
-    for index in ["index.json", "libviprs-pmtiles/index.json", "pvec-layout/index.json"] {
-        assert_eq!(read(&forward.join(index)), read(&backward.join(index)), "{index}");
+    for index in [
+        "index.json",
+        "libviprs-pmtiles/index.json",
+        "pvec-layout/index.json",
+    ] {
+        assert_eq!(
+            read(&forward.join(index)),
+            read(&backward.join(index)),
+            "{index}"
+        );
     }
     let top: Value = serde_json::from_str(&read(&forward.join("index.json"))).expect("json");
-    let names: Vec<&str> = top.as_array().expect("array").iter().map(|r| r["suite"].as_str().unwrap()).collect();
+    let names: Vec<&str> = top
+        .as_array()
+        .expect("array")
+        .iter()
+        .map(|r| r["suite"].as_str().unwrap())
+        .collect();
     assert_eq!(names, vec!["libviprs-pmtiles", "pvec-layout"]);
 }
