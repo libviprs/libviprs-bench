@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -61,6 +61,20 @@ test('174: the command leaves tools/publish/history.json byte for byte as it was
   const before = sha(historyFile);
   assert.equal(build(store, mkdtempSync(join(tmpdir(), 'g26-'))).status, 0);
   assert.equal(sha(historyFile), before);
+});
+
+test('207: build.sh over the committed archive exits 0 inside the size budget', { timeout: 300000 }, () => {
+  const a = mkdtempSync(join(tmpdir(), 'g207-'));
+  const b = mkdtempSync(join(tmpdir(), 'g207-'));
+  const first = build('archive', a);
+  assert.equal(first.status, 0, first.stderr.slice(0, 400));
+  assert.deepEqual(first.stdout.trim().split('\n').map((l) => l.split(' ')[0] + ' ' + l.split(':')[0].split(' ')[1]), ['store sha256', 'data sha256', 'page sha256']);
+  const second = build('archive', b);
+  assert.equal(second.status, 0, second.stderr.slice(0, 400));
+  assert.equal(sha(join(a, 'index.html')), sha(join(b, 'index.html')));
+  assert.equal(sha(join(a, 'data.json')), sha(join(b, 'data.json')));
+  assert.ok(statSync(join(a, 'index.html')).size <= 256 * 1024 * 1024);
+  assert.ok(statSync(join(a, 'data.json')).size <= 80 * 1024 * 1024);
 });
 
 test('174: the rulebook says how to build the report after a run', () => {

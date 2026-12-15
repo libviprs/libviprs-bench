@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -8,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { canonicalJson } from '../publish/canonical-json.mjs';
 import { buildData } from './build-data.mjs';
 import { renderReport, buildReport } from './build-report.mjs';
+import { withOneUlpSeries } from './fixtures/one-ulp.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, '..', '..');
@@ -87,4 +89,28 @@ test('171: the run table filter group is named role, not arm', () => {
   assert.match(html, /aria-label="role"/);
   assert.doesNotMatch(html, /data-group="arm"/);
   assert.doesNotMatch(html, /aria-label="arm"/);
+});
+
+test('207: a series that differs by one ulp renders', () => {
+  const { data: flat, id } = withOneUlpSeries(data);
+  const dir = mkdtempSync(join(tmpdir(), 'g207-'));
+  writeFileSync(join(dir, 'in.json'), canonicalJson(flat));
+  const result = spawnSync(process.execPath, ['--max-old-space-size=256', join(here, 'build-report.mjs'), '--data', join(dir, 'in.json'), '--out', join(dir, 'index.html')], {
+    encoding: 'utf8',
+    timeout: 20000,
+  });
+  assert.equal(result.signal, null, 'timed out after 20 s');
+  assert.equal(result.status, 0, result.stderr.slice(0, 400));
+  const page = readFileSync(join(dir, 'index.html'), 'utf8');
+  const start = page.indexOf('<article class="report-card" id="card-' + id + '"');
+  assert.notEqual(start, -1);
+  const card = page.slice(start, page.indexOf('</article>', start));
+  const grid = card.match(/class="report-grid-line"/g).length;
+  assert.ok(grid >= 2 && grid <= 7, 'grid lines: ' + grid);
+  const labels = [...card.matchAll(/<text class="report-tick" x="52"[^>]*>([^<]*)</g)].map((m) => m[1]);
+  assert.equal(new Set(labels).size, labels.length);
+  const cys = [...card.matchAll(/<circle [^>]*cy="([^"]*)"/g)].map((m) => Number(m[1]));
+  assert.equal(cys.length, flat.suites[2].benchmarks[0].points.length);
+  for (const cy of cys) assert.ok(Number.isFinite(cy) && cy > 14 && cy < 180, 'cy ' + cy);
+  assert.equal(new Set(cys).size, 1);
 });
