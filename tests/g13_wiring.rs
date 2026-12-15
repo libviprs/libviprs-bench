@@ -88,9 +88,13 @@ fn compare_in(root: &Path, base: &Value, head: &Value) -> Compared {
 
 fn root_with_rules(name: &str, spread: Value, quiet: bool) -> PathBuf {
     let root = scratch(name);
-    let suite = root.join("pvec.layout");
+    let suite = libviprs_bench::storage::archive::suite_dir(&root, "pvec.layout");
     std::fs::create_dir_all(&suite).expect("suite dir");
-    write(&suite, "rules.json", &rules_json("pvec.layout", spread, quiet));
+    write(
+        &suite,
+        "rules.json",
+        &rules_json("pvec.layout", spread, quiet),
+    );
     root
 }
 
@@ -170,8 +174,16 @@ fn a_suite_without_a_rules_file_reads_time_unarmed_and_counts_exact() {
     let root = scratch("no-rules");
     let compared = compare_in(
         &root,
-        &run_doc("MERCURY", 0.2, &[("pass_s_p95", 1.0), ("ranges_total", 10.0)]),
-        &run_doc("MERCURY", 0.2, &[("pass_s_p95", 9.0), ("ranges_total", 11.0)]),
+        &run_doc(
+            "MERCURY",
+            0.2,
+            &[("pass_s_p95", 1.0), ("ranges_total", 10.0)],
+        ),
+        &run_doc(
+            "MERCURY",
+            0.2,
+            &[("pass_s_p95", 9.0), ("ranges_total", 11.0)],
+        ),
     );
     assert_eq!(verdict_of(&compared, "pass_s_p95"), "unarmed");
     assert_eq!(verdict_of(&compared, "ranges_total"), "regressed");
@@ -213,23 +225,31 @@ fn a_metric_one_run_did_not_take_reads_not_taken() {
 #[test]
 fn a_rules_file_for_another_suite_is_refused_naming_the_file() {
     let root = scratch("wrong-suite");
-    let suite = root.join("pvec.layout");
+    let suite = libviprs_bench::storage::archive::suite_dir(&root, "pvec.layout");
     std::fs::create_dir_all(&suite).expect("suite dir");
-    write(&suite, "rules.json", &rules_json("pvec.step", json!({}), true));
+    write(
+        &suite,
+        "rules.json",
+        &rules_json("pvec.step", json!({}), true),
+    );
     let compared = compare_in(
         &root,
         &run_doc("NAS", 0.2, &[("bytes_total", 1.0)]),
         &run_doc("NAS", 0.2, &[("bytes_total", 1.0)]),
     );
     assert_eq!(compared.code, 2);
-    assert!(compared.stderr.contains("rules.json"), "{}", compared.stderr);
+    assert!(
+        compared.stderr.contains("rules.json"),
+        "{}",
+        compared.stderr
+    );
     assert!(compared.stderr.contains("pvec.step"), "{}", compared.stderr);
 }
 
 #[test]
 fn a_rules_file_that_does_not_parse_is_refused_naming_the_file() {
     let root = scratch("garbage");
-    let suite = root.join("pvec.layout");
+    let suite = libviprs_bench::storage::archive::suite_dir(&root, "pvec.layout");
     std::fs::create_dir_all(&suite).expect("suite dir");
     std::fs::write(suite.join("rules.json"), "{ not json").expect("write");
     let compared = compare_in(
@@ -238,7 +258,11 @@ fn a_rules_file_that_does_not_parse_is_refused_naming_the_file() {
         &run_doc("NAS", 0.2, &[("bytes_total", 1.0)]),
     );
     assert_eq!(compared.code, 2);
-    assert!(compared.stderr.contains("rules.json"), "{}", compared.stderr);
+    assert!(
+        compared.stderr.contains("rules.json"),
+        "{}",
+        compared.stderr
+    );
 }
 
 #[test]
@@ -267,9 +291,13 @@ fn a_small_spread_arms_both_lines_of_its_time_metric() {
 
 #[test]
 fn the_rules_the_archive_resolves_for_a_suite_are_the_committed_ones() {
-    let rules = libviprs_bench::storage::archive::read_rules(&manifest().join("archive"), "pvec.layout")
-        .expect("committed rules read");
-    assert_eq!(rules.source.split(':').next(), Some("libviprs/pvec@4601a4e9fee8e6bb298fdee3dc56ce9e376bd1ee"));
+    let rules =
+        libviprs_bench::storage::archive::read_rules(&manifest().join("archive"), "pvec.layout")
+            .expect("committed rules read");
+    assert_eq!(
+        rules.source.split(':').next(),
+        Some("libviprs/pvec@4601a4e9fee8e6bb298fdee3dc56ce9e376bd1ee")
+    );
     assert!(rules.spread.contains_key("pass_s_p95"));
 }
 

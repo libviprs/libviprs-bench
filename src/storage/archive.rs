@@ -4,6 +4,7 @@ use serde_json::{Map, Value, json};
 
 use crate::sha256::sha256_hex;
 use crate::storage::integrity::{self, CanonicalError, Digests};
+use crate::storage::verdict::{Adopt, Metric, Point, RULES_SCHEMA, Rules, Verdict, verdict};
 
 pub const ARCHIVE_ROOT: &str = "archive";
 pub const ARCHIVE_DIR: &str = "archive/storage";
@@ -829,6 +830,10 @@ pub enum ArchiveError {
         incoming: String,
     },
     Io(std::io::Error),
+    Rules {
+        path: PathBuf,
+        detail: String,
+    },
 }
 
 impl std::fmt::Display for ArchiveError {
@@ -858,6 +863,7 @@ impl std::fmt::Display for ArchiveError {
                  means the id is missing a field that distinguishes them"
             ),
             ArchiveError::Io(e) => write!(f, "{e}"),
+            ArchiveError::Rules { path, detail } => write!(f, "{}: {detail}", path.display()),
         }
     }
 }
@@ -1035,4 +1041,106 @@ pub fn archive_run_text(text: &str, archive_root: &Path) -> Result<ArchiveEntry,
         .map_err(|e| ArchiveError::Io(std::io::Error::other(e)))?;
     write_atomically(&archive_root.join(INDEX_FILE), &format!("{body}\n"))?;
     Ok(entry)
+}
+
+pub fn read_rules(archive_root: &Path, suite: &str) -> Result<Rules, ArchiveError> {
+    let path = suite_dir(archive_root, suite).join("rules.json");
+    let text = match std::fs::read_to_string(&path) {
+        Ok(text) => text,
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => {
+            return Ok(Rules {
+                schema: RULES_SCHEMA.to_string(),
+                schema_version: 1,
+                suite: suite.to_string(),
+                source: "none".to_string(),
+                adopt: Adopt {
+                    primary_gain: 0.0,
+                    max_regression: 0.0,
+                    resolve: 0.0,
+                    hard: Vec::new(),
+                },
+                spread: Default::default(),
+                aa_runs: Vec::new(),
+                aa_quiet: false,
+            });
+        }
+        Err(err) => return Err(err.into()),
+    };
+    let refuse = |detail: String| ArchiveError::Rules {
+        path: path.clone(),
+        detail,
+    };
+    let rules: Rules =
+        serde_json::from_str(&text).map_err(|err| refuse(format!("is not a rules file: {err}")))?;
+    if rules.schema != RULES_SCHEMA || rules.schema_version != 1 {
+        return Err(refuse(format!(
+            "is {} version {}, not {RULES_SCHEMA} version 1",
+            rules.schema, rules.schema_version
+        )));
+    }
+    if rules.suite != suite {
+        return Err(refuse(format!(
+            "is the rules file of suite {}, not of {suite}",
+            rules.suite
+        )));
+    }
+    Ok(rules)
+}
+
+fn run_point(doc: &Value, metric: &str) -> Point {
+    let value = doc
+        .get("rows")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .find(|row| row.get("metric").and_then(Value::as_str) == Some(metric))
+        .and_then(|row| row.get("value"))
+        .and_then(Value::as_f64);
+    let load = doc.get("load");
+    let samples: Vec<&Value> = load
+        .and_then(|l| l.get("before"))
+        .into_iter()
+        .chain(
+            load.and_then(|l| l.get("during"))
+                .and_then(Value::as_array)
+                .into_iter()
+                .flatten(),
+        )
+        .chain(load.and_then(|l| l.get("after")))
+        .collect();
+    let calm = |sample: &&Value| match (
+        sample.get("loadAvg1m").and_then(Value::as_f64),
+        sample.get("cores").and_then(Value::as_f64),
+    ) {
+        (Some(load), Some(cores)) if cores > 0.0 => load / cores < 1.0,
+        _ => false,
+    };
+    let provenance = doc.get("provenance");
+    let field = |name: &str| {
+        provenance
+            .and_then(|p| p.get(name))
+            .and_then(Value::as_str)
+            .unwrap_or("unknown")
+    };
+    Point {
+        value,
+        quiet: !samples.is_empty() && samples.iter().all(calm),
+        era: format!("{}/{}", field("hostName"), field("arch")),
+    }
+}
+
+pub fn compare_runs(
+    rules: &Rules,
+    metrics: &[Metric],
+    base: &Value,
+    head: &Value,
+) -> Vec<(String, Verdict)> {
+    metrics
+        .iter()
+        .filter_map(|metric| {
+            let (before, after) = (run_point(base, &metric.name), run_point(head, &metric.name));
+            (before.value.is_some() || after.value.is_some())
+                .then(|| (metric.name.clone(), verdict(rules, metric, &before, &after)))
+        })
+        .collect()
 }
