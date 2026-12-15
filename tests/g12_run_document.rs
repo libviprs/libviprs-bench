@@ -274,7 +274,16 @@ fn a_dirty_tree_without_the_flag_gets_the_refusal_a_storage_document_gets() {
 fn a_pvec_suite_without_the_pvec_commit_is_refused() {
     let mut doc = clean_run();
     doc["suite"] = json!("pvec.layout");
-    assert_eq!(codes(&doc), vec!["commit"]);
+    assert_eq!(codes(&doc), vec!["commit", "dirty"]);
+}
+
+#[test]
+fn a_run_with_no_provenance_gets_the_commit_and_dirty_refusals_a_storage_document_gets() {
+    let mut doc = clean_run();
+    doc["provenance"] = Value::Null;
+    let got = codes(&doc);
+    assert!(got.contains(&"commit"), "{got:?}");
+    assert!(got.contains(&"dirty"), "{got:?}");
 }
 
 #[test]
