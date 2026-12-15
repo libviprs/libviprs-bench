@@ -75,8 +75,10 @@ fn clean_run() -> Value {
 }
 
 fn read_json(path: &Path) -> Value {
-    serde_json::from_str(&std::fs::read_to_string(path).unwrap_or_else(|e| panic!("{}: {e}", path.display())))
-        .expect("json")
+    serde_json::from_str(
+        &std::fs::read_to_string(path).unwrap_or_else(|e| panic!("{}: {e}", path.display())),
+    )
+    .expect("json")
 }
 
 fn scratch(name: &str) -> PathBuf {
@@ -88,7 +90,12 @@ fn scratch(name: &str) -> PathBuf {
 
 fn archive(document: &Path, root: &Path) -> Output {
     Command::new(env!("CARGO_BIN_EXE_storage-aggregate"))
-        .args(["--archive", document.to_str().unwrap(), "--root", root.to_str().unwrap()])
+        .args([
+            "--archive",
+            document.to_str().unwrap(),
+            "--root",
+            root.to_str().unwrap(),
+        ])
         .output()
         .expect("storage-aggregate runs")
 }
@@ -98,7 +105,8 @@ fn refused_file(root: &Path) -> PathBuf {
 }
 
 fn expected_entry() -> Value {
-    read_json(&Path::new(FIXTURES).join("archive/pvec-progressive/refused.json"))["refused"][0].clone()
+    read_json(&Path::new(FIXTURES).join("archive/pvec-progressive/refused.json"))["refused"][0]
+        .clone()
 }
 
 #[test]
@@ -119,13 +127,24 @@ fn issue_202_the_entry_has_the_keys_and_values_the_page_reads() {
     archive(&refused_run_path(), &root);
     let entry = read_json(&refused_file(&root))["refused"][0].clone();
     let expected = expected_entry();
-    let keys = |v: &Value| v.as_object().expect("object").keys().cloned().collect::<Vec<_>>();
+    let keys = |v: &Value| {
+        v.as_object()
+            .expect("object")
+            .keys()
+            .cloned()
+            .collect::<Vec<_>>()
+    };
     assert_eq!(keys(&entry), keys(&expected));
     assert_eq!(entry["runId"], expected["runId"]);
     assert_eq!(entry["startedAt"], expected["startedAt"]);
     assert_eq!(entry["hostName"], expected["hostName"]);
     assert_eq!(entry["class"], "time-host");
-    assert!(entry["codes"].as_array().expect("codes").contains(&json!("time-host")));
+    assert!(
+        entry["codes"]
+            .as_array()
+            .expect("codes")
+            .contains(&json!("time-host"))
+    );
     assert!(!entry["reason"].as_str().expect("reason").is_empty());
 }
 
@@ -186,4 +205,45 @@ fn issue_202_an_admitted_run_writes_no_refused_json() {
     let out = archive(&path, &root);
     assert_eq!(out.status.code(), Some(0));
     assert!(!root.join("libviprs-pmtiles").join("refused.json").exists());
+}
+
+fn refused_document_with(edit: impl FnOnce(&mut Value)) -> Value {
+    let mut doc = read_json(&refused_run_path());
+    edit(&mut doc);
+    doc
+}
+
+#[test]
+fn issue_202_a_refused_non_bench_run_writes_no_refused_json() {
+    let dir = scratch("nonbench");
+    let root = dir.join("archive");
+    let path = dir.join("storage.json");
+    let doc = refused_document_with(|doc| {
+        doc["family"] = json!("storage-bench");
+        doc["provenance"]["library"] =
+            json!({"commit": "0f1e2d3c4b5a69788796a5b4c3d2e1f0a9b8c7d6", "dirty": false});
+        doc.as_object_mut().expect("object").remove("suite");
+    });
+    std::fs::write(&path, serde_json::to_string(&doc).expect("json")).expect("write");
+    let out = archive(&path, &root);
+    assert_eq!(
+        out.status.code(),
+        Some(1),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    assert!(!root.join("refused.json").exists());
+    assert!(!root.join("unknown").exists());
+}
+
+#[test]
+fn issue_202_the_refused_json_sits_in_the_same_directory_as_the_runs_for_a_padded_suite() {
+    let dir = scratch("padded");
+    let root = dir.join("archive");
+    let path = dir.join("padded.json");
+    let doc = refused_document_with(|doc| doc["suite"] = json!("  pvec.progressive  "));
+    std::fs::write(&path, serde_json::to_string(&doc).expect("json")).expect("write");
+    let out = archive(&path, &root);
+    assert_eq!(out.status.code(), Some(1));
+    assert!(refused_file(&root).exists());
 }
