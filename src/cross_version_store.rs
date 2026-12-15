@@ -1,5 +1,6 @@
 use std::path::Path;
 
+#[derive(Debug)]
 pub struct StoreRow {
     pub label: String,
     pub version: String,
