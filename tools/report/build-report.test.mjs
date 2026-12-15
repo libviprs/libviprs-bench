@@ -83,3 +83,10 @@ test('171: build-report.mjs writes index.html and data.json beside it with the s
   assert.equal(readFileSync(join(dir, 'index.html'), 'utf8'), html);
   assert.equal(readFileSync(join(dir, 'data.json'), 'utf8'), dataText);
 });
+
+test('171: the run table filter group is named role, not arm', () => {
+  assert.match(html, /<button type="button" class="report-filter" data-group="role" data-value="baseline"/);
+  assert.match(html, /aria-label="role"/);
+  assert.doesNotMatch(html, /data-group="arm"/);
+  assert.doesNotMatch(html, /aria-label="arm"/);
+});
