@@ -395,7 +395,14 @@ fn a_baseline_row_keeps_its_numbers_its_kinds_and_its_blanks() {
 #[test]
 fn the_progressive_csvs_name_no_host_so_they_are_refused_with_what_admit_returns() {
     let docs = imported("progressive");
-    for path in ["docs/bench/progressive.csv", "docs/bench/p8/progressive.csv"] {
+    let hostless_sources = [
+        "docs/bench/progressive.csv",
+        "docs/bench/p8/progressive.csv",
+        "docs/bench/e14/aa/linux-aarch64/progressive.rows.csv",
+        "docs/bench/e14/aa/linux-aarch64/run2/progressive.rows.csv",
+        "docs/bench/e14/baseline/linux-aarch64/progressive.rows.csv",
+    ];
+    for path in hostless_sources {
         assert!(find(&docs, path).is_empty(), "{path} is not imported");
     }
     let mut hostless = docs.values().next().expect("a document").clone();
@@ -413,11 +420,11 @@ fn the_progressive_csvs_name_no_host_so_they_are_refused_with_what_admit_returns
         serde_json::from_str(&std::fs::read_to_string(&path).expect("refused.json")).expect("json");
     assert_eq!(refused["suite"], "pvec.progressive");
     let entries = refused["refused"].as_array().expect("refused");
-    assert_eq!(entries.len(), 2);
+    assert_eq!(entries.len(), hostless_sources.len());
     for entry in entries {
         let source = &entry["source"];
         let path = source["path"].as_str().expect("path");
-        assert!(["docs/bench/progressive.csv", "docs/bench/p8/progressive.csv"].contains(&path));
+        assert!(hostless_sources.contains(&path));
         assert_eq!(source["repo"], "libviprs/pvec");
         let commit = source["commit"].as_str().expect("commit");
         assert!(commit.len() == 40 && commit.bytes().all(|b| b.is_ascii_hexdigit()));
