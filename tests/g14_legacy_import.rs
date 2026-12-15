@@ -780,7 +780,7 @@ fn the_committed_archive_is_what_the_importer_writes() {
         let mut names: Vec<String> = std::fs::read_dir(dir)
             .expect("suite directory")
             .map(|e| e.expect("entry").file_name().to_string_lossy().to_string())
-            .filter(|n| n.ends_with(".json") && n != "index.json" && n != "refused.json")
+            .filter(|n| n.ends_with(".json") && n != "index.json" && n != "refused.json" && n != "rules.json")
             .collect();
         names.sort();
         names
