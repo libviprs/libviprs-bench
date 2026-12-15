@@ -1,16 +1,20 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { canonicalJson, computeDigests } from '../publish/canonical-json.mjs';
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const taken = (point) => (typeof point.value === 'number' && Number.isFinite(point.value) ? point.value : null);
+const MAX_TIME_LOAD = 2.0;
+const isRun = (doc) => doc.schema === 'bench-run';
+const rulesWithoutFile = { spread: {}, adopt: { max_regression: 0, resolve: 0 }, aaQuiet: false };
 const isTimed = (metric) => metric.kind === 'time' || metric.kind === 'peak';
 
 export function verdict(rules, metric, base, head) {
   const before = taken(base);
   const after = taken(head);
   if (before === null || after === null) return 'not-taken';
+  if (metric.direction === null) return 'unmapped';
   if (base.era !== head.era) return 'not-comparable';
   const timed = isTimed(metric);
   let threshold = 0;
@@ -30,41 +34,104 @@ export function verdict(rules, metric, base, head) {
   return 'within-noise';
 }
 
-const quietOf = (load) =>
-  [load.before, ...load.during, load.after].every((sample) => sample.quiet === true);
+function quietOf(load) {
+  const samples = [];
+  if (load !== null && typeof load === 'object') {
+    if (load.before !== undefined) samples.push(load.before);
+    if (Array.isArray(load.during)) samples.push(...load.during);
+    if (load.after !== undefined) samples.push(load.after);
+  }
+  return (
+    samples.length > 0 &&
+    samples.every(
+      (sample) =>
+        sample !== null && typeof sample === 'object' && typeof sample.loadAvg1m === 'number' && sample.loadAvg1m <= MAX_TIME_LOAD,
+    )
+  );
+}
 
-function eraOf(doc, fixtureId) {
+function seriesKey(row) {
+  if (row.cell === undefined || row.cell === null) return row.metric;
+  let cell;
+  try {
+    cell = canonicalJson(row.cell);
+  } catch {
+    cell = JSON.stringify(row.cell);
+  }
+  return row.metric + ' ' + cell;
+}
+
+function rowsByKey(doc) {
+  const found = new Map();
+  for (const row of Array.isArray(doc.rows) ? doc.rows : []) {
+    if (typeof row.metric !== 'string') continue;
+    const key = seriesKey(row);
+    if (!found.has(key)) found.set(key, row);
+  }
+  return found;
+}
+
+function fixtureNameOf(row) {
+  const cell = row.cell;
+  const named = cell !== null && typeof cell === 'object' && !Array.isArray(cell) ? (cell.cell !== undefined ? cell.cell : cell.fixture) : undefined;
+  if (typeof named === 'string') return named;
+  return row.metric.includes('/') ? row.metric.split('/')[0] : null;
+}
+
+function eraOf(doc, row) {
   const p = doc.provenance;
-  const fixture = doc.fixtures.find((f) => f.id === fixtureId);
-  return JSON.stringify([
-    p.hostName,
-    p.os,
-    p.arch,
-    p.cpuModel,
-    p.emulated,
-    String(doc.harness.version).split('.')[0],
-    doc.protocol,
-    fixture ? fixture.digest : null,
-  ]);
+  const text = (name) => (p !== null && typeof p === 'object' && typeof p[name] === 'string' ? p[name] : 'unknown');
+  const protocol = (name) =>
+    doc.protocol !== null && typeof doc.protocol === 'object' && doc.protocol[name] !== undefined
+      ? JSON.stringify(doc.protocol[name])
+      : 'unknown';
+  const harnessMajor =
+    doc.harness !== null && typeof doc.harness === 'object' && typeof doc.harness.version === 'string'
+      ? doc.harness.version.split('.')[0]
+      : 'unknown';
+  const suite = typeof doc.suite === 'string' ? doc.suite : '';
+  const fixtures = Array.isArray(doc.fixtures) ? doc.fixtures : [];
+  const digestOf = (fixture) => (typeof fixture.digest === 'string' ? fixture.digest : 'unknown');
+  const wanted = row ? fixtureNameOf(row) : undefined;
+  const chosen = fixtures.find((fixture) => {
+    const id = typeof fixture.id === 'string' ? fixture.id : '';
+    const local = id.startsWith(suite + '/') ? id.slice(suite.length + 1) : id;
+    return wanted !== undefined && wanted !== null && local === wanted;
+  });
+  const fixtureDigest = chosen ? digestOf(chosen) : fixtures.map(digestOf).sort().join(',');
+  return [
+    text('hostName'),
+    text('arch'),
+    text('cpuModel'),
+    harnessMajor,
+    protocol('warmups'),
+    protocol('runs'),
+    protocol('statistic'),
+    fixtureDigest,
+  ].join('|');
 }
 
 function loadSuite(archive, suiteDirName, inventory) {
   const dir = join(archive, suiteDirName);
-  const rules = readJson(join(dir, 'rules.json'));
   const entries = readJson(join(dir, 'index.json'));
-  const runs = entries.map((entry) => {
+  const runs = [];
+  for (const entry of entries) {
     const doc = readJson(join(dir, entry.file));
+    if (!isRun(doc)) continue;
     const sealed = computeDigests(doc).document;
     if (sealed !== entry.documentDigest || sealed !== doc.integrity.document) {
       throw new Error(entry.runId + ': the document digest does not match the archive index');
     }
-    return { entry, doc };
-  });
+    runs.push({ entry, doc });
+  }
+  if (runs.length === 0) return null;
   runs.sort((a, b) =>
     a.entry.startedAt === b.entry.startedAt
       ? a.entry.runId.localeCompare(b.entry.runId)
       : a.entry.startedAt.localeCompare(b.entry.startedAt),
   );
+  const rulesPath = join(dir, 'rules.json');
+  const rules = existsSync(rulesPath) ? readJson(rulesPath) : { ...rulesWithoutFile, suite: runs[0].doc.suite };
   const suite = inventory.suites.find((s) => s.id === rules.suite);
   if (!suite) throw new Error(rules.suite + ' is not in the suite inventory');
   return { rules, runs, suite };
@@ -79,7 +146,7 @@ function compare(rules, metric, spread, base, head, baseRunId) {
   const deltaPct = comparable && before !== 0 ? delta / before : null;
   const timed = isTimed(metric);
   let gain = null;
-  if (comparable) {
+  if (comparable && metric.direction !== null) {
     const size = deltaPct ?? delta;
     gain = metric.direction === 'higher' ? size : metric.direction === 'lower' ? -size : -Math.abs(size);
   }
@@ -100,24 +167,36 @@ const byGain = (a, b) => (b.gain === a.gain ? a.benchmarkId.localeCompare(b.benc
 function buildSuite({ rules, runs, suite }) {
   const known = new Map(suite.metrics.map((m) => [m.name, m]));
   const baselineIds = runs.filter((r) => r.entry.role === 'baseline').map((r) => r.entry.runId);
-  const ids = new Set();
-  for (const { doc } of runs) for (const row of doc.rows) ids.add(row.metric);
-  const rowsOf = runs.map(({ doc }) => new Map(doc.rows.map((row) => [row.metric, row])));
-  const benchmarks = [...ids].sort().map((metricId) => {
-    const [fixture, name] = metricId.includes('/') ? metricId.split('/') : [null, metricId];
+  const rowsOf = runs.map(({ doc }) => rowsByKey(doc));
+  const notTakenOf = runs.map(({ doc }) => {
+    const found = new Map();
+    for (const item of Array.isArray(doc.notTaken) ? doc.notTaken : []) {
+      if (item !== null && typeof item === 'object' && typeof item.metric === 'string' && typeof item.note === 'string') {
+        found.set(seriesKey(item), item.note);
+      }
+    }
+    return found;
+  });
+  const firstRows = new Map();
+  for (const rows of rowsOf) for (const [key, row] of rows) if (!firstRows.has(key)) firstRows.set(key, row);
+  const benchmarks = [...firstRows.keys()].sort().map((key) => {
+    const first = firstRows.get(key);
+    const name = first.metric.slice(first.metric.lastIndexOf('/') + 1);
     const inventoryMetric = known.get(name);
-    if (!inventoryMetric) throw new Error(suite.id + ' has no metric ' + name + ' in the inventory');
-    const first = rowsOf.map((rows) => rows.get(metricId)).find((row) => row);
-    const metric = { name, direction: inventoryMetric.direction, kind: first.kind };
+    const fixtureName = fixtureNameOf(first);
+    const metric = { name, direction: inventoryMetric ? inventoryMetric.direction : null, kind: first.kind };
     const spread = rules.spread[name];
     const points = runs.map(({ entry, doc }, index) => {
-      const row = rowsOf[index].get(metricId);
+      const row = rowsOf[index].get(key);
       return {
         runId: entry.runId,
         role: entry.role,
         value: row ? row.value : null,
         quiet: quietOf(doc.load),
-        era: eraOf(doc, fixture ? suite.id + '/' + fixture : null),
+        era: eraOf(doc, row),
+        legacy: doc.legacy === true,
+        disturbed: doc.disturbed === true,
+        reason: notTakenOf[index].get(key) ?? null,
       };
     });
     const withComparisons = points.map((point, index) => {
@@ -138,10 +217,11 @@ function buildSuite({ rules, runs, suite }) {
       };
     });
     return {
-      id: suite.id + '/' + metricId,
-      metric: metricId,
-      fixture: fixture ? suite.id + '/' + fixture : null,
-      unit: inventoryMetric.unit,
+      id: suite.id + '/' + key,
+      metric: first.metric,
+      cell: first.cell === undefined ? null : first.cell,
+      fixture: fixtureName ? suite.id + '/' + fixtureName : null,
+      unit: inventoryMetric ? inventoryMetric.unit : first.unit ?? null,
       direction: metric.direction,
       kind: metric.kind,
       spread: spread ?? null,
@@ -175,6 +255,8 @@ function buildSuite({ rules, runs, suite }) {
       role: entry.role,
       startedAt: entry.startedAt,
       quiet: quietOf(doc.load),
+      legacy: doc.legacy === true,
+      disturbed: doc.disturbed === true,
       provenance: {
         hostName: p.hostName,
         os: p.os,
@@ -205,7 +287,10 @@ export function buildData({ archive, suites }) {
   return {
     schema: 'libviprs-bench.report-data',
     schemaVersion: 1,
-    suites: dirs.map((dir) => buildSuite(loadSuite(archive, dir, inventory))),
+    suites: dirs
+      .map((dir) => loadSuite(archive, dir, inventory))
+      .filter((loaded) => loaded !== null)
+      .map(buildSuite),
   };
 }
 
