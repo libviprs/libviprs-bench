@@ -1,33 +1,3 @@
-//! The archive, and the rules that decide what may enter it.
-//!
-//! The epic's sharpest sentence is that a page which charts unarchived numbers
-//! as a time series invents regressions that never happened. This module is the
-//! door that keeps such numbers out. It does two things and they are the same
-//! thing seen from either side: it derives a run's identity from the run's own
-//! evidence, and it refuses a run whose evidence does not support the claim.
-//!
-//! # Refusing rather than reporting
-//!
-//! [`admit`] returns every reason a document is not archivable, never the
-//! first. A sweep that was measured under emulation on a dirty tree with a
-//! debug build has three problems, and finding them one re-run at a time turns
-//! a forty-minute sweep into a two-hour afternoon. There is no flag that
-//! relaxes a refusal except the two the plan names explicitly: `allowDirty`,
-//! which does not make the dirt go away but forces it onto every cell, and a
-//! profile that declares tmpfs, which does not make tmpfs comparable to a real
-//! filesystem but does stop it being a surprise.
-//!
-//! # Why this reads JSON and not a struct
-//!
-//! K1.2 owns the document type. This module deliberately does not use it: it
-//! reads the archived file as `serde_json::Value` and looks up documented
-//! paths. A struct is the wrong instrument for a refusal, because the moment a
-//! field carries `#[serde(default)]` — and a bench history full of older
-//! documents guarantees one will — "absent" becomes a value and
-//! `a_document_without_commit_dirty_or_invocation_is_refused` becomes a test
-//! that cannot fail. The aggregator has to see the absence the file actually
-//! has, which means reading the file and not a normalised view of it.
-
 use std::path::{Path, PathBuf};
 
 use serde_json::{Map, Value, json};
@@ -35,54 +5,49 @@ use serde_json::{Map, Value, json};
 use crate::sha256::sha256_hex;
 use crate::storage::integrity::{self, CanonicalError, Digests};
 
-/// Where archived runs live, relative to the crate root. One directory per
-/// family under it.
 pub const ARCHIVE_ROOT: &str = "archive";
-/// Where archived storage runs live, relative to the crate root.
 pub const ARCHIVE_DIR: &str = "archive/storage";
-/// The index file inside a family's archive directory.
 pub const INDEX_FILE: &str = "index.json";
 
-/// The archive directory for a family name.
-///
-/// One directory and one index per family, never a shared one. Two families
-/// derive their run ids the same way from the same fields, so a `storage` and
-/// an `engines` sweep started in the same second against the same commit on the
-/// same host derive the *same id*, and in one directory the second would be
-/// reported as a collision with the first: "two different runs derived the same
-/// id, which means the id is missing a field that distinguishes them". Adding
-/// the family to the id would be the other fix and is the wrong one, because
-/// the id is what a page keys an era on and a family is not part of an era.
-///
-/// An unknown family gets its own directory under its own name rather than
-/// falling into `storage`'s: a document nobody has taught this function about
-/// must not be filed beside documents that mean something else.
-pub fn dir_for_family(family: &str) -> PathBuf {
-    let leaf = family.strip_prefix("libviprs-").unwrap_or(family);
-    let leaf: String = leaf
+pub fn is_bench_run(doc: &Value) -> bool {
+    non_empty_str(doc, "family") == Some("bench-run")
+}
+
+fn sanitized(name: &str) -> String {
+    let leaf: String = name
         .chars()
         .map(|c| if c.is_ascii_alphanumeric() { c } else { '-' })
         .collect();
-    Path::new(ARCHIVE_ROOT).join(if leaf.is_empty() {
+    if leaf.is_empty() {
         "unknown".to_string()
     } else {
         leaf
-    })
+    }
 }
 
-/// The archive directory a document belongs in, read from the document's own
-/// `family`.
+pub fn dir_for_family(family: &str) -> PathBuf {
+    Path::new(ARCHIVE_ROOT).join(sanitized(
+        family.strip_prefix("libviprs-").unwrap_or(family),
+    ))
+}
+
+pub fn suite_dir(archive_root: &Path, suite: &str) -> PathBuf {
+    archive_root.join(sanitized(suite))
+}
+
 pub fn dir_for_document(doc: &Value) -> PathBuf {
+    if is_bench_run(doc) {
+        return suite_dir(
+            Path::new(ARCHIVE_ROOT),
+            non_empty_str(doc, "suite").unwrap_or("unknown"),
+        );
+    }
     dir_for_family(non_empty_str(doc, "family").unwrap_or("unknown"))
 }
 
-/// One reason a document may not be archived.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Refusal {
-    /// A stable machine-readable code, so a CI job can grep for one refusal
-    /// without matching on prose.
     pub code: &'static str,
-    /// What was wrong, with the value that was actually found.
     pub detail: String,
 }
 
@@ -99,7 +64,6 @@ fn refuse(code: &'static str, detail: impl Into<String>) -> Refusal {
     }
 }
 
-/// Read a nested path like `provenance.library.commit` out of a document.
 fn at<'a>(doc: &'a Value, path: &str) -> Option<&'a Value> {
     let mut cursor = doc;
     for segment in path.split('.') {
@@ -108,12 +72,6 @@ fn at<'a>(doc: &'a Value, path: &str) -> Option<&'a Value> {
     Some(cursor)
 }
 
-/// A non-empty string at `path`, or `None` for absent, null, or empty.
-///
-/// Empty is `None` on purpose. A `commit: ""` is the shape a shell command
-/// substitution leaves behind when `git` exited 128, and treating it as a
-/// present value is how a document with no commit gets archived as though it
-/// had one.
 fn non_empty_str<'a>(doc: &'a Value, path: &str) -> Option<&'a str> {
     at(doc, path)
         .and_then(|v| v.as_str())
@@ -121,20 +79,16 @@ fn non_empty_str<'a>(doc: &'a Value, path: &str) -> Option<&'a str> {
         .filter(|s| !s.is_empty())
 }
 
-/// Every reason this document may not be archived, except the one that needs
-/// the file's own bytes. Empty means admitted.
-///
-/// The integrity check is deliberately not here. It has to be taken over the
-/// text the producer wrote, never over a parsed value, so it lives in
-/// [`admit_text`]. Everything this function reads is a string, a boolean or an
-/// integer, and `serde_json` reads all three exactly; it is only the float
-/// reader that rounds, and no refusal rule consults a float.
 pub fn admit(doc: &Value) -> Vec<Refusal> {
     let mut refusals = Vec::new();
     check_emulation(doc, &mut refusals);
     check_host_and_arch(doc, &mut refusals);
     check_source_trees(doc, &mut refusals);
     check_build(doc, &mut refusals);
+    if is_bench_run(doc) {
+        check_bench_run(doc, &mut refusals);
+        return refusals;
+    }
     check_filesystem(doc, &mut refusals);
     check_invocation_and_reps(doc, &mut refusals);
     check_cells(doc, &mut refusals);
@@ -142,12 +96,6 @@ pub fn admit(doc: &Value) -> Vec<Refusal> {
     refusals
 }
 
-/// Every reason this document may not be archived, read from its stored text.
-///
-/// This is the entry point for anything that came off disk. It adds the
-/// integrity verdict, which is the check that needs the document to survive
-/// being read: see `integrity`'s header for why the reader has to be correctly
-/// rounded for this to mean anything.
 pub fn admit_text(text: &str) -> Result<Vec<Refusal>, CanonicalError> {
     let value = integrity::parse_document(text)?;
     let mut refusals = admit(&value);
@@ -155,12 +103,6 @@ pub fn admit_text(text: &str) -> Result<Vec<Refusal>, CanonicalError> {
     Ok(refusals)
 }
 
-/// `emulated` must be exactly `false`.
-///
-/// Both `true` and `"unknown"` are refused, and so is an absent field. That
-/// third case is the one the published PMTiles numbers are in: the artefact
-/// does not say, and a reader has no way to find out. Refusing only `true`
-/// would admit precisely the document this whole lane exists because of.
 fn check_emulation(doc: &Value, refusals: &mut Vec<Refusal>) {
     match at(doc, "provenance.emulated") {
         Some(Value::Bool(false)) => {}
@@ -191,11 +133,6 @@ fn check_emulation(doc: &Value, refusals: &mut Vec<Refusal>) {
     }
 }
 
-/// The document names its os, arch and cpu model (libviprs/libviprs#1331).
-///
-/// `run_id` buckets runs by these, and a document missing them files under `unknown` beside every
-/// other document missing them, so two machines' numbers read as one series. Every row in the
-/// document inherits them, so this is where "every row names its host and arch" is enforced.
 fn check_host_and_arch(doc: &Value, refusals: &mut Vec<Refusal>) {
     for field in ["os", "arch", "cpuModel"] {
         let path = format!("provenance.{field}");
@@ -211,7 +148,6 @@ fn check_host_and_arch(doc: &Value, refusals: &mut Vec<Refusal>) {
     }
 }
 
-/// A one-line summary of which evidence the probe used, for a refusal message.
 fn emulation_evidence_line(doc: &Value) -> String {
     let Some(Value::Array(items)) = at(doc, "provenance.emulationEvidence") else {
         return "no evidence recorded".to_string();
@@ -233,18 +169,34 @@ fn emulation_evidence_line(doc: &Value) -> String {
     }
 }
 
-/// Both trees must name a commit and a dirty flag, and a dirty tree needs the
-/// flag and then the stamp.
+fn subject_tree(doc: &Value) -> &'static str {
+    let pvec_suite =
+        is_bench_run(doc) && non_empty_str(doc, "suite").is_some_and(|s| s.starts_with("pvec."));
+    if pvec_suite {
+        "provenance.pvec"
+    } else {
+        "provenance.library"
+    }
+}
+
 fn check_source_trees(doc: &Value, refusals: &mut Vec<Refusal>) {
-    for (label, commit_path, dirty_path) in [
-        ("the harness", "provenance.commit", "provenance.dirty"),
-        (
-            "the measured library",
-            "provenance.library.commit",
-            "provenance.library.dirty",
-        ),
-    ] {
-        if non_empty_str(doc, commit_path).is_none() {
+    let subject = subject_tree(doc);
+    let subject_label = if subject == "provenance.library" {
+        "the measured library"
+    } else {
+        "the measured pvec tree"
+    };
+    let mut trees = vec![("the harness", "provenance"), (subject_label, subject)];
+    if subject != "provenance.library"
+        && at(doc, "provenance.library").is_some_and(|t| !t.is_null())
+    {
+        trees.push(("the measured library", "provenance.library"));
+    }
+    let mut any_dirty = false;
+    for (label, base) in &trees {
+        let commit_path = format!("{base}.commit");
+        let dirty_path = format!("{base}.dirty");
+        if non_empty_str(doc, &commit_path).is_none() {
             refusals.push(refuse(
                 "commit",
                 format!(
@@ -253,12 +205,12 @@ fn check_source_trees(doc: &Value, refusals: &mut Vec<Refusal>) {
                      through a share that trips git's safe.directory check, and a git-less \
                      tarball all produce exactly this, and all three are fixed from the \
                      environment rather than by relaxing the rule",
-                    describe(at(doc, commit_path))
+                    describe(at(doc, &commit_path))
                 ),
             ));
         }
-        match at(doc, dirty_path) {
-            Some(Value::Bool(_)) => {}
+        match at(doc, &dirty_path) {
+            Some(Value::Bool(dirty)) => any_dirty |= *dirty,
             other => refusals.push(refuse(
                 "dirty",
                 format!(
@@ -269,13 +221,7 @@ fn check_source_trees(doc: &Value, refusals: &mut Vec<Refusal>) {
         }
     }
 
-    let dirty = at(doc, "provenance.dirty")
-        .and_then(Value::as_bool)
-        .unwrap_or(false)
-        || at(doc, "provenance.library.dirty")
-            .and_then(Value::as_bool)
-            .unwrap_or(false);
-    if !dirty {
+    if !any_dirty {
         return;
     }
     let allowed = at(doc, "provenance.allowDirty")
@@ -289,8 +235,6 @@ fn check_source_trees(doc: &Value, refusals: &mut Vec<Refusal>) {
         ));
         return;
     }
-    // Allowed, so the dirt has to travel with every number rather than sitting
-    // in a header nobody reads when they quote a single cell.
     let unstamped: Vec<String> = cells(doc)
         .iter()
         .enumerate()
@@ -311,7 +255,6 @@ fn check_source_trees(doc: &Value, refusals: &mut Vec<Refusal>) {
     }
 }
 
-/// No debug build, and no toolchain flag that changes what is being measured.
 fn check_build(doc: &Value, refusals: &mut Vec<Refusal>) {
     match at(doc, "provenance.node.debugAssertions") {
         Some(Value::Bool(false)) => {}
@@ -356,14 +299,6 @@ fn check_build(doc: &Value, refusals: &mut Vec<Refusal>) {
     }
 }
 
-/// The scratch filesystem has to be recorded, and tmpfs is refused by default.
-///
-/// tmpfs is RAM with a filesystem interface. A PMTiles read benchmark on it
-/// measures a memcpy, a directory-tree benchmark on it measures a memcpy
-/// through several hundred thousand inodes, and the ratio between the two is
-/// not the ratio anyone will see on a disk. It stays available because a
-/// deliberate RAM-bound cell is a legitimate thing to measure, but it has to be
-/// declared, so it is never a fact a reader discovers from a filename.
 fn check_filesystem(doc: &Value, refusals: &mut Vec<Refusal>) {
     let Some(fs_type) = non_empty_str(doc, "provenance.filesystem.fsType") else {
         refusals.push(refuse(
@@ -396,7 +331,6 @@ fn check_filesystem(doc: &Value, refusals: &mut Vec<Refusal>) {
     }
 }
 
-/// The invocation has to be recorded, resolved, and consistent with the cells.
 fn check_invocation_and_reps(doc: &Value, refusals: &mut Vec<Refusal>) {
     let Some(invocation) = at(doc, "provenance.invocation") else {
         refusals.push(refuse(
@@ -436,16 +370,6 @@ fn check_invocation_and_reps(doc: &Value, refusals: &mut Vec<Refusal>) {
         )),
     }
 
-    // Resolved reps against every cell's reps. The cheapest possible check on
-    // the most expensive possible mistake: a sweep that says it took seven
-    // repetitions per cell and has a cell that took one.
-    //
-    // Repetitions are declared per scenario KIND, `{generate, read}`, because a
-    // generate pass costs orders of magnitude more than a read and the plan
-    // gives them different counts. This rule used to read `resolved.reps` as a
-    // single integer, which is the shape the old hand-written test fixture had
-    // and a shape the producer has never written; against a real document it
-    // refused every run for "there is nothing to check the cells against".
     let resolved = at(doc, "provenance.invocation.resolved.reps");
     let declared = at(doc, "measurement.reps");
     match (resolved, declared) {
@@ -469,19 +393,6 @@ fn check_invocation_and_reps(doc: &Value, refusals: &mut Vec<Refusal>) {
         )),
     }
 
-    // Every cell against its OWN declared floor, not against a kind taxonomy.
-    //
-    // The first version of this compared each cell to the run's `{generate,
-    // read}` counts, picking the kind from the scenario name. It refused a
-    // correct document: `requests` is a counting scenario rather than a timing
-    // one, and it declares one repetition because the number of requests a
-    // lookup makes is deterministic. A rule that does not know about counting
-    // scenarios calls that a truncated sweep.
-    //
-    // `minReps` is per cell and comes from the scenario itself, so `reps >=
-    // minReps` needs no taxonomy and still catches the failure the rule exists
-    // for: a sweep that declares seven repetitions puts seven into every timing
-    // cell's floor, and a cell that managed one is then visibly short.
     let short: Vec<String> = cells(doc)
         .iter()
         .enumerate()
@@ -501,8 +412,187 @@ fn check_invocation_and_reps(doc: &Value, refusals: &mut Vec<Refusal>) {
     }
 }
 
-/// Every cell has to be attested if it claims to be ok, and explained if it is
-/// not.
+fn check_bench_run(doc: &Value, refusals: &mut Vec<Refusal>) {
+    let run_roles = ["aa-1", "aa-2", "baseline", "candidate", "release"];
+    let row_kinds = ["time", "count", "bytes", "peak"];
+    let time_host = "MERCURY";
+    let max_time_load = 2.0;
+    for path in [
+        "suite",
+        "startedAt",
+        "provenance.hostName",
+        "provenance.kernel",
+        "provenance.node.rustc",
+        "provenance.node.cargo",
+        "provenance.lockfileHash",
+        "harness.name",
+        "harness.version",
+        "harness.commit",
+        "harness.driver",
+        "protocol.statistic",
+    ] {
+        if non_empty_str(doc, path).is_none() {
+            refusals.push(refuse(
+                "bench-run-field",
+                format!("{path} is {}", describe(at(doc, path))),
+            ));
+        }
+    }
+    for path in [
+        "provenance.ncpu",
+        "provenance.containerLimits",
+        "provenance.node.features",
+        "protocol.warmups",
+        "protocol.runs",
+        "load.before",
+        "load.during",
+        "load.after",
+    ] {
+        if at(doc, path).is_none_or(Value::is_null) {
+            refusals.push(refuse(
+                "bench-run-field",
+                format!("{path} is {}", describe(at(doc, path))),
+            ));
+        }
+    }
+    if non_empty_str(doc, "role").is_none_or(|role| !run_roles.contains(&role)) {
+        refusals.push(refuse(
+            "bench-run-field",
+            format!(
+                "role is {}, and it has to be one of {}",
+                describe(at(doc, "role")),
+                run_roles.join(", ")
+            ),
+        ));
+    }
+
+    match at(doc, "fixtures") {
+        Some(Value::Array(items)) if !items.is_empty() => {
+            for (i, fixture) in items.iter().enumerate() {
+                for field in ["id", "digest"] {
+                    if non_empty_str(fixture, field).is_none() {
+                        refusals.push(refuse(
+                            "bench-run-field",
+                            format!("fixtures[{i}].{field} is {}", describe(fixture.get(field))),
+                        ));
+                    }
+                }
+            }
+        }
+        other => refusals.push(refuse(
+            "bench-run-field",
+            format!("fixtures is {}", describe(other)),
+        )),
+    }
+
+    let rows = match at(doc, "rows") {
+        Some(Value::Array(items)) if !items.is_empty() => items.as_slice(),
+        other => {
+            refusals.push(refuse(
+                "bench-run-field",
+                format!("rows is {}", describe(other)),
+            ));
+            return;
+        }
+    };
+    let mut time_rows = 0;
+    let mut foreign_time_hosts = Vec::new();
+    for (i, row) in rows.iter().enumerate() {
+        for field in ["metric", "unit"] {
+            if non_empty_str(row, field).is_none() {
+                refusals.push(refuse(
+                    "bench-run-field",
+                    format!("rows[{i}].{field} is {}", describe(row.get(field))),
+                ));
+            }
+        }
+        if row.get("value").is_none_or(|v| !v.is_number()) {
+            refusals.push(refuse(
+                "bench-run-field",
+                format!("rows[{i}].value is {}", describe(row.get("value"))),
+            ));
+        }
+        let host = non_empty_str(row, "host");
+        if host.is_none() {
+            refusals.push(refuse(
+                "row-host",
+                format!(
+                    "rows[{i}].host is {}, so this number does not say which machine it came from",
+                    describe(row.get("host"))
+                ),
+            ));
+        }
+        match non_empty_str(row, "kind") {
+            Some("time") => {
+                time_rows += 1;
+                if let Some(host) = host.filter(|h| !h.eq_ignore_ascii_case(time_host)) {
+                    foreign_time_hosts.push(format!("rows[{i}] on {host}"));
+                }
+            }
+            Some(kind) if row_kinds.contains(&kind) => {}
+            _ => refusals.push(refuse(
+                "row-kind",
+                format!(
+                    "rows[{i}].kind is {}, and it has to be one of {}",
+                    describe(row.get("kind")),
+                    row_kinds.join(", ")
+                ),
+            )),
+        }
+    }
+    if time_rows == 0 {
+        return;
+    }
+    let host_name = non_empty_str(doc, "provenance.hostName").unwrap_or("");
+    if !foreign_time_hosts.is_empty() || !host_name.eq_ignore_ascii_case(time_host) {
+        refusals.push(refuse(
+            "time-host",
+            format!(
+                "a time row is only admitted from {time_host} (the run's host is {host_name:?}; {})",
+                foreign_time_hosts.join(", ")
+            ),
+        ));
+    }
+    if non_empty_str(doc, "harness.queueJob").is_none() {
+        refusals.push(refuse(
+            "time-queue-job",
+            format!(
+                "harness.queueJob is {}, so nothing says this pass held the bench queue",
+                describe(at(doc, "harness.queueJob"))
+            ),
+        ));
+    }
+    let samples: Vec<Option<f64>> = ["load.before", "load.after"]
+        .iter()
+        .map(|path| at(doc, path))
+        .chain(match at(doc, "load.during") {
+            Some(Value::Array(items)) if !items.is_empty() => items.iter().map(Some).collect(),
+            _ => vec![None],
+        })
+        .map(|load| {
+            load.and_then(|l| l.get("loadAvg1m"))
+                .and_then(Value::as_f64)
+        })
+        .collect();
+    if samples.iter().any(Option::is_none) {
+        refusals.push(refuse(
+            "time-load",
+            "a load sample has no loadAvg1m, so the pass cannot be shown to have stayed at or under 2",
+        ));
+    } else if let Some(worst) = samples
+        .iter()
+        .flatten()
+        .copied()
+        .filter(|l| *l > max_time_load)
+        .reduce(f64::max)
+    {
+        refusals.push(refuse(
+            "time-load",
+            format!("a load sample reached {worst}, above {max_time_load}; a pass that ran this hot is thrown away"),
+        ));
+    }
+}
+
 fn check_cells(doc: &Value, refusals: &mut Vec<Refusal>) {
     let cells = cells(doc);
     if cells.is_empty() {
@@ -539,15 +629,6 @@ fn check_cells(doc: &Value, refusals: &mut Vec<Refusal>) {
     }
 }
 
-/// A document's profile label and the coordinates its read rows walked have to
-/// agree (#112).
-///
-/// Every `requests_declared` row states its own walk length as `walk + 1`, and
-/// the walk is the profile's read-sample cap or the plan length, whichever is
-/// smaller. So the label predicts the declared count exactly, and a document
-/// that says `full` while carrying the `ci` count was built by a child that
-/// never saw the profile. Refused in either direction: the disagreement is the
-/// defect, not which side was larger.
 fn check_profile_walk(doc: &Value, refusals: &mut Vec<Refusal>) {
     use crate::storage::cells::{Cell, Profile, coordinates};
     let Some(profile) = doc
@@ -586,20 +667,8 @@ fn check_profile_walk(doc: &Value, refusals: &mut Vec<Refusal>) {
     }
 }
 
-/// If the document carries digests, they have to still hold.
 fn integrity_refusals(raw: &Value) -> Vec<Refusal> {
-    // `is_none_or(is_null)`, not `is_none()`. `Value::get` on a key that is
-    // present and null returns `Some(Value::Null)`, and canonicalisation rule 2
-    // forbids `skip_serializing_if`, so EVERY unsealed document this producer
-    // writes carries `"integrity": null`. With `is_none()` they all fell through
-    // into `verify`, `from_value::<Digests>(Null)` failed, and the operator was
-    // told the document "was sealed by something that does not agree with this
-    // one about what a seal is" -- a sentence that sends someone hunting a rogue
-    // sealer that does not exist.
     if raw.get("integrity").is_none_or(Value::is_null) {
-        // An unsealed document is the ordinary input to `--archive`: sealing is
-        // what archiving does. It is only a refusal under `--verify`, which is
-        // the aggregator's other mode.
         return Vec::new();
     }
     match integrity::verify(raw) {
@@ -616,7 +685,6 @@ fn integrity_refusals(raw: &Value) -> Vec<Refusal> {
     }
 }
 
-/// The document's cells, or an empty slice.
 fn cells(doc: &Value) -> &[Value] {
     match doc.get("cells") {
         Some(Value::Array(items)) => items,
@@ -624,8 +692,6 @@ fn cells(doc: &Value) -> &[Value] {
     }
 }
 
-/// How a refusal names a cell: its own labels when it has them, its index when
-/// it does not.
 fn cell_name(index: usize, cell: &Value) -> String {
     let backend = cell.get("backend").and_then(|v| v.as_str());
     let scenario = cell.get("scenario").and_then(|v| v.as_str());
@@ -637,11 +703,6 @@ fn cell_name(index: usize, cell: &Value) -> String {
     }
 }
 
-/// How a refusal message prints a value that was not what it should have been.
-///
-/// The distinction between `absent` and `null` is kept because the whole
-/// canonicalisation contract rests on them being different, and a message that
-/// called both "missing" would teach a reader the opposite.
 fn describe(value: Option<&Value>) -> String {
     match value {
         None => "absent".to_string(),
@@ -650,10 +711,8 @@ fn describe(value: Option<&Value>) -> String {
     }
 }
 
-/// Why a run id could not be derived.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum RunIdError {
-    /// A field the id is built from is absent or empty.
     Missing(&'static str),
 }
 
@@ -671,23 +730,13 @@ impl std::fmt::Display for RunIdError {
 
 impl std::error::Error for RunIdError {}
 
-/// The run's identity, derived from the run's own evidence.
-///
-/// `<startedAt>-<library commit>-<host8>`, where `host8` is the first eight hex
-/// characters of a sha256 over the environment fields that decide whether two
-/// runs are comparable: os, arch, cpu model, rustc, scratch filesystem type and
-/// the emulation verdict.
-///
-/// Nothing here reads the clock. That is not a style preference: an id with
-/// `SystemTime::now()` in it makes archiving the same document twice produce
-/// two entries, so an idempotent re-archive silently doubles a series and the
-/// page draws a flat line as two points. The `startedAt` in the id is the one
-/// the document recorded, which is a fact about the run rather than about when
-/// somebody got round to filing it.
 pub fn run_id(doc: &Value) -> Result<String, RunIdError> {
     let started_at = non_empty_str(doc, "startedAt").ok_or(RunIdError::Missing("startedAt"))?;
-    let commit = non_empty_str(doc, "provenance.library.commit")
-        .ok_or(RunIdError::Missing("provenance.library.commit"))?;
+    let commit_path: &'static str = match subject_tree(doc) {
+        "provenance.pvec" => "provenance.pvec.commit",
+        _ => "provenance.library.commit",
+    };
+    let commit = non_empty_str(doc, commit_path).ok_or(RunIdError::Missing(commit_path))?;
     Ok(format!(
         "{}-{}-{}",
         compact_timestamp(started_at),
@@ -696,12 +745,6 @@ pub fn run_id(doc: &Value) -> Result<String, RunIdError> {
     ))
 }
 
-/// `2026-09-13T21:45:00.123Z` into `20260913T214500Z`.
-///
-/// Colons are a path separator on one of the platforms this archive gets copied
-/// to and a shell quoting hazard on the rest, and the fractional part is
-/// discarded so that an id is stable against a producer that starts or stops
-/// printing milliseconds.
 fn compact_timestamp(iso: &str) -> String {
     let without_fraction = match iso.split_once('.') {
         Some((head, tail)) => {
@@ -716,11 +759,6 @@ fn compact_timestamp(iso: &str) -> String {
         .collect()
 }
 
-/// The environment bucket: eight hex characters over the fields that decide
-/// comparability.
-///
-/// NUL-separated rather than concatenated, so that an os of `linu` with an arch
-/// of `xaarch64` cannot hash to the same bucket as `linux` with `aarch64`.
 fn host8(doc: &Value) -> String {
     let emulated = match at(doc, "provenance.emulated") {
         Some(v) => v.to_string(),
@@ -738,32 +776,16 @@ fn host8(doc: &Value) -> String {
     sha256_hex(joined.as_bytes())[..8].to_string()
 }
 
-/// A sealed document: the bytes to file, and the four digests they carry.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Sealed {
-    /// The exact text to write.
     pub text: String,
-    /// The four digests, over the producer's own bytes.
     pub digests: Digests,
 }
 
-/// Seal a document from its stored text.
 pub fn seal_text(text: &str) -> Result<Sealed, CanonicalError> {
     seal(&integrity::parse_document(text)?)
 }
 
-/// Seal a document: the same evidence, plus the four digests and the time it
-/// was combined.
-///
-/// Sealing is idempotent in the only sense that matters. `combinedAt` moves on
-/// every call and `integrity` is written fresh, but neither is covered by the
-/// `document` digest, so the digest, and therefore the run id and the archive
-/// path, are the same on the second call as on the first.
-///
-/// Returns the bytes to write rather than a `Value`, because the caller must not
-/// have to decide how to print it: the text here and the digests here are taken
-/// from the same values in the same call, which is what makes an archived file
-/// verify against the digest stamped inside it.
 pub fn seal(doc: &Value) -> Result<Sealed, CanonicalError> {
     let digests = integrity::compute_digests(doc)?;
     let mut map: Map<String, Value> = match doc {
@@ -788,39 +810,24 @@ pub fn seal(doc: &Value) -> Result<Sealed, CanonicalError> {
     })
 }
 
-/// What happened when a document was archived.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ArchiveEntry {
-    /// The run's derived id.
     pub run_id: String,
-    /// Where the sealed document was written, or already was.
     pub path: PathBuf,
-    /// The `document` digest.
     pub document_digest: String,
-    /// `false` when an identical run was already archived, so this call changed
-    /// nothing.
     pub written: bool,
 }
 
-/// Why an archive attempt failed.
 #[derive(Debug)]
 pub enum ArchiveError {
-    /// The document was refused. Every reason, not the first.
     Refused(Vec<Refusal>),
-    /// The id could not be derived.
     RunId(RunIdError),
-    /// The document could not be canonicalised.
     Canonical(CanonicalError),
-    /// A different run is already archived under this id.
     Collision {
-        /// The id both runs derive to.
         run_id: String,
-        /// The digest already on disk.
         existing: String,
-        /// The digest of the document being archived.
         incoming: String,
     },
-    /// The filesystem said no.
     Io(std::io::Error),
 }
 
@@ -863,11 +870,6 @@ impl From<std::io::Error> for ArchiveError {
     }
 }
 
-/// Admit, seal and file a document from the text the producer wrote.
-///
-/// Archiving the same document twice files it once. The second call recomputes
-/// the id from the same evidence, finds the file, checks that the digest on disk
-/// matches, and returns `written: false` having touched nothing.
 pub fn archive_text(text: &str, root: &Path) -> Result<ArchiveEntry, ArchiveError> {
     let refusals = admit_text(text).map_err(ArchiveError::Canonical)?;
     if !refusals.is_empty() {
@@ -890,11 +892,6 @@ pub fn archive_text(text: &str, root: &Path) -> Result<ArchiveEntry, ArchiveErro
             .unwrap_or("")
             .to_string();
         if existing_digest == sealed.digests.document {
-            // The index is rebuilt even though the document was already filed.
-            // `update_index` is a no-op when the row is there, and running it
-            // here is what makes a crash between the write and the index
-            // repairable: re-archiving the same document puts the row back
-            // instead of reporting "already archived" and leaving it missing.
             update_index(root, &run_id, &sealed.digests.document, &value)?;
             return Ok(ArchiveEntry {
                 run_id,
@@ -921,21 +918,12 @@ pub fn archive_text(text: &str, root: &Path) -> Result<ArchiveEntry, ArchiveErro
     })
 }
 
-/// Admit, seal and file a document built in memory.
 pub fn archive(doc: &Value, root: &Path) -> Result<ArchiveEntry, ArchiveError> {
     let text =
         serde_json::to_string(doc).map_err(|e| ArchiveError::Io(std::io::Error::other(e)))?;
     archive_text(&text, root)
 }
 
-/// Write a file by writing a temporary one beside it and renaming.
-///
-/// `rename` within a directory is atomic on every filesystem this runs on, so a
-/// reader sees either the old file or the whole new one. A plain `write` can be
-/// interrupted, and the failure mode is nasty in a way the error message hides:
-/// the truncated file stays there, `parse_document` fails on it forever, and the
-/// operator is told "the document is not JSON" about a document that was fine
-/// when they handed it over.
 pub fn write_atomically(path: &Path, text: &str) -> Result<(), ArchiveError> {
     let nonce = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
@@ -946,15 +934,12 @@ pub fn write_atomically(path: &Path, text: &str) -> Result<(), ArchiveError> {
     match std::fs::rename(&temp, path) {
         Ok(()) => Ok(()),
         Err(err) => {
-            // Leaving a stray temp file beside the archive would be its own
-            // small mess, and it is this function's to clean up.
             let _ = std::fs::remove_file(&temp);
             Err(ArchiveError::Io(err))
         }
     }
 }
 
-/// Add one row to the archive index, or leave it alone if the row is there.
 fn update_index(
     root: &Path,
     run_id: &str,
@@ -962,19 +947,14 @@ fn update_index(
     doc: &Value,
 ) -> Result<(), ArchiveError> {
     let index_path = root.join(INDEX_FILE);
-    let mut rows: Vec<Value> = if index_path.exists() {
-        serde_json::from_str(&std::fs::read_to_string(&index_path)?)
-            .map_err(|e| ArchiveError::Io(std::io::Error::other(e)))?
-    } else {
-        Vec::new()
-    };
+    let mut rows = read_index(root)?;
     if rows
         .iter()
         .any(|row| row.get("runId").and_then(|v| v.as_str()) == Some(run_id))
     {
         return Ok(());
     }
-    rows.push(json!({
+    let mut row = json!({
         "runId": run_id,
         "documentDigest": document_digest,
         "startedAt": at(doc, "startedAt").cloned().unwrap_or(Value::Null),
@@ -982,7 +962,17 @@ fn update_index(
         "emulated": at(doc, "provenance.emulated").cloned().unwrap_or(Value::Null),
         "fsType": at(doc, "provenance.filesystem.fsType").cloned().unwrap_or(Value::Null),
         "file": format!("{run_id}.json"),
-    }));
+    });
+    if is_bench_run(doc) {
+        for (key, path) in [
+            ("suite", "suite"),
+            ("role", "role"),
+            ("hostName", "provenance.hostName"),
+        ] {
+            row[key] = at(doc, path).cloned().unwrap_or(Value::Null);
+        }
+    }
+    rows.push(row);
     rows.sort_by(|a, b| {
         a.get("runId")
             .and_then(|v| v.as_str())
@@ -992,4 +982,57 @@ fn update_index(
         .map_err(|e| ArchiveError::Io(std::io::Error::other(e)))?;
     write_atomically(&index_path, &format!("{body}\n"))?;
     Ok(())
+}
+
+pub fn read_index(root: &Path) -> Result<Vec<Value>, ArchiveError> {
+    let index_path = root.join(INDEX_FILE);
+    if !index_path.exists() {
+        return Ok(Vec::new());
+    }
+    serde_json::from_str(&std::fs::read_to_string(&index_path)?)
+        .map_err(|e| ArchiveError::Io(std::io::Error::other(e)))
+}
+
+pub fn list_suites(archive_root: &Path) -> Result<Vec<Value>, ArchiveError> {
+    let mut dirs: Vec<PathBuf> = match std::fs::read_dir(archive_root) {
+        Ok(entries) => entries
+            .filter_map(|entry| entry.ok().map(|e| e.path()))
+            .filter(|path| path.join(INDEX_FILE).is_file())
+            .collect(),
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => Vec::new(),
+        Err(err) => return Err(err.into()),
+    };
+    dirs.sort();
+    dirs.into_iter()
+        .map(|dir| {
+            let rows = read_index(&dir)?;
+            let latest = rows
+                .iter()
+                .filter_map(|row| row.get("startedAt").and_then(Value::as_str))
+                .max()
+                .map_or(Value::Null, |latest| json!(latest));
+            Ok(json!({
+                "suite": dir.file_name().map(|n| n.to_string_lossy().to_string()),
+                "runs": rows.len(),
+                "latest": latest,
+            }))
+        })
+        .collect()
+}
+
+pub fn archive_run_text(text: &str, archive_root: &Path) -> Result<ArchiveEntry, ArchiveError> {
+    let value = integrity::parse_document(text).map_err(ArchiveError::Canonical)?;
+    let dir = suite_dir(
+        archive_root,
+        non_empty_str(&value, "suite").unwrap_or("unknown"),
+    );
+    let entry = archive_text(text, &dir)?;
+    let names: Vec<Value> = list_suites(archive_root)?
+        .into_iter()
+        .map(|row| json!({"suite": row["suite"]}))
+        .collect();
+    let body = serde_json::to_string_pretty(&names)
+        .map_err(|e| ArchiveError::Io(std::io::Error::other(e)))?;
+    write_atomically(&archive_root.join(INDEX_FILE), &format!("{body}\n"))?;
+    Ok(entry)
 }

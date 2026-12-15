@@ -1,23 +1,3 @@
-//! A [`ReaderFactory`] that serves a real archive and remembers what was asked
-//! for.
-//!
-//! The remote-storage question is "how many round trips and how many bytes",
-//! and the crate has no HTTP range reader, so nothing in a normal run can
-//! answer it. `pmtiles::Reader::try_new` is public and generic over
-//! `RangeReader`, though, so putting a counting source under it is the whole
-//! trick. The engine's own suite already has two wrappers of this shape; this
-//! is the third and the first that lives where a benchmark can use it.
-//!
-//! # It is a factory, not a reader a scenario builds
-//!
-//! K1.2's rule is that no scenario constructs a reader and every scenario asks
-//! [`ReaderFactory::fresh`]. That seam is what makes the isolation proof work,
-//! and counting fits behind it rather than around it: the counting scenarios
-//! are handed one of these instead of the ordinary factory, and `fresh()` is
-//! exactly the call they are measuring. A scenario that reached past the seam
-//! to open its own archive would also be a scenario that could accidentally
-//! reuse a warm one.
-
 use std::io;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
@@ -27,7 +7,6 @@ use libviprs::pmtiles::{FileRangeReader, RangeReader, Reader};
 
 use super::{ReaderFactory, TileReader};
 
-/// One range read the reader asked for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Request {
     pub offset: u64,
@@ -46,10 +25,6 @@ struct Inner {
     requests: Mutex<Vec<Request>>,
 }
 
-/// A file-backed byte source that records every range it serves.
-///
-/// Cheaply cloneable, because `Reader::try_new` takes its source by value and
-/// the caller still needs to read the counts back. Every clone shares one log.
 #[derive(Debug, Clone)]
 pub struct CountingSource {
     inner: Arc<Inner>,
@@ -66,7 +41,6 @@ impl CountingSource {
         })
     }
 
-    /// Every request so far, oldest first.
     pub fn requests(&self) -> Vec<Request> {
         self.locked().clone()
     }
@@ -79,8 +53,6 @@ impl CountingSource {
         self.locked().iter().map(|r| r.len as u64).sum()
     }
 
-    /// Forget everything recorded so far, so the next operation is counted on
-    /// its own.
     pub fn forget(&self) {
         self.locked().clear();
     }
@@ -100,26 +72,19 @@ impl RangeReader for CountingSource {
     }
 
     fn size(&self) -> io::Result<Option<u64>> {
-        // Deliberately not counted. `size()` is a `stat`, not a range read, and
-        // a remote store answers it out of the object's metadata rather than
-        // with a ranged GET. Counting it would put a request in the column that
-        // prices round trips for a call that does not make one.
         self.inner.file.size()
     }
 }
 
-/// A tile lookup through a counted archive.
 pub struct CountingReader {
     reader: Reader<CountingSource>,
     source: CountingSource,
-    /// What building this reader cost, before any lookup.
     open: Vec<Request>,
     tile_data: (u64, u64),
     root_entries: u64,
 }
 
 impl CountingReader {
-    /// The requests `Reader::try_new` made.
     pub fn open_requests(&self) -> &[Request] {
         &self.open
     }
@@ -128,12 +93,10 @@ impl CountingReader {
         self.root_entries
     }
 
-    /// Where the archive's tile data section starts, and how long it is.
     pub fn tile_data_range(&self) -> (u64, u64) {
         self.tile_data
     }
 
-    /// The requests that touched the tile data section.
     pub fn in_tile_section(&self, requests: &[Request]) -> Vec<Request> {
         let (start, len) = self.tile_data;
         let end = start + len;
@@ -144,7 +107,6 @@ impl CountingReader {
             .collect()
     }
 
-    /// Count one operation on its own: forget, run it, report.
     pub fn counted<T>(&self, body: impl FnOnce(&Self) -> T) -> (T, Vec<Request>) {
         self.source.forget();
         let out = body(self);
@@ -162,7 +124,6 @@ impl TileReader for CountingReader {
     }
 }
 
-/// Hands out readers that count, one archive, one fresh reader per call.
 #[derive(Debug, Clone)]
 pub struct CountingFactory {
     archive: PathBuf,
