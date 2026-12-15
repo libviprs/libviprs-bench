@@ -47,27 +47,34 @@ fn lock_carries_the_version_of_the_library_it_measures() {
 }
 
 #[test]
-fn pvec_stage_reads_the_private_repo_through_a_build_secret_only() {
+fn pvec_stage_needs_no_token_because_every_git_dependency_is_public() {
     let dockerfile = read("Dockerfile");
+    let readme = read("README.md");
     let stage = dockerfile
         .split("AS pvec")
         .nth(1)
         .and_then(|s| s.split("\nFROM ").next())
         .expect("pvec stage");
-    assert!(
-        stage.contains("--mount=type=secret,id=gh_token"),
-        "no build secret in the pvec stage"
-    );
     for forbidden in [
+        "type=secret",
+        "gh_token",
+        "GIT_CONFIG",
+        "CARGO_NET_GIT_FETCH_WITH_CLI",
+        "x-access-token",
         "ARG GH_TOKEN",
         "ENV GH_TOKEN",
         "ARG GITHUB_TOKEN",
         "ENV GITHUB_TOKEN",
+        ".netrc",
+        ".git-credentials",
     ] {
+        assert!(!stage.contains(forbidden), "pvec stage still carries {forbidden}");
+    }
+    for document in [&dockerfile, &readme] {
         assert!(
-            !stage.contains(forbidden),
-            "{forbidden} would put the token in an image layer"
+            !document.contains("--secret id=gh_token"),
+            "a build command still passes a secret"
         );
     }
-    assert!(!stage.contains("\nCOPY .netrc") && !stage.contains(".git-credentials"));
+    assert!(stage.contains("cargo fetch --locked"));
 }
