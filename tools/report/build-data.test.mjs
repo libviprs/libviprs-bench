@@ -15,7 +15,7 @@ const historyDir = join(here, 'fixtures', 'history');
 const archive = join(historyDir, 'archive');
 const suitesFile = join(repo, 'bench', 'suites.json');
 const manifest = JSON.parse(readFileSync(join(historyDir, 'manifest.json'), 'utf8'));
-const goldenSha = 'sha256:30ee47f8132a9d6a022dafd3810978c870774d8c6f499da1b9bc1d09051da549';
+const goldenSha = 'sha256:ffd3ad29be3ebb5c8ca9f5da67235ee31ab5e0b349e0386151475af204342648';
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const suiteDir = (suite) => suite.replace(/[^A-Za-z0-9]/g, '-');

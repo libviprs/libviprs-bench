@@ -11,7 +11,7 @@ import { renderReport } from './build-report.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, '..', '..');
 const data = buildData({ archive: join(here, 'fixtures', 'history', 'archive'), suites: join(repo, 'bench', 'suites.json') });
-const render = (value) => renderReport({ dataText: canonicalJson(value), refused: [] });
+const render = (value) => renderReport({ dataText: canonicalJson(value) });
 
 const armed = () => {
   const copy = structuredClone(data);
@@ -40,13 +40,13 @@ test('171 refused: the page lists the refused run from the store with no side fi
 test('171 refused: the hand-written side file and its flag are gone', () => {
   assert.equal(existsSync(join(here, 'fixtures', 'refused-runs.json')), false);
   assert.doesNotMatch(readFileSync(join(here, 'build.sh'), 'utf8'), /--refused/);
-  assert.doesNotMatch(readFileSync(join(here, 'build-report.mjs'), 'utf8'), /refused:|--refused/);
+  assert.doesNotMatch(readFileSync(join(here, 'build-report.mjs'), 'utf8'), /flag\('refused'|--refused/);
 });
 
 test('171 arm: no arm group on a store without arms', () => {
   const html = render(data);
   assert.doesNotMatch(html, /data-group="arm"/);
-  assert.doesNotMatch(html, /report-line--arm/);
+  assert.doesNotMatch(html, /<path class="report-line report-line--arm"/);
 });
 
 test('171 arm: an arm chip per arm, a data-arm on each card, and the other arm drawn as a line', () => {

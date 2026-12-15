@@ -12,19 +12,17 @@ import { renderReport, buildReport } from './build-report.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, '..', '..');
 const archive = join(here, 'fixtures', 'history', 'archive');
-const refusedFile = join(here, 'fixtures', 'refused-runs.json');
 const goldenFile = join(here, 'golden', 'RENDERS.sha256');
 const label = 'report page over the synthetic store with its refused run';
 
 const data = buildData({ archive, suites: join(repo, 'bench', 'suites.json') });
 const dataText = canonicalJson(data);
-const refused = JSON.parse(readFileSync(refusedFile, 'utf8'));
-const html = renderReport({ dataText, refused });
+const html = renderReport({ dataText });
 const shaOf = (text) => createHash('sha256').update(text, 'utf8').digest('hex');
 
 test('171: two renders of the same data are the same bytes', () => {
-  assert.equal(renderReport({ dataText, refused }), html);
-  assert.equal(renderReport({ dataText: canonicalJson(JSON.parse(dataText)), refused }), html);
+  assert.equal(renderReport({ dataText }), html);
+  assert.equal(renderReport({ dataText: canonicalJson(JSON.parse(dataText)) }), html);
 });
 
 test('171: the golden sha256 of the page over the synthetic store', () => {
@@ -66,7 +64,7 @@ test('171: a single run says there is no trend yet', () => {
   const only = one.suites[0];
   only.runs = only.runs.slice(0, 1);
   for (const b of only.benchmarks) b.points = b.points.slice(0, 1).map((p) => ({ ...p, vsPrevious: null, vsBaselines: {} }));
-  const text = renderReport({ dataText: canonicalJson(one), refused: [] });
+  const text = renderReport({ dataText: canonicalJson(one) });
   assert.equal(text.match(/one run, no trend yet/g).length, only.benchmarks.length);
 });
 
@@ -79,7 +77,7 @@ test('171: the run table lists every run and the refused one with its reason', (
 test('171: build-report.mjs writes index.html and data.json beside it with the same bytes', () => {
   const dir = mkdtempSync(join(tmpdir(), 'g23-'));
   writeFileSync(join(dir, 'in.json'), dataText);
-  buildReport({ data: join(dir, 'in.json'), refused: refusedFile, out: join(dir, 'index.html') });
+  buildReport({ data: join(dir, 'in.json'), out: join(dir, 'index.html') });
   assert.equal(readFileSync(join(dir, 'index.html'), 'utf8'), html);
   assert.equal(readFileSync(join(dir, 'data.json'), 'utf8'), dataText);
 });
