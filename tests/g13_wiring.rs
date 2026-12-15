@@ -495,7 +495,7 @@ fn a_changed_cpu_model_or_protocol_makes_runs_not_comparable() {
 }
 
 #[test]
-fn rules_that_name_no_quiet_pair_read_time_unarmed_even_when_the_file_says_quiet() {
+fn a_named_pair_that_was_not_quiet_reads_time_unarmed() {
     let root = scratch("no-pair");
     let suite = libviprs_bench::storage::archive::suite_dir(&root, "pvec.layout");
     std::fs::create_dir_all(&suite).expect("suite dir");
