@@ -184,7 +184,7 @@ function buildSuite({ rules, runs, suite }) {
     const name = first.metric.slice(first.metric.lastIndexOf('/') + 1);
     const inventoryMetric = known.get(name);
     const fixtureName = fixtureNameOf(first);
-    const metric = { name, direction: inventoryMetric ? inventoryMetric.direction : null, kind: first.kind };
+    const metric = { name, direction: inventoryMetric ? inventoryMetric.direction : null, kind: inventoryMetric ? inventoryMetric.kind : first.kind };
     const spread = rules.spread[name];
     const points = runs.map(({ entry, doc }, index) => {
       const row = rowsOf[index].get(key);
