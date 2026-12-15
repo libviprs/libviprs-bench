@@ -1,34 +1,11 @@
 #!/usr/bin/env node
-/**
- * storage-charts.mjs — a directory tree against a PMTiles archive.
- *
- * The storage family builds a pyramid into each backend and then reads it back
- * twelve ways. It has been measured and archived since #65 and nothing drew it:
- * `render.mjs` reads the engines-family JSON shapes and never the storage
- * document, so 528 measured cells a run had no chart path at all.
- *
- * Every scenario goes through the same comparability contract the libvips
- * comparison uses, so `decode_root` (pmtiles only, a directory tree has no root
- * to decode) and `requests` (a declared count against an observed one) are held
- * out here exactly as they are there.
- *
- * Usage:
- *   node tools/charts/storage-charts.mjs <archive/storage/*.json> [--out-dir DIR]
- */
 
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { renderGroupedBars } from '@spdrman/bencharts';
 import { series, labelFor, betterOf } from './series.mjs';
 import { loadContract, assessComparison, CONTRACT_PATH } from './comparability.mjs';
 
-/**
- * Hang each cell's work count off the cell.
- *
- * The counts live in `invariants`, keyed by library, scale and source, so
- * without this the census has nothing to check and a held-out cell's reason
- * stops being evidence.
- */
 export function attachWorkCounts(document) {
   const counts = new Map();
   for (const inv of document.invariants ?? []) {
@@ -46,24 +23,6 @@ export function attachWorkCounts(document) {
 
 const slug = (s) => String(s).replace(/[^A-Za-z0-9._-]+/g, '-');
 
-/**
- * The half-width of a confidence interval, whatever shape the document carries.
- *
- * `ci95` is `[lo, hi]`, not a scalar. The first version of this file tested it
- * with `Number.isFinite`, which is false for an array, so NO storage chart ever
- * drew a whisker while the chart cheerfully carried a "95% CI" label. The test
- * fixture used a scalar, so the suite agreed with the code and neither agreed
- * with the data.
- *
- * The interval is not symmetric about the median, and a whisker is. I take the
- * longer arm, so the whisker always covers the interval rather than cutting it
- * short, and say so here because a symmetric drawing of an asymmetric interval
- * is a small lie either way and the honest choice is the conservative one.
- *
- * @param {unknown} ci95
- * @param {number} median
- * @returns {number|null}
- */
 export function halfWidth(ci95, median) {
   if (Number.isFinite(ci95)) return /** @type {number} */ (ci95);
   if (!Array.isArray(ci95) || ci95.length !== 2) return null;
@@ -73,7 +32,6 @@ export function halfWidth(ci95, median) {
   return arm > 0 ? arm : null;
 }
 
-/** The median of a list, for collapsing repeated placements of one cell. */
 export function medianOf(values) {
   const v = [...values].sort((a, b) => a - b);
   if (v.length === 0) return null;
@@ -81,17 +39,6 @@ export function medianOf(values) {
   return v.length % 2 ? v[mid] : (v[mid - 1] + v[mid]) / 2;
 }
 
-/**
- * Rows the harness itself does not stand behind.
- *
- * The document flags every one of these and the first version of this renderer
- * read none of them: 210 of 528 rows in the current archive are
- * `confidence: low`, 40 are `timerSaturated` and 44 are `oversubscribed`, and
- * all of them were drawn identically to a high-confidence row. A saturated
- * timer in particular is not a slow measurement, it is a measurement of the
- * clock, and racing it against a row that clears the floor compares two
- * different things.
- */
 export function unfitToRace(cell) {
   const why = [];
   if (cell.timerSaturated) why.push('timer saturated');
@@ -100,10 +47,6 @@ export function unfitToRace(cell) {
   return why;
 }
 
-/**
- * @param {object} document a storage family report
- * @param {{ contract?: object }} [opts]
- */
 export function buildStorageCharts(document, opts = {}) {
   const contract = opts.contract ?? loadContract(CONTRACT_PATH);
   const withWork = attachWorkCounts(document);
@@ -120,8 +63,6 @@ export function buildStorageCharts(document, opts = {}) {
   }
 
   for (const [scenario, members] of [...byScenario].sort((a, b) => a[0].localeCompare(b[0]))) {
-    // The cell id is this family's config: a storage cell is one pyramid shape
-    // at one source, which is what a backend is compared on.
     const assessment = assessComparison(members, contract, { configOf: (c) => c.cell });
     violations.push(...assessment.violations);
     const undeclared = assessment.violations.filter((v) => v.rule === 'every-scenario-is-declared');
@@ -149,14 +90,7 @@ export function buildStorageCharts(document, opts = {}) {
         held.push({ scenario, metric, status: 'single-backend', reasons: [`only ${backends.join(', ')} reports it`] });
         continue;
       }
-      // Every backend gets a slot in every cell it could have run, so one that
-      // did not run reads as absent rather than vanishing from the chart.
       const groups = [...new Set(metricCells.map((c) => c.cell))].sort();
-      // A Map keyed on cell and backend KEEPS THE LAST ROW AND DROPS THE REST.
-      // The control cell is deliberately measured six times per sweep to show
-      // drift, so that collapsed 22 rows to 12 and charted one arbitrary sixth
-      // of the evidence. Its six placements span 10.67x to 16.89x on open.p50,
-      // and which one you saw depended on iteration order.
       const placements = new Map();
       for (const c of metricCells) {
         const key = `${c.cell}\u0000${c.backend}`;
@@ -180,8 +114,6 @@ export function buildStorageCharts(document, opts = {}) {
           }
           const value = medianOf(fit.map((h) => h.median));
           const row = { group, series: backend, value };
-          // One placement gets its own interval; several get the spread across
-          // them, which is the wider and more honest number.
           const arm = fit.length === 1
             ? halfWidth(fit[0].ci95, fit[0].median)
             : (Math.max(...fit.map((h) => h.median)) - Math.min(...fit.map((h) => h.median))) / 2;
@@ -209,13 +141,29 @@ export function buildStorageCharts(document, opts = {}) {
   return { charts, held, violations };
 }
 
+export function chartsFromArchive(suiteDir, opts = {}) {
+  const indexPath = join(suiteDir, 'index.json');
+  const rows = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, 'utf8')) : [];
+  const newest = rows
+    .filter((r) => typeof r.file === 'string' && typeof r.startedAt === 'string')
+    .sort((a, b) => (a.startedAt < b.startedAt ? 1 : a.startedAt > b.startedAt ? -1 : 0))[0];
+  if (!newest) throw new Error(`${suiteDir}: the index lists no document to draw`);
+  const document = JSON.parse(readFileSync(join(suiteDir, newest.file), 'utf8'));
+  return { ...buildStorageCharts(document, opts), file: newest.file };
+}
+
 if (process.argv[1] && import.meta.url === `file://${process.argv[1]}`) {
+  const archiveArg = process.argv.find((a) => a.startsWith('--archive='));
+  const archiveDir = archiveArg ? archiveArg.split('=').slice(1).join('=') : null;
   const files = process.argv.slice(2).filter((a) => !a.startsWith('-'));
   const outArg = process.argv.find((a) => a.startsWith('--out-dir='));
   const outDir = outArg ? outArg.split('=').slice(1).join('=') : 'report/storage';
   let failed = 0;
-  for (const file of files) {
-    const { charts, held, violations } = buildStorageCharts(JSON.parse(readFileSync(file, 'utf8')));
+  const sources = archiveDir
+    ? [{ name: join(archiveDir, 'index.json'), build: () => chartsFromArchive(archiveDir) }]
+    : files.map((file) => ({ name: file, build: () => buildStorageCharts(JSON.parse(readFileSync(file, 'utf8'))) }));
+  for (const { name: file, build } of sources) {
+    const { charts, held, violations } = build();
     mkdirSync(outDir, { recursive: true });
     for (const { filename, svg } of charts) writeFileSync(join(outDir, filename), svg);
     console.log(`${file}: ${charts.length} charts written to ${outDir}`);

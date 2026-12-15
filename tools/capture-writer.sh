@@ -5,7 +5,7 @@
 #   tools/capture-writer.sh --core-rev <sha|tag> [--bench-rev <sha>] [--profile full|xl|ci]
 #                           [--core-repo <url|path>] [--bench-repo <url|path>]
 #                           [--out <dir>] [--name <tag>] [--settle-below <load>] [--keep]
-#                           [--unlocked] [--rustflags <flags>]
+#                           [--unlocked] [--rustflags <flags>] [--plan]
 #
 # One invocation measures ONE core revision, because a document carries exactly
 # one `provenance.library.commit` and the comparison the issue asks for is
@@ -51,9 +51,6 @@ set -euo pipefail
 NAS=${NAS:-devshell@192.168.0.100}
 SSH=(ssh -o BatchMode=yes -o LogLevel=ERROR "$NAS")
 WORK=/work/nas-work
-# ~/.docker on this host is a symlink into a tree that is not there, and a plain
-# `docker build` dies on it with "mkdir /home/devshell/.docker: file exists". A
-# config directory of our own, in /tmp, is what every docker call here uses.
 DOCKER="docker --config /tmp/dcbench"
 CORE_REPO=https://github.com/libviprs/libviprs.git
 BENCH_REPO=https://github.com/libviprs/libviprs-bench.git
@@ -67,6 +64,7 @@ SETTLE_BUDGET_S=3600
 LOCKED=--locked
 RUSTFLAGS_FOR_BUILD=
 KEEP=false
+PLAN=false
 
 while [ $# -gt 0 ]; do
   case $1 in
@@ -82,6 +80,7 @@ while [ $# -gt 0 ]; do
     --rustflags)    RUSTFLAGS_FOR_BUILD=$2; shift 2 ;;
     --settle-budget) SETTLE_BUDGET_S=$2; shift 2 ;;
     --keep)         KEEP=true; shift ;;
+    --plan)         PLAN=true; shift ;;
     -h|--help)      sed -n '2,/^set -euo pipefail$/p' "$0" | sed '$d'; exit 0 ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
@@ -93,13 +92,8 @@ say() { printf '\n== %s\n' "$*"; }
 IMAGE=viprs-writer:$NAME
 BUILDER=viprs-writer-build-$NAME
 
-# Every remote command is ONE docker invocation, with no host shell around it.
-# `mars` sends whatever it is given, so the discipline is in what is given, and
-# `tools/capture-writer.test.mjs` walks this file and holds it: anything chained
-# after a docker command with `;`, `|` or `&&` would run on the machine itself.
 mars() { "${SSH[@]}" "$@"; }
-# A throw-away alpine container, with --platform spelled out.
-util() { # util <host:container mounts...> -- <command...>
+util() {
   local mounts=""
   while [ "$1" != "--" ]; do mounts="$mounts -v $1"; shift; done; shift
   mars "$DOCKER run --rm --platform linux/amd64$mounts alpine:3.20 $*"
@@ -111,20 +105,15 @@ cleanup() {
   mars "$DOCKER rm -f $BUILDER" >/dev/null 2>&1 || true
   mars "$DOCKER rmi -f $IMAGE" >/dev/null 2>&1 || true
   util "$WORK:/ws" -- sh -c "'rm -rf /ws/$NAME'" >/dev/null 2>&1 || true
-  # Report what is left rather than asserting the machine is clean. The counting
-  # is local plumbing on docker's own output.
   printf 'images matching this run: %s\n' \
     "$(mars "$DOCKER images --format '{{.Repository}}:{{.Tag}}'" 2>/dev/null | grep -c "$NAME" || true)"
   printf 'scratch trees matching this run: %s\n' \
     "$(util "$WORK:/ws" -- ls /ws 2>/dev/null | grep -c "^$NAME\$" || true)"
   exit $code
 }
-$KEEP || trap cleanup EXIT
+$KEEP || $PLAN || trap cleanup EXIT
 
-# Fetch one revision of one repository into <dest>, with .git, at depth 1. A
-# local path is fetched with any-sha enabled on the sending side (a path has no
-# host policy to satisfy); a URL is fetched as it is.
-fetch_rev() { # fetch_rev <repo> <rev> <dest> <remote-url-to-record>
+fetch_rev() {
   mkdir -p "$3"
   git -C "$3" init -q
   if [ -d "$1" ]; then
@@ -137,8 +126,6 @@ fetch_rev() { # fetch_rev <repo> <rev> <dest> <remote-url-to-record>
 }
 
 say "staging clean checkouts"
-# Under /tmp, and never removed by this script: it holds only clones, the OS
-# clears it, and a delete outside the scratch tree is not this script's to make.
 STAGE=$(mktemp -d /tmp/writer-capture.XXXXXX)
 fetch_rev "$CORE_REPO" "$CORE_REV" "$STAGE/libviprs" https://github.com/libviprs/libviprs.git
 fetch_rev "$BENCH_REPO" "$BENCH_REV" "$STAGE/libviprs-bench" https://github.com/libviprs/libviprs-bench.git
@@ -147,6 +134,19 @@ BENCH_SHA=$(git -C "$STAGE/libviprs-bench" rev-parse HEAD)
 CORE_VER=$(sed -n 's/^version = "\(.*\)"/\1/p' "$STAGE/libviprs/Cargo.toml" | head -1)
 echo "core  $CORE_SHA (libviprs $CORE_VER)"
 echo "bench $BENCH_SHA"
+
+if $PLAN; then
+  say "plan: the image build, nothing is pushed or built"
+  for tree in libviprs libviprs-bench; do
+    [ -d "$STAGE/$tree/.git" ] || { echo "$tree has no .git, so the image could not read its commit" >&2; exit 4; }
+  done
+  echo "libviprs $CORE_SHA .git present"
+  echo "libviprs-bench $BENCH_SHA .git present"
+  echo "context: libviprs/ and libviprs-bench/ side by side under $STAGE"
+  echo "docker build --platform linux/amd64 -f libviprs-bench/Dockerfile --target writer --build-arg CARGO_LOCKED=$LOCKED --build-arg BENCH_RUSTFLAGS=$RUSTFLAGS_FOR_BUILD -t $IMAGE ."
+  echo "in the image: cargo fetch $LOCKED, then git -C /src/libviprs rev-parse HEAD and git -C /src/libviprs-bench rev-parse HEAD"
+  exit 0
+fi
 
 say "pushing to $NAS:$WORK/$NAME"
 util "$WORK:/ws" -- sh -c "'mkdir -p /ws/$NAME/src /ws/$NAME/out /ws/$NAME/scratch'"
@@ -176,9 +176,6 @@ mars "$DOCKER run --rm --name $BUILDER --platform linux/amd64 \
 DAEMON_ARCH=$(mars "$DOCKER info --format '{{.Architecture}}'" | tr -d '[:space:]')
 CORES=$(util -- nproc | tr -d '[:space:]')
 
-# Settle: two consecutive readings under the threshold, or refuse. A sweep that
-# starts on a busy box is a measurement of the neighbours, and on a shared host
-# the honest answer to "it never went quiet" is to say so and not measure.
 say "settling (load below $SETTLE_BELOW on $CORES threads, budget ${SETTLE_BUDGET_S}s)"
 waited=0; calm=0
 while :; do

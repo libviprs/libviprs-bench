@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildStorageCharts, attachWorkCounts, halfWidth, medianOf, unfitToRace } from './storage-charts.mjs';
@@ -255,4 +256,49 @@ test('generate_scan is charted, and its note says the tile bytes differ (libvipr
   const decl = contract.scenarios.generate_scan;
   assert.equal(decl.status, 'comparable');
   assert.match([].concat(decl.note).join(' '), /codec/);
+});
+
+const storeOf = (docs) => {
+  const dir = mkdtempSync(join(tmpdir(), 'g17-store-'));
+  const index = [];
+  for (const { file, startedAt, document, listed } of docs) {
+    writeFileSync(join(dir, file), JSON.stringify(document));
+    if (listed) index.push({ runId: file.replace(/\.json$/, ''), startedAt, file });
+  }
+  writeFileSync(join(dir, 'index.json'), JSON.stringify(index));
+  return dir;
+};
+
+const pair = (directory, pmtiles) => doc([cell({ median: directory }), cell({ backend: 'pmtiles', median: pmtiles })]);
+
+test('the charts are drawn from the newest document the index lists', async () => {
+  const { chartsFromArchive } = await import('./storage-charts.mjs');
+  assert.equal(typeof chartsFromArchive, 'function', 'storage-charts.mjs exports chartsFromArchive');
+  const older = pair(10, 7);
+  const newer = pair(20, 14);
+  const dir = storeOf([
+    { file: 'a.json', startedAt: '2026-10-01T00:00:00Z', document: older, listed: true },
+    { file: 'b.json', startedAt: '2026-10-02T00:00:00Z', document: newer, listed: true },
+    { file: 'c.json', startedAt: '2026-10-03T00:00:00Z', document: pair(99, 98), listed: false },
+  ]);
+  const drawn = chartsFromArchive(dir, { contract });
+  rmSync(dir, { recursive: true });
+  assert.deepEqual(drawn.charts, buildStorageCharts(newer, { contract }).charts);
+});
+
+test('an empty store is an error naming the directory, not an empty chart set', async () => {
+  const { chartsFromArchive } = await import('./storage-charts.mjs');
+  assert.equal(typeof chartsFromArchive, 'function');
+  const dir = storeOf([]);
+  assert.throws(() => chartsFromArchive(dir, { contract }), (e) => e.message.includes(dir));
+  rmSync(dir, { recursive: true });
+});
+
+test('the committed store draws the same charts twice, byte for byte', async () => {
+  const { chartsFromArchive } = await import('./storage-charts.mjs');
+  assert.equal(typeof chartsFromArchive, 'function');
+  const a = chartsFromArchive(join(repo, 'archive', 'storage'), { contract }).charts;
+  const b = chartsFromArchive(join(repo, 'archive', 'storage'), { contract }).charts;
+  assert.ok(a.length > 0);
+  assert.deepEqual(a, b);
 });

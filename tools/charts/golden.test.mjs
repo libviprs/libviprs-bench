@@ -24,6 +24,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 
 import {
   renderAll,
@@ -239,4 +240,15 @@ test('render.mjs main() renders the well-shaped golden without tripping the gate
   assert.equal(res.status, 0, 'the valid golden exits 0');
   assert.match(res.stdout, /chart\(s\) written/, 'charts are written');
   assert.ok(existsSync(join(dir, 'chart_tracked_memory.svg')), 'the sixth grouped-bar chart is written');
+});
+
+const STORE_CHARTS_SHA256 = 'd50cbb69c09c73f5020502a89483ed907dc9fc17cc3db600af3fe03f47746c88';
+
+test('the charts regenerated from the committed store hash to the pinned sha', async () => {
+  const { chartsFromArchive } = await import('./storage-charts.mjs');
+  assert.equal(typeof chartsFromArchive, 'function', 'storage-charts.mjs exports chartsFromArchive');
+  const { charts } = chartsFromArchive(join(HERE, '..', '..', 'archive', 'storage'));
+  const hash = createHash('sha256');
+  for (const { filename, svg } of charts) hash.update(`${filename}\n${svg}\n`);
+  assert.equal(hash.digest('hex'), STORE_CHARTS_SHA256);
 });
