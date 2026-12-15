@@ -69,6 +69,10 @@ function project(spec, cell) {
     const found = kept[field] === undefined && typeof cell[rule.from] === 'string' ? new RegExp(rule.pattern).exec(cell[rule.from]) : null;
     if (found) kept[field] = found[1];
   }
+  for (const [field, values] of Object.entries(spec.absent ?? {})) if (values.includes(String(kept[field]))) delete kept[field];
+  for (const field of spec.numeric ?? []) {
+    if (typeof kept[field] === 'string' && kept[field].trim() !== '' && Number.isFinite(Number(kept[field]))) kept[field] = Number(kept[field]);
+  }
   return kept;
 }
 

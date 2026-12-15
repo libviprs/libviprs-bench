@@ -86,6 +86,17 @@
           "mix",
           "spill_budget"
         ],
+        "numeric": [
+          "scale",
+          "capacity",
+          "mix",
+          "spill_budget"
+        ],
+        "absent": {
+          "spill_budget": [
+            "none"
+          ]
+        },
         "derive": {
           "mix": {
             "from": "key",
