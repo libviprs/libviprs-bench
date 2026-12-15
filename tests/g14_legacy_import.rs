@@ -136,7 +136,7 @@ fn an_e14b_step_run_has_ninety_source_rows_and_every_metric_cell() {
 #[test]
 fn every_document_names_its_file_its_commit_and_its_era() {
     let docs = imported("trace");
-    assert_eq!(docs.len(), 38);
+    assert_eq!(docs.len(), 43);
     for (file, doc) in &docs {
         assert_eq!(doc["legacy"], true, "{file}");
         let source = &doc["source"];
@@ -171,7 +171,7 @@ fn every_document_names_its_file_its_commit_and_its_era() {
 #[test]
 fn no_imported_run_is_marked_quiet_or_carries_a_load_it_never_had() {
     let docs = imported("quiet");
-    assert_eq!(docs.len(), 38);
+    assert_eq!(docs.len(), 43);
     for (file, doc) in &docs {
         assert!(doc.get("quiet").is_none(), "{file}");
         assert!(doc["load"].is_null(), "{file}");
@@ -275,7 +275,7 @@ fn the_import_is_deterministic_and_archiving_it_twice_changes_no_byte() {
     assert!(import(&manifest, &second).status.success());
     let one = documents(&first);
     assert_eq!(one, documents(&second));
-    assert_eq!(one.len(), 38);
+    assert_eq!(one.len(), 43);
 
     let root = scratch("twice-archive");
     for file in one.keys() {
@@ -302,7 +302,7 @@ fn the_import_is_deterministic_and_archiving_it_twice_changes_no_byte() {
         .keys()
         .filter(|k| k.contains('/') && !k.ends_with("/index.json"))
         .count();
-    assert_eq!(archived, 38);
+    assert_eq!(archived, 43);
     assert!(before.contains_key("index.json"));
     assert!(before.keys().any(|k| k.starts_with("pvec-layout/")));
 }
@@ -393,56 +393,70 @@ fn a_baseline_row_keeps_its_numbers_its_kinds_and_its_blanks() {
 }
 
 #[test]
-fn the_progressive_csvs_name_no_host_so_they_are_refused_with_what_admit_returns() {
+fn the_progressive_csvs_are_imported_by_host_and_the_copy_is_recorded_once() {
     let docs = imported("progressive");
-    let hostless_sources = [
-        "docs/bench/progressive.csv",
-        "docs/bench/p8/progressive.csv",
-        "docs/bench/e14/aa/linux-aarch64/progressive.rows.csv",
-        "docs/bench/e14/aa/linux-aarch64/run2/progressive.rows.csv",
-        "docs/bench/e14/baseline/linux-aarch64/progressive.rows.csv",
-    ];
-    for path in hostless_sources {
-        assert!(find(&docs, path).is_empty(), "{path} is not imported");
+    for (path, role, disturbed, expected) in [
+        ("docs/bench/e14/aa/linux-aarch64/progressive.rows.csv", "aa-1", false, 6413),
+        ("docs/bench/e14/aa/linux-aarch64/run2/progressive.rows.csv", "aa-2", false, 6413),
+        ("docs/bench/e14/baseline/linux-aarch64/progressive.rows.csv", "history", false, 6413),
+    ] {
+        let found = find(&docs, path);
+        assert_eq!(found.len(), 1, "{path}");
+        let doc = found[0];
+        assert_eq!(data_rows(doc), expected, "{path}");
+        assert_eq!(doc["source"]["rows"], expected, "{path}");
+        assert_eq!(counted(doc), expected, "{path}");
+        assert_eq!(doc["provenance"]["hostName"], "MERCURY", "{path}");
+        assert_eq!(doc["provenance"]["arch"], "aarch64", "{path}");
+        assert_eq!(doc["role"], role, "{path}");
+        assert_eq!(doc["disturbed"], disturbed, "{path}");
+        assert_eq!(doc["suite"], "pvec.progressive", "{path}");
+        assert_eq!(codes(doc), Vec::<&str>::new(), "{path}");
     }
-    let mut hostless = docs.values().next().expect("a document").clone();
-    hostless["provenance"]["hostName"] = json!(null);
-    for row in hostless["rows"].as_array_mut().expect("rows") {
-        row.as_object_mut().expect("row").remove("host");
-    }
-    let mut expected: Vec<&str> = codes(&hostless);
-    expected.sort_unstable();
-    expected.dedup();
-    assert_eq!(expected, vec!["bench-run-field", "row-host"]);
+    let baseline = find(&docs, "docs/bench/e14/baseline/linux-aarch64/progressive.rows.csv")[0];
+    assert!(baseline["source"]["why"].as_str().is_some_and(|w| w.contains("load of that turn was not recorded")));
+    assert!(baseline["source"]["hostFrom"].as_str().is_some_and(|w| w.contains("BASELINE.md")));
 
+    let p8 = find(&docs, "docs/bench/p8/progressive.csv");
+    assert_eq!(p8.len(), 2);
+    let mut total = 0;
+    for doc in &p8 {
+        let arch = doc["provenance"]["arch"].as_str().expect("arch");
+        let host = doc["provenance"]["hostName"].as_str().expect("host");
+        assert_eq!((arch, host), match arch {
+            "x86_64" => ("x86_64", "MARS"),
+            _ => ("aarch64", "MERCURY"),
+        });
+        assert_eq!(doc["role"], "history");
+        assert_eq!(doc["disturbed"], true);
+        assert!(doc["source"]["why"].as_str().is_some_and(|w| w.contains("shared")));
+        assert!(doc["source"]["hostFrom"].as_str().is_some_and(|w| w.contains("PROGRESSIVE.md")));
+        assert_eq!(counted(doc), doc["source"]["rows"].as_u64().expect("rows") as usize);
+        assert!(doc["rows"].as_array().expect("rows").iter().all(|r| r["host"] == host));
+        assert_eq!(codes(doc), Vec::<&str>::new());
+        total += doc["source"]["rows"].as_u64().expect("rows") as usize;
+    }
+    assert_eq!(total, data_rows(p8[0]));
+    assert_eq!(total, 1674);
+
+    assert!(find(&docs, "docs/bench/progressive.csv").is_empty(), "the copy is not imported twice");
     let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("archive/pvec-progressive/refused.json");
     let refused: Value =
         serde_json::from_str(&std::fs::read_to_string(&path).expect("refused.json")).expect("json");
     assert_eq!(refused["suite"], "pvec.progressive");
     let entries = refused["refused"].as_array().expect("refused");
-    assert_eq!(entries.len(), hostless_sources.len());
-    for entry in entries {
-        let source = &entry["source"];
-        let path = source["path"].as_str().expect("path");
-        assert!(hostless_sources.contains(&path));
-        assert_eq!(source["repo"], "libviprs/pvec");
-        let commit = source["commit"].as_str().expect("commit");
-        assert!(commit.len() == 40 && commit.bytes().all(|b| b.is_ascii_hexdigit()));
-        let lines = std::fs::read_to_string(legacy_root().join("pvec").join(path))
-            .expect("source file")
-            .lines()
-            .count();
-        assert_eq!(source["rows"], lines - 1);
-        assert!(entry["reason"].as_str().is_some_and(|r| r.contains("host")));
-        let listed: Vec<&str> = entry["codes"]
-            .as_array()
-            .expect("codes")
-            .iter()
-            .map(|c| c.as_str().expect("code"))
-            .collect();
-        assert_eq!(listed, expected, "{path}");
-    }
-    assert!(!path.with_file_name("index.json").exists(), "nothing was admitted for it");
+    assert_eq!(entries.len(), 1);
+    let entry = &entries[0];
+    assert_eq!(entry["class"], "duplicate");
+    assert_eq!(entry["source"]["path"], "docs/bench/progressive.csv");
+    assert_eq!(entry["duplicateOf"], "docs/bench/p8/progressive.csv");
+    assert!(entry["reason"].as_str().is_some_and(|r| r.contains("byte-identical") && !r.contains("no host")));
+    let pvec = legacy_root().join("pvec/docs/bench");
+    assert_eq!(
+        std::fs::read(pvec.join("progressive.csv")).expect("copy"),
+        std::fs::read(pvec.join("p8/progressive.csv")).expect("original")
+    );
+    assert_eq!(entry["source"]["rows"], 1674);
 }
 
 fn md_manifest() -> PathBuf {
@@ -479,17 +493,29 @@ fn counted(doc: &Value) -> usize {
         .sum()
 }
 
+const PVEC_MD: &str = "libviprs-pvec-benchmarks-md";
+const PMTILES_MD: &str = "libviprs-pmtiles-benchmarks-md";
+
+fn md_source_lines(path: &str) -> Vec<String> {
+    std::fs::read_to_string(legacy_root().join("libviprs").join(path))
+        .expect("md source")
+        .lines()
+        .map(str::to_string)
+        .collect()
+}
+
 #[test]
-fn the_pvec_table_with_a_host_in_its_heading_is_one_mercury_document() {
+fn the_one_mercury_table_that_is_not_a_transcript_is_one_document() {
     let (_, docs) = md_import("md-pvec");
     let doc = md_run(&docs, "libviprs-pvec-benchmarks-md-mercury");
     assert_eq!(doc["provenance"]["hostName"], "MERCURY");
     assert_eq!(doc["provenance"]["arch"], "aarch64");
     assert_eq!(doc["legacy"], true);
+    assert_eq!(doc["suite"], "libviprs.pvec-convert");
     assert_eq!(doc["source"]["path"], "docs/pvec-benchmarks.md");
     assert_eq!(doc["source"]["commit"], "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e");
-    assert_eq!(doc["source"]["rows"], 42);
-    assert_eq!(counted(doc), 190);
+    assert_eq!(doc["source"]["rows"], 16);
+    assert_eq!(counted(doc), 32);
     assert_eq!(codes(doc), Vec::<&str>::new());
     assert!(doc["rows"].as_array().expect("rows").iter().all(|r| r["host"] == "MERCURY"));
     let lines: std::collections::BTreeSet<u64> = doc["rows"]
@@ -498,7 +524,7 @@ fn the_pvec_table_with_a_host_in_its_heading_is_one_mercury_document() {
         .iter()
         .map(|r| r["cell"]["tableLine"].as_u64().expect("tableLine"))
         .collect();
-    assert_eq!(lines.into_iter().collect::<Vec<_>>(), vec![349, 360, 385, 399, 416]);
+    assert_eq!(lines.into_iter().collect::<Vec<_>>(), vec![360]);
     assert!(
         !docs.keys().any(|f| f.contains("-mars") || f.contains("-nas")),
         "the x86_64 tables name MARS only in prose, never in a heading"
@@ -506,60 +532,160 @@ fn the_pvec_table_with_a_host_in_its_heading_is_one_mercury_document() {
 }
 
 #[test]
-fn a_table_row_keeps_its_number_its_kind_and_its_blank() {
+fn a_table_row_keeps_its_number_its_kind_and_its_unit() {
     let (_, docs) = md_import("md-values");
     let doc = md_run(&docs, "libviprs-pvec-benchmarks-md-mercury");
     let rows = doc["rows"].as_array().expect("rows");
-    let find = |metric: &str, cell: &str| {
+    let find = |metric: &str, depth: &str| {
         rows.iter()
-            .find(|r| r["metric"] == metric && r["cell"]["cell"] == cell && r["cell"]["tableLine"] == 349)
-            .unwrap_or_else(|| panic!("no {metric} for {cell}"))
+            .find(|r| r["metric"] == metric && r["cell"]["depth"] == depth)
+            .unwrap_or_else(|| panic!("no {metric} for depth {depth}"))
     };
-    let speed = find("entities_per_s_median", "large_industrial");
-    assert_eq!(speed["value"], 754139);
-    assert_eq!((speed["kind"].as_str(), speed["unit"].as_str()), (Some("time"), Some("per_s")));
-    let rss = find("peak_rss", "simple");
-    assert_eq!(rss["value"], 12632064);
-    assert_eq!(rss["kind"], "peak");
-    let share = rows
-        .iter()
-        .find(|r| r["metric"] == "tier_0_share_of_bytes" && r["cell"]["cell"] == "block_heavy")
-        .expect("share row");
-    assert_eq!((share["value"].as_f64(), share["unit"].as_str()), (Some(44.8), Some("percent")));
-    let negative = rows
-        .iter()
-        .find(|r| r["metric"] == "unattributed" && r["cell"]["mix"] == "50%" && r["cell"]["cell"] == "block_heavy")
-        .expect("unattributed row");
-    assert_eq!(negative["value"].as_f64(), Some(-0.106));
-    let pass = rows
-        .iter()
-        .find(|r| r["metric"] == "visibility" && r["cell"]["cell"] == "large_industrial" && r["cell"]["mix"] == "0%")
-        .expect("visibility row");
-    assert_eq!((pass["kind"].as_str(), pass["unit"].as_str()), (Some("time"), Some("ns")));
+    let cost = find("ns_per_instance", "1");
+    assert_eq!(cost["value"], 1398.7);
+    assert_eq!((cost["kind"].as_str(), cost["unit"].as_str()), (Some("time"), Some("ns")));
+    assert_eq!(find("instances", "3")["value"], 65541);
+    assert_eq!(find("instances", "3")["kind"], "count");
 }
 
 #[test]
-fn the_pmtiles_sink_table_is_one_mercury_document_and_keeps_not_reported_as_not_taken() {
+fn the_pmtiles_sink_table_is_refused_until_the_new_arm64_turn_is_archived() {
     let (_, docs) = md_import("md-pmtiles");
-    let doc = md_run(&docs, "libviprs-pmtiles-benchmarks-md-mercury");
-    assert_eq!(doc["provenance"]["hostName"], "MERCURY");
-    assert_eq!(doc["source"]["path"], "docs/pmtiles-benchmarks.md");
-    assert_eq!(doc["source"]["rows"], 4);
-    assert_eq!(counted(doc), 20);
-    let missing: Vec<&str> = doc["notTaken"]
+    assert!(!docs.keys().any(|f| f.ends_with("-mercury.json")), "no document for the pmtiles tables");
+    let refused = md_refused(&docs, PMTILES_MD);
+    let sink = refused["refused"]
         .as_array()
-        .expect("notTaken")
+        .expect("refused")
         .iter()
-        .map(|n| n["cell"]["backend"].as_str().expect("backend"))
-        .collect();
-    assert_eq!(missing, vec!["gdal-cog", "libvips-zip"]);
-    assert_eq!(codes(doc), Vec::<&str>::new());
-    assert!(!docs.keys().any(|f| f.contains("-mars") || f.contains("-nas")));
+        .find(|e| e["source"]["line"] == 894)
+        .expect("the #1849 sink table is listed");
+    assert_eq!(sink["class"], "refused-by-runner");
+    assert_eq!(sink["source"]["rows"], 4);
+    let reason = sink["reason"].as_str().expect("reason");
+    for part in ["#1849", "line 901", "428eaab5", "8d1c4e45", "2.3 to 2.6", "#175 (G3.6)"] {
+        assert!(reason.contains(part), "{part}");
+    }
+    assert_eq!(sink["codes"], json!([]));
+
+    let mut stack = vec![Path::new(env!("CARGO_MANIFEST_DIR")).join("archive")];
+    while let Some(dir) = stack.pop() {
+        for entry in std::fs::read_dir(&dir).expect("archive directory") {
+            let path = entry.expect("entry").path();
+            if path.is_dir() {
+                stack.push(path);
+                continue;
+            }
+            let text = std::fs::read_to_string(&path).expect("archive file");
+            let doc: Value = serde_json::from_str(&text).expect("archive json");
+            assert_ne!(doc["source"]["path"], "docs/pmtiles-benchmarks.md", "{}", path.display());
+        }
+    }
 }
 
 #[test]
-fn every_table_with_no_host_in_its_section_is_refused_with_what_admit_returns() {
-    let (_, docs) = md_import("md-refused");
+fn the_four_mercury_tables_that_repeat_the_baseline_json_are_refused_as_a_transcript() {
+    let (_, docs) = md_import("md-transcript");
+    let refused = md_refused(&docs, PVEC_MD);
+    let entries = refused["refused"].as_array().expect("refused");
+    for line in [349, 385, 399, 416] {
+        let entry = entries
+            .iter()
+            .find(|e| e["source"]["line"] == line)
+            .unwrap_or_else(|| panic!("line {line} is listed"));
+        assert_eq!(entry["class"], "transcript", "{line}");
+        assert_eq!(entry["codes"], json!([]), "{line}");
+        let reason = entry["reason"].as_str().expect("reason");
+        for part in [
+            "aarch64-linux-mercury",
+            "tests/fixtures/pvec_bench_baseline.json",
+            "line 338",
+            "archive/libviprs-pvec-convert",
+            "min, max and the unstable flag",
+        ] {
+            assert!(reason.contains(part), "{line}: {part}");
+        }
+    }
+    assert!(!entries.iter().any(|e| e["source"]["line"] == 360), "the block recursion sweep is imported");
+    let baseline = baseline_rows("aarch64-linux-mercury");
+    assert!(baseline.iter().any(|(key, _)| key.starts_with("provider/simple")));
+}
+
+#[test]
+fn every_suite_the_import_names_is_in_the_inventory() {
+    let inventory: Value = serde_json::from_str(
+        &std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("bench/suites.json"))
+            .expect("inventory"),
+    )
+    .expect("inventory json");
+    let ids: Vec<&str> = inventory["suites"]
+        .as_array()
+        .expect("suites")
+        .iter()
+        .map(|s| s["id"].as_str().expect("id"))
+        .collect();
+    let (_, md) = md_import("md-suites");
+    for (file, doc) in imported("suites").iter().chain(md.iter()) {
+        let suite = doc["suite"].as_str().expect("suite");
+        assert!(ids.contains(&suite), "{file} names {suite}, which bench/suites.json does not");
+    }
+}
+
+#[test]
+fn a_refusal_gives_the_reason_its_own_file_supports() {
+    let (_, docs) = md_import("md-reasons");
+    let host_names = ["MARS", "MERCURY", "NAS"];
+    let names_a_host = |text: &str| {
+        text.split(|c: char| !c.is_ascii_alphanumeric())
+            .any(|word| host_names.contains(&word.to_uppercase().as_str()))
+    };
+    for (id, path, total) in [(PVEC_MD, "docs/pvec-benchmarks.md", 19), (PMTILES_MD, "docs/pmtiles-benchmarks.md", 19)] {
+        let lines = md_source_lines(path);
+        let refused = md_refused(&docs, id);
+        let entries = refused["refused"].as_array().expect("refused");
+        assert_eq!(entries.len(), total, "{id}");
+        for entry in entries {
+            let table = entry["source"]["line"].as_u64().expect("line") as usize;
+            let reason = entry["reason"].as_str().expect("reason");
+            let class = entry["class"].as_str().expect("class");
+            let evidence = entry["evidenceLine"].as_u64().expect("evidenceLine") as usize;
+            assert!(reason.contains(&format!("line {evidence}")), "{id} {table}: {reason}");
+            let cited = &lines[evidence - 1];
+            if class == "host-in-prose" {
+                let host = host_names
+                    .iter()
+                    .find(|h| cited.to_uppercase().split(|c: char| !c.is_ascii_alphanumeric()).any(|w| w == **h))
+                    .unwrap_or_else(|| panic!("{id} {table}: line {evidence} names no host"));
+                assert!(reason.contains(host) || reason.to_lowercase().contains(&host.to_lowercase()), "{id} {table}");
+                assert!(reason.contains("headings only"), "{id} {table}");
+            }
+            if class == "cpu-only" {
+                assert!(cited.contains("CPU"), "{id} {table}");
+                assert!(!names_a_host(cited), "{id} {table}");
+            }
+            if class == "host-not-recorded" {
+                assert!(cited.contains("before the harness recorded a host"), "{id} {table}");
+            }
+            if reason.contains("cannot say which machine") {
+                let heading = (0..table).rev().find(|i| lines[*i].starts_with('#')).expect("a heading");
+                let prose = lines[heading..table].join("\n");
+                assert!(!names_a_host(&prose), "{id} {table}: its section names a host in prose");
+            }
+            let hostless = ["host-in-prose", "cpu-only", "host-not-recorded"].contains(&class);
+            let expected: Vec<&str> = if hostless { vec!["bench-run-field", "row-host"] } else { Vec::new() };
+            let listed: Vec<&str> = entry["codes"]
+                .as_array()
+                .expect("codes")
+                .iter()
+                .map(|c| c.as_str().expect("code"))
+                .collect();
+            assert_eq!(listed, expected, "{id} {table}");
+        }
+    }
+}
+
+#[test]
+fn the_admit_codes_a_hostless_table_gets_are_the_ones_the_refusals_carry() {
+    let (_, docs) = md_import("md-codes");
     let mut hostless = md_run(&docs, "libviprs-pvec-benchmarks-md-mercury").clone();
     hostless["provenance"]["hostName"] = json!(null);
     for row in hostless["rows"].as_array_mut().expect("rows") {
@@ -569,48 +695,12 @@ fn every_table_with_no_host_in_its_section_is_refused_with_what_admit_returns() 
     expected.sort_unstable();
     expected.dedup();
     assert_eq!(expected, vec!["bench-run-field", "row-host"]);
-
-    for (id, total, hosted) in [
-        ("libviprs-pvec-benchmarks-md", 20, 5),
-        ("libviprs-pmtiles-benchmarks-md", 19, 1),
-    ] {
-        let refused = md_refused(&docs, id);
-        let entries = refused["refused"].as_array().expect("refused");
-        assert_eq!(entries.len(), total - hosted, "{id}");
-        for entry in entries {
-            assert_eq!(entry["source"]["repo"], "libviprs/libviprs");
-            assert_eq!(entry["source"]["commit"], "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e");
-            assert!(entry["source"]["line"].as_u64().is_some());
-            assert!(entry["source"]["rows"].as_u64().is_some());
-            assert!(entry["reason"].as_str().is_some_and(|r| r.contains("host")));
-            let listed: Vec<&str> = entry["codes"]
-                .as_array()
-                .expect("codes")
-                .iter()
-                .map(|c| c.as_str().expect("code"))
-                .collect();
-            assert_eq!(listed, expected, "{id}");
-        }
-    }
-    let lines: Vec<u64> = md_refused(&docs, "libviprs-pvec-benchmarks-md")["refused"]
-        .as_array()
-        .expect("refused")
-        .iter()
-        .map(|e| e["source"]["line"].as_u64().expect("line"))
-        .collect();
-    for hosted in [349, 360, 385, 399, 416] {
-        assert!(!lines.contains(&hosted), "line {hosted} names a host");
-    }
-    assert!(lines.contains(&45), "the N8.2 table sits under no host");
 }
 
 #[test]
 fn the_committed_refused_lists_are_what_the_importer_writes() {
     let (_, docs) = md_import("md-committed");
-    for (id, dir) in [
-        ("libviprs-pvec-benchmarks-md", "libviprs-pvec-benchmarks"),
-        ("libviprs-pmtiles-benchmarks-md", "libviprs-pmtiles-benchmarks"),
-    ] {
+    for (id, dir) in [(PVEC_MD, "libviprs-pvec-convert"), (PMTILES_MD, "libviprs-pmtiles")] {
         let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("archive").join(dir).join("refused.json");
         let committed: Value =
             serde_json::from_str(&std::fs::read_to_string(&path).expect("refused.json")).expect("json");
@@ -625,7 +715,7 @@ fn the_table_import_is_deterministic_and_archives_through_storage_aggregate() {
     assert_eq!(one, two);
     let root = scratch("md-archive");
     let runs: Vec<&String> = one.keys().filter(|f| !f.ends_with(".refused.json")).collect();
-    assert_eq!(runs.len(), 2);
+    assert_eq!(runs.len(), 1);
     for file in &runs {
         let door = aggregate(&[
             "--archive",
@@ -646,6 +736,5 @@ fn the_table_import_is_deterministic_and_archives_through_storage_aggregate() {
         assert!(door.status.success(), "{file}");
     }
     assert_eq!(before, tree_bytes(&root));
-    assert!(before.keys().any(|k| k.starts_with("libviprs-pvec-benchmarks/") && !k.ends_with("index.json")));
-    assert!(before.keys().any(|k| k.starts_with("libviprs-pmtiles-benchmarks/") && !k.ends_with("index.json")));
+    assert!(before.keys().any(|k| k.starts_with("libviprs-pvec-convert/") && !k.ends_with("index.json")));
 }
