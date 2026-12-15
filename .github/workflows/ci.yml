@@ -42,6 +42,9 @@ jobs:
       - name: check (polars)
         working-directory: libviprs-bench
         run: cargo check --lib --bins --features polars
+      - name: check (pvec)
+        working-directory: libviprs-bench
+        run: cargo check --lib --bins --features pvec
       - name: clippy (libvips)
         working-directory: libviprs-bench
         run: cargo clippy --lib --tests --features libvips

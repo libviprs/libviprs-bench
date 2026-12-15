@@ -1977,10 +1977,10 @@ dependencies = [
  "lopdf",
  "moxcms 0.8.1",
  "pdfium-render",
- "pvec-entity 0.1.0",
+ "pvec-entity",
  "pvec-facade",
- "pvec-geometry 0.1.0",
- "pvec-numeric 0.1.0",
+ "pvec-geometry",
+ "pvec-numeric",
  "rustfft",
  "serde",
  "serde_json",
@@ -2002,8 +2002,8 @@ dependencies = [
  "libviprs",
  "libvips-rs",
  "polars",
- "pvec",
- "pvec-geometry 0.0.0",
+ "pvec-facade",
+ "pvec-geometry",
  "serde",
  "serde_json",
  "sha2 0.11.1",
@@ -3231,26 +3231,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1d8f70e07b9c3962945a74e59ca1c511bba65b6419468acc217c457d93f3c740"
 
 [[package]]
-name = "pvec"
-version = "0.0.0"
-source = "git+https://github.com/libviprs/pvec?rev=b9f441618153d256777121a6a1518b15e7f42099#b9f441618153d256777121a6a1518b15e7f42099"
-dependencies = [
- "pvec-capabilities 0.0.0",
- "pvec-codec 0.0.0",
- "pvec-components 0.0.0",
- "pvec-container 0.0.0",
- "pvec-entity 0.0.0",
- "pvec-geometry 0.0.0",
- "pvec-numeric 0.0.0",
- "pvec-stream 0.0.0",
-]
-
-[[package]]
-name = "pvec-capabilities"
-version = "0.0.0"
-source = "git+https://github.com/libviprs/pvec?rev=b9f441618153d256777121a6a1518b15e7f42099#b9f441618153d256777121a6a1518b15e7f42099"
-
-[[package]]
 name = "pvec-capabilities"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3258,35 +3238,14 @@ checksum = "ca9aaa45b4f5e23ff4c0728effdc6b6d4ac84c93d2e2d18f414b0036bec54f0b"
 
 [[package]]
 name = "pvec-codec"
-version = "0.0.0"
-source = "git+https://github.com/libviprs/pvec?rev=b9f441618153d256777121a6a1518b15e7f42099#b9f441618153d256777121a6a1518b15e7f42099"
-dependencies = [
- "pvec-capabilities 0.0.0",
- "pvec-entity 0.0.0",
- "pvec-geometry 0.0.0",
- "pvec-numeric 0.0.0",
-]
-
-[[package]]
-name = "pvec-codec"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f631e2bc286d889efc02f9cae90611d1d917d0f438c504779fa731ac96f91672"
 dependencies = [
- "pvec-capabilities 0.1.0",
- "pvec-entity 0.1.0",
- "pvec-geometry 0.1.0",
- "pvec-numeric 0.1.0",
-]
-
-[[package]]
-name = "pvec-components"
-version = "0.0.0"
-source = "git+https://github.com/libviprs/pvec?rev=b9f441618153d256777121a6a1518b15e7f42099#b9f441618153d256777121a6a1518b15e7f42099"
-dependencies = [
- "pvec-capabilities 0.0.0",
- "pvec-entity 0.0.0",
- "pvec-numeric 0.0.0",
+ "pvec-capabilities",
+ "pvec-entity",
+ "pvec-geometry",
+ "pvec-numeric",
 ]
 
 [[package]]
@@ -3295,24 +3254,9 @@ version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5144b0d354540749c19b1fb8f19bc2cb9b5f39cefc97654d9f52eeb531aed83e"
 dependencies = [
- "pvec-capabilities 0.1.0",
- "pvec-entity 0.1.0",
- "pvec-numeric 0.1.0",
-]
-
-[[package]]
-name = "pvec-container"
-version = "0.0.0"
-source = "git+https://github.com/libviprs/pvec?rev=b9f441618153d256777121a6a1518b15e7f42099#b9f441618153d256777121a6a1518b15e7f42099"
-dependencies = [
- "lz4_flex",
- "miniz_oxide 0.9.1",
- "pvec-capabilities 0.0.0",
- "pvec-components 0.0.0",
- "pvec-entity 0.0.0",
- "pvec-geometry 0.0.0",
- "pvec-numeric 0.0.0",
- "xxhash-rust",
+ "pvec-capabilities",
+ "pvec-entity",
+ "pvec-numeric",
 ]
 
 [[package]]
@@ -3323,21 +3267,12 @@ checksum = "95b59fb5d4f214599b3cdb8e82687ad06543db686377aeaf83a581ffef32c230"
 dependencies = [
  "lz4_flex",
  "miniz_oxide 0.9.1",
- "pvec-capabilities 0.1.0",
- "pvec-components 0.1.0",
- "pvec-entity 0.1.0",
- "pvec-geometry 0.1.0",
- "pvec-numeric 0.1.0",
+ "pvec-capabilities",
+ "pvec-components",
+ "pvec-entity",
+ "pvec-geometry",
+ "pvec-numeric",
  "xxhash-rust",
-]
-
-[[package]]
-name = "pvec-entity"
-version = "0.0.0"
-source = "git+https://github.com/libviprs/pvec?rev=b9f441618153d256777121a6a1518b15e7f42099#b9f441618153d256777121a6a1518b15e7f42099"
-dependencies = [
- "pvec-geometry 0.0.0",
- "pvec-numeric 0.0.0",
 ]
 
 [[package]]
@@ -3346,8 +3281,8 @@ version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e2c0c0053647475a3add0079809f0d721950f16bfc239336a5263040f4ef94ff"
 dependencies = [
- "pvec-geometry 0.1.0",
- "pvec-numeric 0.1.0",
+ "pvec-geometry",
+ "pvec-numeric",
 ]
 
 [[package]]
@@ -3356,22 +3291,14 @@ version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "aa743041b8e726a7f6f4458e4ffdb184d72c8ae965402dbc2010272afc5732c8"
 dependencies = [
- "pvec-capabilities 0.1.0",
- "pvec-codec 0.1.0",
- "pvec-components 0.1.0",
- "pvec-container 0.1.0",
- "pvec-entity 0.1.0",
- "pvec-geometry 0.1.0",
- "pvec-numeric 0.1.0",
- "pvec-stream 0.1.0",
-]
-
-[[package]]
-name = "pvec-geometry"
-version = "0.0.0"
-source = "git+https://github.com/libviprs/pvec?rev=b9f441618153d256777121a6a1518b15e7f42099#b9f441618153d256777121a6a1518b15e7f42099"
-dependencies = [
- "pvec-numeric 0.0.0",
+ "pvec-capabilities",
+ "pvec-codec",
+ "pvec-components",
+ "pvec-container",
+ "pvec-entity",
+ "pvec-geometry",
+ "pvec-numeric",
+ "pvec-stream",
 ]
 
 [[package]]
@@ -3380,13 +3307,8 @@ version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d8982ad8770e4ddf71d078573de5c38d50f6254556940aa861cd50e5b8a3ec31"
 dependencies = [
- "pvec-numeric 0.1.0",
+ "pvec-numeric",
 ]
-
-[[package]]
-name = "pvec-numeric"
-version = "0.0.0"
-source = "git+https://github.com/libviprs/pvec?rev=b9f441618153d256777121a6a1518b15e7f42099#b9f441618153d256777121a6a1518b15e7f42099"
 
 [[package]]
 name = "pvec-numeric"
@@ -3396,26 +3318,15 @@ checksum = "962c332d8a36f163a1f7c5c2b1b99516add9cd668f7f64659f5d6c21df8ea509"
 
 [[package]]
 name = "pvec-stream"
-version = "0.0.0"
-source = "git+https://github.com/libviprs/pvec?rev=b9f441618153d256777121a6a1518b15e7f42099#b9f441618153d256777121a6a1518b15e7f42099"
-dependencies = [
- "pvec-container 0.0.0",
- "pvec-entity 0.0.0",
- "pvec-geometry 0.0.0",
- "pvec-numeric 0.0.0",
-]
-
-[[package]]
-name = "pvec-stream"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c432d609fd7de9c0a9958b7d217bdbf77774ed2da4c64e59b4d6b118d9abc470"
 dependencies = [
- "pvec-components 0.1.0",
- "pvec-container 0.1.0",
- "pvec-entity 0.1.0",
- "pvec-geometry 0.1.0",
- "pvec-numeric 0.1.0",
+ "pvec-components",
+ "pvec-container",
+ "pvec-entity",
+ "pvec-geometry",
+ "pvec-numeric",
 ]
 
 [[package]]

@@ -1,33 +1,25 @@
-//! The `pvec` Docker stage has to build from a committed lock (libviprs-bench#143).
-//!
-//! The first PVec run was archived dirty because the container swapped PVec's private crates for
-//! local paths and cargo rewrote `Cargo.lock` on the way, so every cell was stamped modified and
-//! the importer refused the document. A clean capture needs two things in the tree itself: a lock
-//! that already names the git pins, so `--locked` has nothing to rewrite, and a stage that gets
-//! read access to the private repository from a build secret, never from a file or a layer.
-
 use std::fs;
 
-const PIN: &str = "b9f441618153d256777121a6a1518b15e7f42099";
+const PVEC_VERSION: &str = "0.1.0";
 
 fn read(path: &str) -> String {
     fs::read_to_string(format!("{}/{path}", env!("CARGO_MANIFEST_DIR"))).expect(path)
 }
 
 #[test]
-fn lock_names_the_pvec_pin_for_every_pvec_crate_the_manifest_declares() {
+fn lock_names_the_registry_pvec_crates_for_every_pvec_crate_the_manifest_declares() {
     let manifest = read("Cargo.toml");
     let lock = read("Cargo.lock");
-    let source = format!("git+https://github.com/libviprs/pvec?rev={PIN}#{PIN}");
-    for name in ["pvec", "pvec-geometry"] {
+    let registry = "registry+https://github.com/rust-lang/crates.io-index";
+    for name in ["pvec-facade", "pvec-geometry"] {
         assert!(
-            manifest.contains(&format!("rev = \"{PIN}\"")),
-            "Cargo.toml no longer pins {PIN}"
+            manifest.contains(&format!("version = \"={PVEC_VERSION}\"")),
+            "Cargo.toml no longer pins {PVEC_VERSION}"
         );
-        let stanza = format!("name = \"{name}\"\nversion = \"0.0.0\"\nsource = \"{source}\"");
+        let stanza = format!("name = \"{name}\"\nversion = \"{PVEC_VERSION}\"\nsource = \"{registry}\"");
         assert!(
             lock.contains(&stanza),
-            "Cargo.lock has no stanza for {name} at {PIN}"
+            "Cargo.lock has no stanza for {name} at {PVEC_VERSION}"
         );
     }
 }
@@ -38,7 +30,7 @@ fn lock_carries_the_version_of_the_library_it_measures() {
         "{}/../libviprs/Cargo.toml",
         env!("CARGO_MANIFEST_DIR")
     )) else {
-        return; // no sibling checkout, nothing to compare against
+        return;
     };
     let version = lib
         .lines()
