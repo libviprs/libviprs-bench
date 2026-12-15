@@ -529,12 +529,6 @@
           "kind": "time"
         },
         {
-          "name": "wall_secs_median",
-          "unit": "s",
-          "direction": "lower",
-          "kind": "time"
-        },
-        {
           "name": "wall_secs_max",
           "unit": "s",
           "direction": "lower",
@@ -547,12 +541,6 @@
           "kind": "time"
         },
         {
-          "name": "pass_secs_median",
-          "unit": "s",
-          "direction": "lower",
-          "kind": "time"
-        },
-        {
           "name": "pass_secs_max",
           "unit": "s",
           "direction": "lower",
@@ -560,12 +548,6 @@
         },
         {
           "name": "entities_per_s_min",
-          "unit": "entities/s",
-          "direction": "higher",
-          "kind": "time"
-        },
-        {
-          "name": "entities_per_s_median",
           "unit": "entities/s",
           "direction": "higher",
           "kind": "time"
@@ -586,7 +568,7 @@
           "name": "allocated_bytes",
           "unit": "bytes",
           "direction": "lower",
-          "kind": "peak"
+          "kind": "bytes"
         },
         {
           "name": "peak_rss_bytes",
@@ -610,6 +592,48 @@
           "name": "ns_per_instance",
           "unit": "ns",
           "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "wall_secs",
+          "unit": "s",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "plain_wall_secs",
+          "unit": "s",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "indexed_wall_secs",
+          "unit": "s",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "tier0_wall_secs",
+          "unit": "s",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "pass_secs",
+          "unit": "s",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "ns_per_entity",
+          "unit": "ns/entity",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "entities_per_s",
+          "unit": "entities/s",
+          "direction": "higher",
           "kind": "time"
         }
       ],
@@ -673,13 +697,13 @@
         },
         {
           "name": "peak_rss_mb",
-          "unit": "MB",
+          "unit": "MiB",
           "direction": "lower",
           "kind": "peak"
         },
         {
           "name": "tracked_memory_mb",
-          "unit": "MB",
+          "unit": "MiB",
           "direction": "lower",
           "kind": "peak"
         },

@@ -44,6 +44,34 @@
           "cell": {
             "stage": "write"
           }
+        },
+        {
+          "from": "wall_secs_median",
+          "to": "wall_secs"
+        },
+        {
+          "from": "plain_wall_secs_median",
+          "to": "plain_wall_secs"
+        },
+        {
+          "from": "indexed_wall_secs_median",
+          "to": "indexed_wall_secs"
+        },
+        {
+          "from": "tier0_wall_secs_median",
+          "to": "tier0_wall_secs"
+        },
+        {
+          "from": "pass_secs_median",
+          "to": "pass_secs"
+        },
+        {
+          "from": "ns_per_entity_median",
+          "to": "ns_per_entity"
+        },
+        {
+          "from": "entities_per_s_median",
+          "to": "entities_per_s"
         }
       ],
       "unmapped": {
@@ -58,18 +86,16 @@
         "identity_bounds_moved": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
         "identity_max_ulps": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
         "indexed_wall_secs_max": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
-        "indexed_wall_secs_median": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
         "indexed_wall_secs_min": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
         "kept": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
         "leaves": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
         "mix": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
         "ns_per_entity_max": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
-        "ns_per_entity_median": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
         "ns_per_entity_min": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
         "open_only_held": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
         "open_only_tracked_peak": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
+        "peak_queue_depth": "the writer emits the deepest the work queue got as a count; whether a deeper queue is better or worse depends on the run, so the report keeps the series with no direction",
         "plain_wall_secs_max": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
-        "plain_wall_secs_median": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
         "plain_wall_secs_min": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
         "promoted": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
         "refused": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
@@ -96,7 +122,6 @@
         "stages_write_held": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
         "tier0_share": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
         "tier0_wall_secs_max": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
-        "tier0_wall_secs_median": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
         "tier0_wall_secs_min": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
         "tracked_bytes_per_entity": "the harness writes it and the report has no series for it yet; the report shows it with no direction",
         "unattributed": "the harness writes it and the report has no series for it yet; the report shows it with no direction"
