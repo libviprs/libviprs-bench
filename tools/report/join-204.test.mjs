@@ -57,7 +57,7 @@ const legacyCell = {
   within_rss_ceiling: 'true',
   within_tracked_ceiling: 'true',
 };
-const writerCell = { bench: 'bounded_memory', cell: 'block_heavy', strategy: 'direct', scale: '0.5' };
+const writerCell = { bench: 'bounded_memory', cell: 'block_heavy', strategy: 'direct', scale: 0.5 };
 
 test('204: a legacy wall_secs_median row and a writer wall_secs row with one bench, cell, strategy and scale land on one series', () => {
   const found = benchmarksOf([[row('wall_secs_median', 1.4, legacyCell)], [row('wall_secs', 1.5, writerCell)]]);
@@ -91,14 +91,58 @@ test('204: the legacy normalization mixes stay three series, the mix read from t
   const found = benchmarksOf([
     [row('pass_secs_median', 1, cell(0)), row('pass_secs_median', 2, cell(50)), row('pass_secs_median', 3, cell(90))],
     [
-      row('pass_secs', 4, { bench: 'normalization', cell: 'block_heavy', mix: '0' }),
-      row('pass_secs', 5, { bench: 'normalization', cell: 'block_heavy', mix: '50' }),
-      row('pass_secs', 6, { bench: 'normalization', cell: 'block_heavy', mix: '90' }),
+      row('pass_secs', 4, { bench: 'normalization', cell: 'block_heavy', mix: 0 }),
+      row('pass_secs', 5, { bench: 'normalization', cell: 'block_heavy', mix: 50 }),
+      row('pass_secs', 6, { bench: 'normalization', cell: 'block_heavy', mix: 90 }),
     ],
   ]);
   const passes = found.filter((b) => b.metric === 'pass_secs');
   assert.equal(passes.length, 3);
   for (const b of passes) assert.deepEqual(b.points.map((p) => p.value !== null), [true, true]);
+});
+
+test('204: a writer scale of 1 joins the legacy scale "1.0"', () => {
+  const found = benchmarksOf([
+    [row('wall_secs_median', 1.4, { ...legacyCell, scale: '1.0' })],
+    [row('wall_secs', 1.5, { ...writerCell, scale: 1 })],
+  ]);
+  const walls = found.filter((b) => b.metric === 'wall_secs');
+  assert.equal(walls.length, 1);
+  assert.deepEqual(
+    walls[0].points.map((p) => p.value),
+    [1.4, 1.5],
+  );
+});
+
+test('204: a writer spill_budget number joins the legacy spill_budget string', () => {
+  const found = benchmarksOf([
+    [row('wall_secs_median', 1.4, { ...legacyCell, strategy: 'spill', spill_budget: '67108864' })],
+    [row('wall_secs', 1.5, { ...writerCell, strategy: 'spill', spill_budget: 67108864 })],
+  ]);
+  const walls = found.filter((b) => b.metric === 'wall_secs');
+  assert.equal(walls.length, 1);
+  assert.equal(walls[0].points.length, 2);
+});
+
+test('204: a legacy direct row with spill_budget none joins a writer direct row with no spill_budget', () => {
+  const found = benchmarksOf([
+    [row('wall_secs_median', 1.4, { ...legacyCell, spill_budget: 'none' })],
+    [row('wall_secs', 1.5, writerCell)],
+  ]);
+  const walls = found.filter((b) => b.metric === 'wall_secs');
+  assert.equal(walls.length, 1);
+  assert.equal(walls[0].points.length, 2);
+});
+
+test('204: a legacy row with spill_budget none stays apart from a spill row with a budget', () => {
+  const found = benchmarksOf([
+    [
+      row('wall_secs_median', 1, { ...legacyCell, spill_budget: 'none' }),
+      row('wall_secs_median', 2, { ...legacyCell, strategy: 'spill', spill_budget: '67108864' }),
+      row('wall_secs_median', 3, { ...legacyCell, strategy: 'spill', spill_budget: '134217728' }),
+    ],
+  ]);
+  assert.equal(found.filter((b) => b.metric === 'wall_secs').length, 3);
 });
 
 test('204: a cell with no bench field is left exactly as the document wrote it', () => {
