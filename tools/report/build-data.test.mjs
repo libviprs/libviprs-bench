@@ -522,7 +522,7 @@ test('170: delta, deltaPct, timesNoise and gain carry at most 6 decimals', () =>
       const v = against[key];
       if (v === null) continue;
       seen += 1;
-      assert.equal(Number(v.toFixed(6)), v, key + ' ' + v);
+      assert.ok(Number(v.toFixed(6)) === v, key + ' ' + v);
     }
   };
   for (const suite of data.suites) {
