@@ -46,29 +46,18 @@
 //! `libvips` feature, which is what lets it live in the cheap check job and in
 //! a Docker stage that skips the source build entirely.
 
-/// What refuses a run rather than averaging it in, and what an archived run is
-/// filed under (issue #66).
 pub mod archive;
-/// Whether the thing a cell says it measured is the thing that ran, observed
-/// from the archive rather than read off the cell's own label (issue #66).
 pub mod attest;
 pub mod cells;
 pub mod document;
-/// Live heap bytes, counted by a global allocator a binary opts into
-/// (libviprs#1136).
 pub mod heap;
-/// Canonical JSON and the four digests a sealed document carries (issue #66).
 pub mod integrity;
-/// The two declared cost models (issue #67). Not measurements, and never
-/// charted on an axis carrying one.
 pub mod model;
-/// The PVec row: one scan into PMTiles, PVec, GDAL and libvips (libviprs/libviprs#1331).
 #[cfg(feature = "pvec")]
 pub mod pvec_sweep;
 pub mod scenarios;
 pub mod stats;
-/// The PMTiles writer sweep: layouts, emission, dedupe budgets, a previous
-/// revision and go-pmtiles (libviprs-bench #132).
+pub mod verdict;
 pub mod writer_sweep;
 
 use std::io::Read;
