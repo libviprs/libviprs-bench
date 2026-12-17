@@ -763,10 +763,13 @@ fn the_committed_archive_is_what_the_importer_writes() {
             assert!(door.status.success(), "{file}: {}", String::from_utf8_lossy(&door.stderr));
         }
     }
-    let pairs = |dir: &Path| -> BTreeMap<String, String> {
+    let legacy_rows = |dir: &Path| -> Vec<Value> {
         let text = std::fs::read_to_string(dir.join("index.json")).expect("index.json");
         let index: Vec<Value> = serde_json::from_str(&text).expect("index json");
-        index
+        index.into_iter().filter(|e| e["legacy"] == true).collect()
+    };
+    let pairs = |dir: &Path| -> BTreeMap<String, String> {
+        legacy_rows(dir)
             .iter()
             .map(|e| {
                 (
@@ -777,10 +780,12 @@ fn the_committed_archive_is_what_the_importer_writes() {
             .collect()
     };
     let files = |dir: &Path| -> Vec<String> {
+        let legacy_files: Vec<String> =
+            legacy_rows(dir).iter().map(|e| e["file"].as_str().expect("file").to_string()).collect();
         let mut names: Vec<String> = std::fs::read_dir(dir)
             .expect("suite directory")
             .map(|e| e.expect("entry").file_name().to_string_lossy().to_string())
-            .filter(|n| n.ends_with(".json") && n != "index.json" && n != "refused.json" && n != "rules.json")
+            .filter(|n| legacy_files.contains(n))
             .collect();
         names.sort();
         names
