@@ -1,0 +1,6642 @@
+{
+  "schema": "bench-run",
+  "schemaVersion": 1,
+  "family": "bench-run",
+  "suite": "pvec.step",
+  "role": "baseline",
+  "startedAt": "2026-12-17T00:47:20.000Z",
+  "finishedAt": "2026-12-17T01:39:18.000Z",
+  "provenance": {
+    "hostName": "MERCURY",
+    "os": "linux",
+    "arch": "aarch64",
+    "cpuModel": "Apple_M1",
+    "ncpu": 6,
+    "kernel": "Linux_6.8.0-117-generic",
+    "containerLimits": {
+      "cpus": 6,
+      "memory": "11.65GiB"
+    },
+    "emulated": false,
+    "commit": "b3f8a970d5d6e9d30707c99df0dbdaea27a6c705",
+    "dirty": false,
+    "allowDirty": false,
+    "pvec": {
+      "commit": "b3f8a970d5d6e9d30707c99df0dbdaea27a6c705",
+      "dirty": false
+    },
+    "library": null,
+    "node": {
+      "rustc": "rustc_1.99.1_(58cf8f9c3_2026-10-13)",
+      "cargo": "cargo_1.99.1_(5f94df478_2026-08-27)",
+      "buildProfile": "release",
+      "buildFlags": null,
+      "rustflags": null,
+      "debugAssertions": false,
+      "features": [
+        "default"
+      ]
+    },
+    "lockfileHash": "03ab2464c605959b"
+  },
+  "load": {
+    "before": {
+      "cores": 6,
+      "loadAvg1m": 1.76
+    },
+    "during": [
+      {
+        "at": "2026-12-17T00:47:20.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.76
+      },
+      {
+        "at": "2026-12-17T00:47:30.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.64
+      },
+      {
+        "at": "2026-12-17T00:47:40.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.54
+      },
+      {
+        "at": "2026-12-17T00:47:50.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.46
+      },
+      {
+        "at": "2026-12-17T00:48:00.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.39
+      },
+      {
+        "at": "2026-12-17T00:48:10.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.33
+      },
+      {
+        "at": "2026-12-17T00:48:21.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.28
+      },
+      {
+        "at": "2026-12-17T00:48:31.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.23
+      },
+      {
+        "at": "2026-12-17T00:48:41.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.2
+      },
+      {
+        "at": "2026-12-17T00:48:51.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.17
+      },
+      {
+        "at": "2026-12-17T00:49:01.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.14
+      },
+      {
+        "at": "2026-12-17T00:49:11.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.12
+      },
+      {
+        "at": "2026-12-17T00:49:21.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.1
+      },
+      {
+        "at": "2026-12-17T00:49:31.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.08
+      },
+      {
+        "at": "2026-12-17T00:49:41.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.07
+      },
+      {
+        "at": "2026-12-17T00:49:51.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.06
+      },
+      {
+        "at": "2026-12-17T00:50:01.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.05
+      },
+      {
+        "at": "2026-12-17T00:50:11.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.04
+      },
+      {
+        "at": "2026-12-17T00:50:21.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.04
+      },
+      {
+        "at": "2026-12-17T00:50:31.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.03
+      },
+      {
+        "at": "2026-12-17T00:50:41.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.02
+      },
+      {
+        "at": "2026-12-17T00:50:51.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.02
+      },
+      {
+        "at": "2026-12-17T00:51:01.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.09
+      },
+      {
+        "at": "2026-12-17T00:51:11.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.08
+      },
+      {
+        "at": "2026-12-17T00:51:21.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.06
+      },
+      {
+        "at": "2026-12-17T00:51:31.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.05
+      },
+      {
+        "at": "2026-12-17T00:51:41.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.04
+      },
+      {
+        "at": "2026-12-17T00:51:51.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.04
+      },
+      {
+        "at": "2026-12-17T00:52:01.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.03
+      },
+      {
+        "at": "2026-12-17T00:52:11.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.03
+      },
+      {
+        "at": "2026-12-17T00:52:21.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.02
+      },
+      {
+        "at": "2026-12-17T00:52:31.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.02
+      },
+      {
+        "at": "2026-12-17T00:52:41.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.01
+      },
+      {
+        "at": "2026-12-17T00:52:51.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.01
+      },
+      {
+        "at": "2026-12-17T00:53:01.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.01
+      },
+      {
+        "at": "2026-12-17T00:53:11.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.01
+      },
+      {
+        "at": "2026-12-17T00:53:21.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.01
+      },
+      {
+        "at": "2026-12-17T00:53:31.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:53:41.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:53:51.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:54:01.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:54:11.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:54:21.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:54:31.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:54:41.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:54:51.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:55:01.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:55:11.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:55:21.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:55:31.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:55:41.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:55:51.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:56:01.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:56:11.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:56:21.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:56:31.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:56:41.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:56:51.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:57:01.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:57:11.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:57:21.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:57:31.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:57:41.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:57:51.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:58:01.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:58:11.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:58:21.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:58:31.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:58:41.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:58:51.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:59:01.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:59:11.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:59:21.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:59:31.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:59:41.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T00:59:51.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:00:01.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:00:11.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:00:21.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:00:31.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:00:41.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:00:51.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:01:01.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:01:11.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:01:21.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:01:31.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:01:41.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:01:51.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:02:01.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:02:11.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:02:21.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:02:31.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:02:41.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:02:51.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:03:01.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:03:11.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:03:21.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:03:31.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:03:41.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:03:51.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:04:01.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:04:11.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:04:21.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:04:31.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:04:41.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:04:51.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:05:01.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:05:11.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:05:21.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:05:31.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:05:41.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:05:51.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:06:01.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:06:11.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:06:21.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:06:31.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:06:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:06:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:07:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:07:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:07:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:07:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:07:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:07:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:08:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:08:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:08:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:08:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:08:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:08:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:09:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:09:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:09:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:09:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:09:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:09:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:10:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:10:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:10:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:10:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:10:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:10:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:11:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:11:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:11:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:11:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:11:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:11:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:12:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:12:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:12:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:12:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:12:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:12:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:13:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:13:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:13:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:13:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:13:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:13:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:14:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:14:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:14:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:14:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:14:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:14:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:15:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:15:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:15:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:15:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:15:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:15:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:16:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:16:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:16:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:16:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:16:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:16:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:17:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:17:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:17:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:17:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:17:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:17:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:18:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:18:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:18:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:18:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:18:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:18:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:19:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:19:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:19:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:19:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:19:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:19:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:20:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:20:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:20:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:20:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:20:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:20:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:21:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:21:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:21:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:21:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:21:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:21:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:22:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:22:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:22:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:22:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:22:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:22:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:23:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:23:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:23:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:23:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:23:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:23:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:24:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:24:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:24:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:24:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:24:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:24:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:25:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:25:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:25:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:25:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:25:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:25:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:26:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:26:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:26:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:26:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:26:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:26:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:27:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.07
+      },
+      {
+        "at": "2026-12-17T01:27:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.06
+      },
+      {
+        "at": "2026-12-17T01:27:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.05
+      },
+      {
+        "at": "2026-12-17T01:27:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.04
+      },
+      {
+        "at": "2026-12-17T01:27:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.04
+      },
+      {
+        "at": "2026-12-17T01:27:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.03
+      },
+      {
+        "at": "2026-12-17T01:28:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.02
+      },
+      {
+        "at": "2026-12-17T01:28:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.02
+      },
+      {
+        "at": "2026-12-17T01:28:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.02
+      },
+      {
+        "at": "2026-12-17T01:28:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.01
+      },
+      {
+        "at": "2026-12-17T01:28:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.01
+      },
+      {
+        "at": "2026-12-17T01:28:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.01
+      },
+      {
+        "at": "2026-12-17T01:29:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.01
+      },
+      {
+        "at": "2026-12-17T01:29:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.01
+      },
+      {
+        "at": "2026-12-17T01:29:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:29:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:29:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:29:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:30:03.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:30:13.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:30:23.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:30:33.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:30:43.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:30:53.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:31:03.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:31:13.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:31:23.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:31:33.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:31:43.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:31:53.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:32:03.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:32:13.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:32:23.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:32:33.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:32:43.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:32:53.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:33:03.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:33:13.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:33:23.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:33:33.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:33:43.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:33:53.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:34:03.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:34:13.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:34:23.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:34:33.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:34:43.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:34:53.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:35:03.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:35:13.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:35:23.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:35:33.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:35:43.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:35:53.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:36:03.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:36:13.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:36:23.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:36:33.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:36:43.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:36:53.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:37:03.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:37:13.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:37:23.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:37:33.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:37:43.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:37:53.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:38:03.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:38:13.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:38:23.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:38:33.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:38:43.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:38:53.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:39:03.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-17T01:39:13.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      }
+    ],
+    "after": {
+      "cores": 6,
+      "loadAvg1m": 1
+    },
+    "quiet": true
+  },
+  "harness": {
+    "name": "pvec-bench",
+    "version": "0.0.0",
+    "commit": "b3f8a970d5d6e9d30707c99df0dbdaea27a6c705",
+    "driver": "tools/step-compare.sh",
+    "queueJob": "pvec-g31-baseline-step",
+    "ticket": "1797468427.839439-pvec-g31-baseline-step-29106"
+  },
+  "fixtures": [
+    {
+      "id": "pvec/arc-seam-001",
+      "digest": "sha256:5ef642a10d0e76c6a385fb33c6e2b61fc92c8d53eed81d93f7b6dce454d3a8b5"
+    },
+    {
+      "id": "pvec/bezier-d3-001",
+      "digest": "sha256:a65c0237c07c67505dd51c7efe31fe2f15602eb3b46c543acc7fb71d3c0c8cfe"
+    },
+    {
+      "id": "pvec/architectural-1e3",
+      "digest": "fnv1a64:0x19927f578f1cfcc0"
+    },
+    {
+      "id": "pvec/architectural-1e5",
+      "digest": "fnv1a64:0xaa905bbcf6b3e91e"
+    },
+    {
+      "id": "pvec/bspline-d3-001",
+      "digest": "sha256:b6fb3fafbb1a472c164103bf82255042921e9db470be8e9f2d5c7fe2d16ea55a"
+    },
+    {
+      "id": "pvec/bspline-d5-001",
+      "digest": "sha256:33ea93c38662a560a384ddbf5f69c9e7ba436d75e346421882b4b81fdb124a51"
+    },
+    {
+      "id": "pvec/bulge-arc-001",
+      "digest": "sha256:e8d135804f7f5b5840e4a4c5b74e372af970549aa38bfb7139b6add184020960"
+    },
+    {
+      "id": "pvec/bulge-arc-neg-001",
+      "digest": "sha256:87b35d7a698ea3aa259a5e36e2d110a85b4ac13794bc471dadabdee7d1c6020f"
+    },
+    {
+      "id": "pvec/circle-001",
+      "digest": "sha256:cc7b21919f6196b339d0c69df3aaf5615fb122d03ccc498f22e876aa914c9aef"
+    },
+    {
+      "id": "pvec/closed-by-endpoint-001",
+      "digest": "sha256:43f98788cf258049cbecb919bb77f792fd2d7534495fc64719489b851da481ee"
+    },
+    {
+      "id": "pvec/closed-periodic-001",
+      "digest": "sha256:3e459ffce795eaefa630043602b1ee5360c763db510db3495931c92e3eef42c1"
+    },
+    {
+      "id": "pvec/ellipse-001",
+      "digest": "sha256:5a88908eff72327b1f718bb3af56a5403ff199066130d742b6e40141b43e7b60"
+    },
+    {
+      "id": "pvec/elliptical-arc-001",
+      "digest": "sha256:50fea714027e325d4c2ea6e8ac2140928681448155725607d0353cba10069cd8"
+    },
+    {
+      "id": "pvec/huge-coordinate-1e5",
+      "digest": "fnv1a64:0x62c51acb2660422f"
+    },
+    {
+      "id": "pvec/industrial-1e5",
+      "digest": "fnv1a64:0xf974a832c640709a"
+    },
+    {
+      "id": "pvec/large-coords-001",
+      "digest": "sha256:ddb4a84268fe8f1bed41d6d5d9bb2b59fd33e13d2b1a7b1a5ce36ab9421e2cda"
+    },
+    {
+      "id": "pvec/layer-state-001",
+      "digest": "sha256:637a50f5cb5af26361a1ead3cd411ebba6b868437c716db879b78db471642496"
+    },
+    {
+      "id": "pvec/line-001",
+      "digest": "sha256:7f98cdc8921c4de527b3a06b1389fec514b26a4e42e4d56a8466c49229b054e1"
+    },
+    {
+      "id": "pvec/lwpolyline-closed-001",
+      "digest": "sha256:3266212a94dc761dce8afc74348cb0b6e75d9c91e1cfe1f3a77c784c141a7aa8"
+    },
+    {
+      "id": "pvec/mep-1e5",
+      "digest": "fnv1a64:0xad7ec59e9ca2a418"
+    },
+    {
+      "id": "pvec/nonunit-weight-001",
+      "digest": "sha256:1ab8419b96e42dfbd14f9ce6029d6b663209631650299df06aefc9ec19dc41a9"
+    },
+    {
+      "id": "pvec/nurbs-d2-offconic-001",
+      "digest": "sha256:99d63b9178e9619ae156a7781ab6a59e775a28dbc964dc51d342d5739fd825b3"
+    },
+    {
+      "id": "pvec/nurbs-d3-001",
+      "digest": "sha256:e1b56386ae4b2ac319b7b208b876e9e01681e250258c9e479be4f25f87b6e59f"
+    },
+    {
+      "id": "pvec/pathological-1e3",
+      "digest": "fnv1a64:0x6151164cba520791"
+    },
+    {
+      "id": "pvec/polyline-001",
+      "digest": "sha256:7c3cdf4d0a4c92e130264ded26ae11eda7b91897b630ff4ce7e2990fe96fc15c"
+    },
+    {
+      "id": "pvec/polyline2d-001",
+      "digest": "sha256:ee4984d9318c2c63f0efbc17ec16489ef8b7ab4dfd03973c2862ce631beed6be"
+    },
+    {
+      "id": "pvec/repeated-knot-c0-001",
+      "digest": "sha256:4f0f3c11069cfc757644b0b0a55f29d08820bc3b0d60dc5e24cabf15ba92fcbd"
+    },
+    {
+      "id": "pvec/spline-heavy-1e5",
+      "digest": "fnv1a64:0xbc875d6de9faacda"
+    },
+    {
+      "id": "pvec/tiny-radius-001",
+      "digest": "sha256:0400b2b1534b79bfd23d5f0f1c268c4293c85bad69ccfbdc6790e555f717a1f4"
+    }
+  ],
+  "corpusLockDigest": "9df09435a433a1d2",
+  "protocol": {
+    "warmups": 5,
+    "runs": 30,
+    "statistic": "median"
+  },
+  "rows": [
+    {
+      "metric": "arc-seam-001/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 416,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 416,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.002875,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.006875,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.007208,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 526,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 801,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 509,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 2.353,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 2.353,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 2.353,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 801,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 69040,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 6560,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 4788,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.12199800000000001,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.19445500000000002,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.20983,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 8008,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "arc-seam-001/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12328,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 944,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 904,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.0027080000000000003,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.006999,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.007583,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 1599,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 834,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 501,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.969,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.969,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.969,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 834,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 69044,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 7704,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 6845,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.09012300000000001,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.282162,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.29962,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 9986,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bezier-d3-001/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12868,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 1000,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 19584,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 19480,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.003666,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.12303999999999998,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.131998,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 23407,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 1000,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 246904,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 50585,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 35.888,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 35.888,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 35.888,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 246904,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 72420,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 1000,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 88616,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 60051,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.113456,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.660072,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 1.717263,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 92242,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e3/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12888,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 100000,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 1810416,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 1789976,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.004167,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 8.58469,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 13.024907,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 1814235,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 10976,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 100000,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 27302184,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 5145801,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 9817.061,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 9817.061,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 9817.061,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 27302184,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 377192,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 100000,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 8062146,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 4575954,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.524616,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 7.705164,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 29.647173,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 8066662,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "architectural-1e5/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 39784,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 984,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 944,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.00275,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.007167,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.00775,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 1679,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 973,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 549,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.855,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.855,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.855,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 973,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 69044,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 7704,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 6845,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.104583,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.280665,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.292998,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 10058,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d3-001/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12856,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 1000,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 952,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.002667,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.007041,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.007625,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 1711,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 1049,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 564,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 1.646,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 1.646,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 1.646,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 1049,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 69044,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 7704,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 6845,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.106499,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.30066499999999996,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.31328900000000004,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 10122,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bspline-d5-001/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12872,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 2,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 472,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 464,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.00275,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.006917,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.007666999999999999,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 634,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 2,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 1141,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 597,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 1.084,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 1.084,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 1.084,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 1141,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 69044,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 2,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 6560,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 4788,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.093791,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.203207,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.215832,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 8088,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-001/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12812,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 2,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 488,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 480,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.002667,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.006875,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.007542,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 658,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 2,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 1164,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 608,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.911,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.911,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.911,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 1164,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 69040,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 2,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 6560,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 4788,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.101166,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.199915,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.21349800000000002,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 8088,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "bulge-arc-neg-001/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12820,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 416,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 408,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.0027080000000000003,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.0067079999999999996,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.007291,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 541,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 719,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 471,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.871,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.871,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.871,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 719,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 68912,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 6560,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 4788,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.101916,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.20408199999999999,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.218373,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 7992,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "circle-001/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12812,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 976,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 936,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.00275,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.007,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.007625,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 1655,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 971,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 539,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 1.066,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 1.066,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 1.066,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 971,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 69044,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 7704,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 6845,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.097,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.28278899999999996,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.29783099999999996,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 10058,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-by-endpoint-001/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12392,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 1040,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 1000,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.002792,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.007,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.0077919999999999994,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 1783,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 1171,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 585,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 1.016,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 1.016,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 1.016,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 1171,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 69044,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 7704,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 6845,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.094499,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.279664,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.29333099999999995,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 10106,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "closed-periodic-001/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12856,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 440,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 424,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.0026665,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.00675,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.007583,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 591,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 740,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 479,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.836,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.836,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.836,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 740,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 68912,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 6560,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 4788,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.095583,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.203248,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.220498,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 8024,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "ellipse-001/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12820,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 464,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 448,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.00275,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.006625,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.007291,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 610,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 827,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 520,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.84,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.84,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.84,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 827,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 69040,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 6560,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 4788,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.094916,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.20416499999999999,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.222831,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 8024,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "elliptical-arc-001/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12824,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 100000,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 3925696,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 3590704,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.005667,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 14.938638000000001,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 21.104090999999997,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 3929518,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 14296,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 100000,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 41507354,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 9330398,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 10812.685,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 10812.685,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 10812.685,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 41507354,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 429844,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 100000,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 12553082,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 6615470,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.509247,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 11.067917,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 39.965534,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 12557598,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "huge-coordinate-1e5/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 49196,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 100000,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 2398560,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 2290336,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.004792,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 9.322733999999999,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 14.646546,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 2402380,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12124,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 100000,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 28414350,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 5783328,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 9625.611,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 9625.611,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 9625.611,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 28414350,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 379696,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 100000,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 9253700,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 6271871,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.455283,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 11.559483,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 44.377635,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 9258216,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "industrial-1e5/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 42524,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 432,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 432,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.0027080000000000003,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.007083,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.007292,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 565,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 838,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 468,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.813,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.813,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.813,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 838,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 69048,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 6560,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 4788,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.095624,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.21216400000000002,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.22162199999999999,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 8040,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "large-coords-001/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12816,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 3,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 616,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 584,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.00275,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.006833,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.007583,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 816,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 3,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 1325,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 680,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 1.122,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 1.122,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 1.122,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 1325,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 68788,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 3,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 6560,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 4788,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.096082,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.204956,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.217373,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 8144,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "layer-state-001/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12884,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 400,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 400,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.0027080000000000003,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.006584,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.007125,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 512,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 833,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 532,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 1.606,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 1.606,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 1.606,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 833,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 68788,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 6560,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 4788,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.096623,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.203955,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.219747,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 8000,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "line-001/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12824,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 432,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 432,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.0026249999999999997,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.006833,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.007708,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 564,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 804,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 476,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.95,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.95,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.95,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 804,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 69044,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 6560,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 4788,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.093874,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.212664,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.222331,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 8056,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "lwpolyline-closed-001/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12816,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 100000,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 2370104,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 2283808,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.004334,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 11.246076,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 16.001894,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 2373935,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12044,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 100000,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 28394896,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 5863669,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 9669.948,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 9669.948,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 9669.948,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 28394896,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 385684,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 100000,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 9242498,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 5808861,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.523202,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 10.600791,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 41.923547,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 9247014,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "mep-1e5/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 43048,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 992,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 960,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.0029170000000000003,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.007292,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.008042,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 1687,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 1030,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 555,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.872,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.872,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.872,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 1030,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 69168,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 7976,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 7113,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.13704,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.319705,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.347663,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 10554,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nonunit-weight-001/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12856,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 1000,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 976,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.00275,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.007375,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.008041,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 1703,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 1029,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 564,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 1.081,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 1.081,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 1.081,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 1029,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 69172,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 7976,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 7113,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.091166,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.308164,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.328247,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 10554,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d2-offconic-001/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12868,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 1008,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 984,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.0027915,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.007375,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.007917,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 1727,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 1074,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 578,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.928,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.928,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.928,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 1074,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 69228,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 7976,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 7113,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.103791,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.31191399999999997,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.339205,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 10594,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "nurbs-d3-001/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12392,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 1000,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 757488,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 508208,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.005270499999999999,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.032583,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 1.305571,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 761300,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 5056,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 1000,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 3295883,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 758896,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 933.898,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 933.898,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 933.898,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 3295883,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 95016,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 1000,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 1153884,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 674008,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.11766599999999999,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.32212199999999996,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 3.579174,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 1158400,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "pathological-1e3/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 15044,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 424,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 424,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.002771,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.00725,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.007666000000000001,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 558,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 808,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 481,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.879,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.879,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.879,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 808,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 69040,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 6560,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 4788,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.10529100000000001,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.21770599999999998,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.23383099999999998,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 8056,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline-001/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12828,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 432,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 432,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.002666,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.006834,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.007541,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 570,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 808,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 482,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.85,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.85,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.85,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 808,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 69044,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 6560,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 4788,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.094583,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.213123,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.224248,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 8056,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "polyline2d-001/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12828,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 984,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 936,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.002813,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.006959,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.007875,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 1671,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 958,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 537,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.907,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.907,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.907,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 958,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 69040,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 7704,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 6845,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.093999,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.285331,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.29608100000000004,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 10058,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "repeated-knot-c0-001/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12392,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 100000,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 12341936,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 9323952,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.017437,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 8.003007,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 16.737506,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 12345754,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 35404,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 100000,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 79877804,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 18679733,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 14279.037,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 14279.037,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 14279.037,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 79877804,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 723272,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 100000,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 30673550,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 15648386,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.533953,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 27.212989,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 95.528376,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 30678066,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "spline-heavy-1e5/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 88388,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/pvec/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/pvec/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 432,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/pvec/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 424,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/pvec/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.0027080000000000003,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/pvec/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.006625,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/pvec/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.007125,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/pvec/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 564,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/pvec/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 2944,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/part21/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/part21/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 718,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/part21/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 469,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/part21/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 1.219,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/part21/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 1.219,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/part21/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 1.219,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/part21/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 718,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/part21/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 68912,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/step-hdf/mercury/entities",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/step-hdf/mercury/encoded_bytes",
+      "kind": "bytes",
+      "value": 6560,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/step-hdf/mercury/compressed_bytes",
+      "kind": "bytes",
+      "value": 4788,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/step-hdf/mercury/cold_open_ms",
+      "kind": "time",
+      "value": 0.100374,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/step-hdf/mercury/viewport_p50_ms",
+      "kind": "time",
+      "value": 0.20399799999999998,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/step-hdf/mercury/viewport_p95_ms",
+      "kind": "time",
+      "value": 0.217081,
+      "unit": "ms",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/step-hdf/mercury/viewport_bytes_max",
+      "kind": "bytes",
+      "value": 7992,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tiny-radius-001/linux-aarch64/step-hdf/mercury/peak_rss_kib",
+      "kind": "peak",
+      "value": 12820,
+      "unit": "kib",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "(artefact)/linux-aarch64/pvec/mercury/wasm_gz_bytes",
+      "kind": "bytes",
+      "value": 92868,
+      "unit": "bytes",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "(artefact)/linux-aarch64/step-hdf/mercury/wasm_gz_bytes",
+      "kind": "bytes",
+      "value": 152677,
+      "unit": "bytes",
+      "host": "MERCURY"
+    }
+  ],
+  "combinedAt": "2026-12-17T04:03:31.631Z",
+  "integrity": {
+    "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "document": "sha256:469d3f1ba000a3291d739dcbf51aee7bb9135bf4eae49e1010c090a13712ab58"
+  }
+}
