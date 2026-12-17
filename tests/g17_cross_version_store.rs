@@ -190,41 +190,6 @@ fn verdict_of(
         .1
 }
 
-fn calm(doc: &mut Value) {
-    for cell in doc["cells"].as_array_mut().expect("cells") {
-        cell["machineLoad"]["loadAvg1m"] = json!(0.5);
-        cell["machineLoad"]["quiet"] = json!(true);
-    }
-}
-
-fn armed_rules(suite: &str) -> Value {
-    json!({
-        "schema": "libviprs-bench.rules",
-        "schemaVersion": 1,
-        "suite": suite,
-        "source": "test",
-        "adopt": {"primary_gain": 0.15, "max_regression": 0.05, "resolve": 3.0, "hard": []},
-        "spread": {"wall_s": 0.01, "peak_rss_bytes": 0.01},
-        "aaRuns": [],
-        "aaQuiet": true
-    })
-}
-
-fn armed_store(name: &str) -> PathBuf {
-    let mut docs = release_and_latest();
-    for (_, doc, _) in docs.iter_mut() {
-        calm(doc);
-    }
-    let dir = store(name, &docs);
-    let suite = dir.file_name().expect("name").to_string_lossy().to_string();
-    std::fs::write(
-        dir.join("rules.json"),
-        serde_json::to_string(&armed_rules(&suite)).expect("json"),
-    )
-    .expect("rules");
-    dir
-}
-
 #[test]
 fn the_baseline_row_has_no_verdict_and_the_other_two_have_one_per_timed_metric() {
     let dir = store("verdict-shape", &release_and_latest());
@@ -252,11 +217,69 @@ fn without_rules_the_timed_verdicts_are_unarmed_not_guessed() {
 
 #[test]
 fn with_armed_rules_each_row_is_judged_against_the_previous_pmtiles_row() {
-    let dir = armed_store("armed");
+    let mut docs = release_and_latest();
+    for (_, doc, _) in docs.iter_mut() {
+        for cell in doc["cells"].as_array_mut().expect("cells") {
+            cell["machineLoad"]["loadAvg1m"] = json!(0.5);
+            cell["machineLoad"]["quiet"] = json!(true);
+        }
+    }
+    let dir = store("armed", &docs);
+    let suite = dir.file_name().expect("name").to_string_lossy().to_string();
+    let rules = json!({
+        "schema": "libviprs-bench.rules",
+        "schemaVersion": 1,
+        "suite": suite,
+        "source": "test",
+        "adopt": {"primary_gain": 0.15, "max_regression": 0.05, "resolve": 3.0, "hard": []},
+        "spread": {"wall_s": 0.01, "peak_rss_bytes": 0.01},
+        "aaRuns": [],
+        "aaQuiet": true
+    });
+    std::fs::write(
+        dir.join("rules.json"),
+        serde_json::to_string(&rules).expect("json"),
+    )
+    .expect("rules");
     let rows = read(&dir).expect("rows");
     assert_eq!(verdict_of(&rows, "pvec", "wall_s"), Verdict::Regressed);
     assert_eq!(verdict_of(&rows, "gdal-cog", "wall_s"), Verdict::Improved);
     gone(&dir);
+}
+
+#[test]
+fn the_same_machine_with_a_different_warmup_is_not_comparable() {
+    let mut docs = release_and_latest();
+    docs[0].1["measurement"]["warmup"] = json!({"policy": "one-discarded-pass", "passes": 1});
+    let dir = store("other-warmup", &docs);
+    let rows = read(&dir).expect("rows");
+    for metric in ["wall_s", "peak_rss_bytes"] {
+        assert_eq!(verdict_of(&rows, "pvec", metric), Verdict::NotComparable);
+        assert_eq!(
+            verdict_of(&rows, "gdal-cog", metric),
+            Verdict::NotComparable
+        );
+    }
+    gone(&dir);
+}
+
+#[test]
+fn the_same_machine_with_other_generate_reps_or_statistic_is_not_comparable() {
+    for (pointer, other) in [
+        ("/reps/generate", json!(9)),
+        ("/interval/statistic", json!("p95")),
+    ] {
+        let mut docs = release_and_latest();
+        *docs[0].1["measurement"].pointer_mut(pointer).expect("field") = other;
+        let dir = store("other-protocol", &docs);
+        let rows = read(&dir).expect("rows");
+        assert_eq!(
+            verdict_of(&rows, "pvec", "wall_s"),
+            Verdict::NotComparable,
+            "{pointer}"
+        );
+        gone(&dir);
+    }
 }
 
 #[test]

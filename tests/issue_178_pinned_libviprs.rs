@@ -16,26 +16,15 @@ fn issue_178_ci_declares_a_full_libviprs_rev_and_both_jobs_fetch_it() {
         .expect("ci.yml declares LIBVIPRS_REV");
     assert_eq!(rev.len(), 40, "LIBVIPRS_REV is a full commit sha: {rev}");
     assert!(rev.chars().all(|c| c.is_ascii_hexdigit()), "{rev}");
-    let fetches = ci
-        .matches("fetch -q --depth 1 https://github.com/libviprs/libviprs.git \"$LIBVIPRS_REV\"")
-        .count();
-    assert_eq!(
-        fetches, 2,
-        "both jobs fetch the pinned rev, found {fetches}"
-    );
+    let fetches = ci.matches("fetch -q --depth 1 https://github.com/libviprs/libviprs.git \"$LIBVIPRS_REV\"").count();
+    assert_eq!(fetches, 2, "both jobs fetch the pinned rev, found {fetches}");
 }
 
 #[test]
 fn issue_178_ci_does_not_follow_a_branch_of_libviprs() {
     let ci = read(".github/workflows/ci.yml");
-    assert!(
-        !ci.contains("--branch"),
-        "ci.yml still clones a libviprs branch"
-    );
-    assert!(
-        !ci.contains("GITHUB_HEAD_REF"),
-        "ci.yml still picks libviprs by the PR branch name"
-    );
+    assert!(!ci.contains("--branch"), "ci.yml still clones a libviprs branch");
+    assert!(!ci.contains("GITHUB_HEAD_REF"), "ci.yml still picks libviprs by the PR branch name");
 }
 
 #[test]
@@ -51,10 +40,7 @@ fn issue_178_the_sibling_is_the_core_this_crate_stamps_and_locks() {
     let head = String::from_utf8(head.stdout).unwrap();
     let head = head.trim();
     let stamped = env!("LIBVIPRS_CORE_GIT_SHA");
-    assert!(
-        head.starts_with(stamped),
-        "stamped sha {stamped} is not the sibling HEAD {head}"
-    );
+    assert!(head.starts_with(stamped), "stamped sha {stamped} is not the sibling HEAD {head}");
     let manifest = fs::read_to_string(sibling.join("Cargo.toml")).unwrap();
     let version = manifest
         .lines()
@@ -63,8 +49,5 @@ fn issue_178_the_sibling_is_the_core_this_crate_stamps_and_locks() {
         .expect("sibling has a version");
     let lock = read("Cargo.lock");
     let entry = format!("name = \"libviprs\"\nversion = \"{version}\"");
-    assert!(
-        lock.contains(&entry),
-        "Cargo.lock does not lock libviprs {version}"
-    );
+    assert!(lock.contains(&entry), "Cargo.lock does not lock libviprs {version}");
 }

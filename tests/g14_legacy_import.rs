@@ -40,10 +40,7 @@ fn documents(dir: &Path) -> BTreeMap<String, String> {
     for entry in std::fs::read_dir(dir).expect("output directory") {
         let path = entry.expect("entry").path();
         found.insert(
-            path.file_name()
-                .expect("name")
-                .to_string_lossy()
-                .to_string(),
+            path.file_name().expect("name").to_string_lossy().to_string(),
             std::fs::read_to_string(&path).expect("document text"),
         );
     }
@@ -65,14 +62,8 @@ fn imported(name: &str) -> BTreeMap<String, Value> {
 }
 
 fn data_rows(doc: &Value) -> usize {
-    let path = legacy_root()
-        .join("pvec")
-        .join(doc["source"]["path"].as_str().expect("path"));
-    std::fs::read_to_string(path)
-        .expect("source file")
-        .lines()
-        .count()
-        - 1
+    let path = legacy_root().join("pvec").join(doc["source"]["path"].as_str().expect("path"));
+    std::fs::read_to_string(path).expect("source file").lines().count() - 1
 }
 
 fn find<'a>(docs: &'a BTreeMap<String, Value>, path: &str) -> Vec<&'a Value> {
@@ -95,10 +86,7 @@ fn tree_bytes(root: &Path) -> BTreeMap<String, String> {
                 stack.push(path);
             } else {
                 found.insert(
-                    path.strip_prefix(root)
-                        .expect("inside")
-                        .to_string_lossy()
-                        .to_string(),
+                    path.strip_prefix(root).expect("inside").to_string_lossy().to_string(),
                     std::fs::read_to_string(&path).expect("file text"),
                 );
             }
@@ -119,15 +107,9 @@ fn the_e14_aa_layout_and_geometry_rows_match_their_source_files() {
         assert_eq!(doc["source"]["rows"], expected);
         let taken = doc["rows"].as_array().expect("rows").len();
         let not_taken = doc["notTaken"].as_array().expect("notTaken").len();
-        let apart = doc["outOfPlainRange"]
-            .as_array()
-            .expect("outOfPlainRange")
-            .len();
+        let apart = doc["outOfPlainRange"].as_array().expect("outOfPlainRange").len();
         assert_eq!(taken + not_taken + apart, expected);
-        assert!(
-            not_taken > 0,
-            "a cell the source left empty is kept as not taken"
-        );
+        assert!(not_taken > 0, "a cell the source left empty is kept as not taken");
     }
 }
 
@@ -146,10 +128,7 @@ fn an_e14b_step_run_has_ninety_source_rows_and_every_metric_cell() {
         assert_eq!(doc["source"]["rows"], 90, "{path}");
         let taken = doc["rows"].as_array().expect("rows").len();
         let not_taken = doc["notTaken"].as_array().expect("notTaken").len();
-        let apart = doc["outOfPlainRange"]
-            .as_array()
-            .expect("outOfPlainRange")
-            .len();
+        let apart = doc["outOfPlainRange"].as_array().expect("outOfPlainRange").len();
         assert_eq!(taken + not_taken + apart, 90 * 8, "{path}");
     }
 }
@@ -162,15 +141,9 @@ fn every_document_names_its_file_its_commit_and_its_era() {
         assert_eq!(doc["legacy"], true, "{file}");
         let source = &doc["source"];
         let repo = source["repo"].as_str().expect("source repo");
-        assert!(
-            ["libviprs/pvec", "libviprs/libviprs"].contains(&repo),
-            "{file}"
-        );
+        assert!(["libviprs/pvec", "libviprs/libviprs"].contains(&repo), "{file}");
         let commit = source["commit"].as_str().expect("source commit");
-        assert!(
-            commit.len() == 40 && commit.bytes().all(|b| b.is_ascii_hexdigit()),
-            "{file}"
-        );
+        assert!(commit.len() == 40 && commit.bytes().all(|b| b.is_ascii_hexdigit()), "{file}");
         assert!(
             legacy_root()
                 .join(repo.rsplit('/').next().expect("repo name"))
@@ -185,19 +158,13 @@ fn every_document_names_its_file_its_commit_and_its_era() {
             "/protocol/statistic",
         ] {
             assert!(
-                doc.pointer(path)
-                    .and_then(Value::as_str)
-                    .is_some_and(|s| !s.is_empty()),
+                doc.pointer(path).and_then(Value::as_str).is_some_and(|s| !s.is_empty()),
                 "{file} has no {path}"
             );
         }
-        assert!(
-            doc["rows"]
-                .as_array()
-                .expect("rows")
-                .iter()
-                .all(|row| { row["host"].as_str().is_some_and(|h| !h.is_empty()) })
-        );
+        assert!(doc["rows"].as_array().expect("rows").iter().all(|row| {
+            row["host"].as_str().is_some_and(|h| !h.is_empty())
+        }));
     }
 }
 
@@ -214,14 +181,8 @@ fn no_imported_run_is_marked_quiet_or_carries_a_load_it_never_had() {
 #[test]
 fn a_disturbed_run_is_archived_as_disturbed_and_is_never_a_baseline() {
     let docs = imported("disturbed");
-    let first = find(
-        &docs,
-        "docs/bench/e14/baseline/linux-aarch64/layout.rows.csv",
-    );
-    let rerun = find(
-        &docs,
-        "docs/bench/e14/baseline-rerun/linux-aarch64/layout.rows.csv",
-    );
+    let first = find(&docs, "docs/bench/e14/baseline/linux-aarch64/layout.rows.csv");
+    let rerun = find(&docs, "docs/bench/e14/baseline-rerun/linux-aarch64/layout.rows.csv");
     assert_eq!(first[0]["disturbed"], true);
     assert_ne!(first[0]["role"], "baseline");
     assert_eq!(rerun[0]["disturbed"], false);
@@ -270,28 +231,16 @@ fn the_p8_rows_are_split_by_arch_and_never_merged_across_it() {
     for doc in &layout {
         let arch = doc["provenance"]["arch"].as_str().expect("arch");
         let host = doc["provenance"]["hostName"].as_str().expect("host");
-        assert_eq!(
-            (arch, host),
-            match arch {
-                "x86_64" => ("x86_64", "MARS"),
-                _ => ("aarch64", "MERCURY"),
-            }
-        );
-        assert!(
-            doc["rows"]
-                .as_array()
-                .expect("rows")
-                .iter()
-                .all(|r| r["host"] == host)
-        );
+        assert_eq!((arch, host), match arch {
+            "x86_64" => ("x86_64", "MARS"),
+            _ => ("aarch64", "MERCURY"),
+        });
+        assert!(doc["rows"].as_array().expect("rows").iter().all(|r| r["host"] == host));
         assert_eq!(doc["legacy"], true);
         total += doc["source"]["rows"].as_u64().expect("rows");
     }
     assert_eq!(total as usize, data_rows(layout[0]));
-    assert_ne!(
-        layout[0]["provenance"]["arch"],
-        layout[1]["provenance"]["arch"]
-    );
+    assert_ne!(layout[0]["provenance"]["arch"], layout[1]["provenance"]["arch"]);
 }
 
 #[test]
@@ -301,13 +250,7 @@ fn legacy_time_rows_off_mercury_are_admitted_only_as_legacy() {
         .values()
         .find(|d| d["provenance"]["hostName"] == "MARS")
         .expect("a MARS document");
-    assert!(
-        doc["rows"]
-            .as_array()
-            .expect("rows")
-            .iter()
-            .any(|r| r["kind"] == "time")
-    );
+    assert!(doc["rows"].as_array().expect("rows").iter().any(|r| r["kind"] == "time"));
     assert_eq!(codes(doc), Vec::<&str>::new());
     let mut live = doc.clone();
     live["legacy"] = json!(false);
@@ -342,11 +285,7 @@ fn the_import_is_deterministic_and_archiving_it_twice_changes_no_byte() {
             "--root",
             root.to_str().expect("root"),
         ]);
-        assert!(
-            door.status.success(),
-            "{file}: {}",
-            String::from_utf8_lossy(&door.stderr)
-        );
+        assert!(door.status.success(), "{file}: {}", String::from_utf8_lossy(&door.stderr));
     }
     let before = tree_bytes(&root);
     for file in one.keys() {
@@ -412,18 +351,8 @@ fn the_libviprs_baseline_is_one_document_per_platform_and_never_merged_across_ar
             .iter()
             .map(|r| r["cell"]["key"].as_str().expect("row key"))
             .collect();
-        assert_eq!(
-            keys.len(),
-            expected,
-            "every source row yields a metric: {platform}"
-        );
-        assert!(
-            doc["rows"]
-                .as_array()
-                .expect("rows")
-                .iter()
-                .all(|r| r["host"] == host)
-        );
+        assert_eq!(keys.len(), expected, "every source row yields a metric: {platform}");
+        assert!(doc["rows"].as_array().expect("rows").iter().all(|r| r["host"] == host));
     }
 }
 
@@ -449,10 +378,7 @@ fn a_baseline_row_keeps_its_numbers_its_kinds_and_its_blanks() {
     assert_eq!(metric("tracked_peak")["kind"], "peak");
     assert_eq!(metric("artifact_bytes")["kind"], "bytes");
     let wall = metric("wall_secs_median");
-    assert_eq!(
-        (wall["kind"].as_str(), wall["unit"].as_str()),
-        (Some("time"), Some("s"))
-    );
+    assert_eq!((wall["kind"].as_str(), wall["unit"].as_str()), (Some("time"), Some("s")));
     assert_eq!(wall["value"], 0.194903428);
     assert_eq!(metric("wall_secs_max")["value"], 0.195496465);
     assert_eq!(metric("entities")["kind"], "count");
@@ -470,24 +396,9 @@ fn a_baseline_row_keeps_its_numbers_its_kinds_and_its_blanks() {
 fn the_progressive_csvs_are_imported_by_host_and_the_copy_is_recorded_once() {
     let docs = imported("progressive");
     for (path, role, disturbed, expected) in [
-        (
-            "docs/bench/e14/aa/linux-aarch64/progressive.rows.csv",
-            "aa-1",
-            false,
-            6413,
-        ),
-        (
-            "docs/bench/e14/aa/linux-aarch64/run2/progressive.rows.csv",
-            "aa-2",
-            false,
-            6413,
-        ),
-        (
-            "docs/bench/e14/baseline/linux-aarch64/progressive.rows.csv",
-            "history",
-            false,
-            6413,
-        ),
+        ("docs/bench/e14/aa/linux-aarch64/progressive.rows.csv", "aa-1", false, 6413),
+        ("docs/bench/e14/aa/linux-aarch64/run2/progressive.rows.csv", "aa-2", false, 6413),
+        ("docs/bench/e14/baseline/linux-aarch64/progressive.rows.csv", "history", false, 6413),
     ] {
         let found = find(&docs, path);
         assert_eq!(found.len(), 1, "{path}");
@@ -502,20 +413,9 @@ fn the_progressive_csvs_are_imported_by_host_and_the_copy_is_recorded_once() {
         assert_eq!(doc["suite"], "pvec.progressive", "{path}");
         assert_eq!(codes(doc), Vec::<&str>::new(), "{path}");
     }
-    let baseline = find(
-        &docs,
-        "docs/bench/e14/baseline/linux-aarch64/progressive.rows.csv",
-    )[0];
-    assert!(
-        baseline["source"]["why"]
-            .as_str()
-            .is_some_and(|w| w.contains("load of that turn was not recorded"))
-    );
-    assert!(
-        baseline["source"]["hostFrom"]
-            .as_str()
-            .is_some_and(|w| w.contains("BASELINE.md"))
-    );
+    let baseline = find(&docs, "docs/bench/e14/baseline/linux-aarch64/progressive.rows.csv")[0];
+    assert!(baseline["source"]["why"].as_str().is_some_and(|w| w.contains("load of that turn was not recorded")));
+    assert!(baseline["source"]["hostFrom"].as_str().is_some_and(|w| w.contains("BASELINE.md")));
 
     let p8 = find(&docs, "docs/bench/p8/progressive.csv");
     assert_eq!(p8.len(), 2);
@@ -523,46 +423,23 @@ fn the_progressive_csvs_are_imported_by_host_and_the_copy_is_recorded_once() {
     for doc in &p8 {
         let arch = doc["provenance"]["arch"].as_str().expect("arch");
         let host = doc["provenance"]["hostName"].as_str().expect("host");
-        assert_eq!(
-            (arch, host),
-            match arch {
-                "x86_64" => ("x86_64", "MARS"),
-                _ => ("aarch64", "MERCURY"),
-            }
-        );
+        assert_eq!((arch, host), match arch {
+            "x86_64" => ("x86_64", "MARS"),
+            _ => ("aarch64", "MERCURY"),
+        });
         assert_eq!(doc["role"], "history");
         assert_eq!(doc["disturbed"], true);
-        assert!(
-            doc["source"]["why"]
-                .as_str()
-                .is_some_and(|w| w.contains("shared"))
-        );
-        assert!(
-            doc["source"]["hostFrom"]
-                .as_str()
-                .is_some_and(|w| w.contains("PROGRESSIVE.md"))
-        );
-        assert_eq!(
-            counted(doc),
-            doc["source"]["rows"].as_u64().expect("rows") as usize
-        );
-        assert!(
-            doc["rows"]
-                .as_array()
-                .expect("rows")
-                .iter()
-                .all(|r| r["host"] == host)
-        );
+        assert!(doc["source"]["why"].as_str().is_some_and(|w| w.contains("shared")));
+        assert!(doc["source"]["hostFrom"].as_str().is_some_and(|w| w.contains("PROGRESSIVE.md")));
+        assert_eq!(counted(doc), doc["source"]["rows"].as_u64().expect("rows") as usize);
+        assert!(doc["rows"].as_array().expect("rows").iter().all(|r| r["host"] == host));
         assert_eq!(codes(doc), Vec::<&str>::new());
         total += doc["source"]["rows"].as_u64().expect("rows") as usize;
     }
     assert_eq!(total, data_rows(p8[0]));
     assert_eq!(total, 1674);
 
-    assert!(
-        find(&docs, "docs/bench/progressive.csv").is_empty(),
-        "the copy is not imported twice"
-    );
+    assert!(find(&docs, "docs/bench/progressive.csv").is_empty(), "the copy is not imported twice");
     let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("archive/pvec-progressive/refused.json");
     let refused: Value =
         serde_json::from_str(&std::fs::read_to_string(&path).expect("refused.json")).expect("json");
@@ -573,11 +450,7 @@ fn the_progressive_csvs_are_imported_by_host_and_the_copy_is_recorded_once() {
     assert_eq!(entry["class"], "duplicate");
     assert_eq!(entry["source"]["path"], "docs/bench/progressive.csv");
     assert_eq!(entry["duplicateOf"], "docs/bench/p8/progressive.csv");
-    assert!(
-        entry["reason"]
-            .as_str()
-            .is_some_and(|r| r.contains("byte-identical") && !r.contains("no host"))
-    );
+    assert!(entry["reason"].as_str().is_some_and(|r| r.contains("byte-identical") && !r.contains("no host")));
     let pvec = legacy_root().join("pvec/docs/bench");
     assert_eq!(
         std::fs::read(pvec.join("progressive.csv")).expect("copy"),
@@ -606,13 +479,11 @@ fn md_import(name: &str) -> (PathBuf, BTreeMap<String, Value>) {
 }
 
 fn md_run<'a>(docs: &'a BTreeMap<String, Value>, id: &str) -> &'a Value {
-    docs.get(&format!("{id}.json"))
-        .unwrap_or_else(|| panic!("no document {id}"))
+    docs.get(&format!("{id}.json")).unwrap_or_else(|| panic!("no document {id}"))
 }
 
 fn md_refused<'a>(docs: &'a BTreeMap<String, Value>, id: &str) -> &'a Value {
-    docs.get(&format!("{id}.refused.json"))
-        .unwrap_or_else(|| panic!("no refused list {id}"))
+    docs.get(&format!("{id}.refused.json")).unwrap_or_else(|| panic!("no refused list {id}"))
 }
 
 fn counted(doc: &Value) -> usize {
@@ -642,20 +513,11 @@ fn the_one_mercury_table_that_is_not_a_transcript_is_one_document() {
     assert_eq!(doc["legacy"], true);
     assert_eq!(doc["suite"], "libviprs.pvec-convert");
     assert_eq!(doc["source"]["path"], "docs/pvec-benchmarks.md");
-    assert_eq!(
-        doc["source"]["commit"],
-        "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e"
-    );
+    assert_eq!(doc["source"]["commit"], "69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e");
     assert_eq!(doc["source"]["rows"], 16);
     assert_eq!(counted(doc), 32);
     assert_eq!(codes(doc), Vec::<&str>::new());
-    assert!(
-        doc["rows"]
-            .as_array()
-            .expect("rows")
-            .iter()
-            .all(|r| r["host"] == "MERCURY")
-    );
+    assert!(doc["rows"].as_array().expect("rows").iter().all(|r| r["host"] == "MERCURY"));
     let lines: std::collections::BTreeSet<u64> = doc["rows"]
         .as_array()
         .expect("rows")
@@ -664,9 +526,7 @@ fn the_one_mercury_table_that_is_not_a_transcript_is_one_document() {
         .collect();
     assert_eq!(lines.into_iter().collect::<Vec<_>>(), vec![360]);
     assert!(
-        !docs
-            .keys()
-            .any(|f| f.contains("-mars") || f.contains("-nas")),
+        !docs.keys().any(|f| f.contains("-mars") || f.contains("-nas")),
         "the x86_64 tables name MARS only in prose, never in a heading"
     );
 }
@@ -683,10 +543,7 @@ fn a_table_row_keeps_its_number_its_kind_and_its_unit() {
     };
     let cost = find("ns_per_instance", "1");
     assert_eq!(cost["value"], 1398.7);
-    assert_eq!(
-        (cost["kind"].as_str(), cost["unit"].as_str()),
-        (Some("time"), Some("ns"))
-    );
+    assert_eq!((cost["kind"].as_str(), cost["unit"].as_str()), (Some("time"), Some("ns")));
     assert_eq!(find("instances", "3")["value"], 65541);
     assert_eq!(find("instances", "3")["kind"], "count");
 }
@@ -708,14 +565,7 @@ fn the_pmtiles_sink_table_is_refused_until_the_new_arm64_turn_is_archived() {
     assert_eq!(sink["class"], "refused-by-runner");
     assert_eq!(sink["source"]["rows"], 4);
     let reason = sink["reason"].as_str().expect("reason");
-    for part in [
-        "#1849",
-        "line 901",
-        "428eaab5",
-        "8d1c4e45",
-        "2.3 to 2.6",
-        "#175 (G3.6)",
-    ] {
+    for part in ["#1849", "line 901", "428eaab5", "8d1c4e45", "2.3 to 2.6", "#175 (G3.6)"] {
         assert!(reason.contains(part), "{part}");
     }
     assert_eq!(sink["codes"], json!([]));
@@ -733,12 +583,7 @@ fn the_pmtiles_sink_table_is_refused_until_the_new_arm64_turn_is_archived() {
             }
             let text = std::fs::read_to_string(&path).expect("archive file");
             let doc: Value = serde_json::from_str(&text).expect("archive json");
-            assert_ne!(
-                doc["source"]["path"],
-                "docs/pmtiles-benchmarks.md",
-                "{}",
-                path.display()
-            );
+            assert_ne!(doc["source"]["path"], "docs/pmtiles-benchmarks.md", "{}", path.display());
         }
     }
 }
@@ -766,16 +611,9 @@ fn the_four_mercury_tables_that_repeat_the_baseline_json_are_refused_as_a_transc
             assert!(reason.contains(part), "{line}: {part}");
         }
     }
-    assert!(
-        !entries.iter().any(|e| e["source"]["line"] == 360),
-        "the block recursion sweep is imported"
-    );
+    assert!(!entries.iter().any(|e| e["source"]["line"] == 360), "the block recursion sweep is imported");
     let baseline = baseline_rows("aarch64-linux-mercury");
-    assert!(
-        baseline
-            .iter()
-            .any(|(key, _)| key.starts_with("provider/simple"))
-    );
+    assert!(baseline.iter().any(|(key, _)| key.starts_with("provider/simple")));
 }
 
 #[test]
@@ -794,10 +632,7 @@ fn every_suite_the_import_names_is_in_the_inventory() {
     let (_, md) = md_import("md-suites");
     for (file, doc) in imported("suites").iter().chain(md.iter()) {
         let suite = doc["suite"].as_str().expect("suite");
-        assert!(
-            ids.contains(&suite),
-            "{file} names {suite}, which bench/suites.json does not"
-        );
+        assert!(ids.contains(&suite), "{file} names {suite}, which bench/suites.json does not");
     }
 }
 
@@ -809,10 +644,7 @@ fn a_refusal_gives_the_reason_its_own_file_supports() {
         text.split(|c: char| !c.is_ascii_alphanumeric())
             .any(|word| host_names.contains(&word.to_uppercase().as_str()))
     };
-    for (id, path, total) in [
-        (PVEC_MD, "docs/pvec-benchmarks.md", 19),
-        (PMTILES_MD, "docs/pmtiles-benchmarks.md", 19),
-    ] {
+    for (id, path, total) in [(PVEC_MD, "docs/pvec-benchmarks.md", 19), (PMTILES_MD, "docs/pmtiles-benchmarks.md", 19)] {
         let lines = md_source_lines(path);
         let refused = md_refused(&docs, id);
         let entries = refused["refused"].as_array().expect("refused");
@@ -822,25 +654,14 @@ fn a_refusal_gives_the_reason_its_own_file_supports() {
             let reason = entry["reason"].as_str().expect("reason");
             let class = entry["class"].as_str().expect("class");
             let evidence = entry["evidenceLine"].as_u64().expect("evidenceLine") as usize;
-            assert!(
-                reason.contains(&format!("line {evidence}")),
-                "{id} {table}: {reason}"
-            );
+            assert!(reason.contains(&format!("line {evidence}")), "{id} {table}: {reason}");
             let cited = &lines[evidence - 1];
             if class == "host-in-prose" {
                 let host = host_names
                     .iter()
-                    .find(|h| {
-                        cited
-                            .to_uppercase()
-                            .split(|c: char| !c.is_ascii_alphanumeric())
-                            .any(|w| w == **h)
-                    })
+                    .find(|h| cited.to_uppercase().split(|c: char| !c.is_ascii_alphanumeric()).any(|w| w == **h))
                     .unwrap_or_else(|| panic!("{id} {table}: line {evidence} names no host"));
-                assert!(
-                    reason.contains(host) || reason.to_lowercase().contains(&host.to_lowercase()),
-                    "{id} {table}"
-                );
+                assert!(reason.contains(host) || reason.to_lowercase().contains(&host.to_lowercase()), "{id} {table}");
                 assert!(reason.contains("headings only"), "{id} {table}");
             }
             if class == "cpu-only" {
@@ -848,28 +669,15 @@ fn a_refusal_gives_the_reason_its_own_file_supports() {
                 assert!(!names_a_host(cited), "{id} {table}");
             }
             if class == "host-not-recorded" {
-                assert!(
-                    cited.contains("before the harness recorded a host"),
-                    "{id} {table}"
-                );
+                assert!(cited.contains("before the harness recorded a host"), "{id} {table}");
             }
             if reason.contains("cannot say which machine") {
-                let heading = (0..table)
-                    .rev()
-                    .find(|i| lines[*i].starts_with('#'))
-                    .expect("a heading");
+                let heading = (0..table).rev().find(|i| lines[*i].starts_with('#')).expect("a heading");
                 let prose = lines[heading..table].join("\n");
-                assert!(
-                    !names_a_host(&prose),
-                    "{id} {table}: its section names a host in prose"
-                );
+                assert!(!names_a_host(&prose), "{id} {table}: its section names a host in prose");
             }
             let hostless = ["host-in-prose", "cpu-only", "host-not-recorded"].contains(&class);
-            let expected: Vec<&str> = if hostless {
-                vec!["bench-run-field", "row-host"]
-            } else {
-                Vec::new()
-            };
+            let expected: Vec<&str> = if hostless { vec!["bench-run-field", "row-host"] } else { Vec::new() };
             let listed: Vec<&str> = entry["codes"]
                 .as_array()
                 .expect("codes")
@@ -898,17 +706,10 @@ fn the_admit_codes_a_hostless_table_gets_are_the_ones_the_refusals_carry() {
 #[test]
 fn the_committed_refused_lists_are_what_the_importer_writes() {
     let (_, docs) = md_import("md-committed");
-    for (id, dir) in [
-        (PVEC_MD, "libviprs-pvec-convert"),
-        (PMTILES_MD, "libviprs-pmtiles"),
-    ] {
-        let path = Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("archive")
-            .join(dir)
-            .join("refused.json");
+    for (id, dir) in [(PVEC_MD, "libviprs-pvec-convert"), (PMTILES_MD, "libviprs-pmtiles")] {
+        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("archive").join(dir).join("refused.json");
         let committed: Value =
-            serde_json::from_str(&std::fs::read_to_string(&path).expect("refused.json"))
-                .expect("json");
+            serde_json::from_str(&std::fs::read_to_string(&path).expect("refused.json")).expect("json");
         assert_eq!(&committed, md_refused(&docs, id), "{dir}");
     }
 }
@@ -919,10 +720,7 @@ fn the_table_import_is_deterministic_and_archives_through_storage_aggregate() {
     let (_, two) = md_import("md-twice-b");
     assert_eq!(one, two);
     let root = scratch("md-archive");
-    let runs: Vec<&String> = one
-        .keys()
-        .filter(|f| !f.ends_with(".refused.json"))
-        .collect();
+    let runs: Vec<&String> = one.keys().filter(|f| !f.ends_with(".refused.json")).collect();
     assert_eq!(runs.len(), 1);
     for file in &runs {
         let door = aggregate(&[
@@ -931,11 +729,7 @@ fn the_table_import_is_deterministic_and_archives_through_storage_aggregate() {
             "--root",
             root.to_str().expect("root"),
         ]);
-        assert!(
-            door.status.success(),
-            "{file}: {}",
-            String::from_utf8_lossy(&door.stderr)
-        );
+        assert!(door.status.success(), "{file}: {}", String::from_utf8_lossy(&door.stderr));
     }
     let before = tree_bytes(&root);
     for file in &runs {
@@ -948,11 +742,7 @@ fn the_table_import_is_deterministic_and_archives_through_storage_aggregate() {
         assert!(door.status.success(), "{file}");
     }
     assert_eq!(before, tree_bytes(&root));
-    assert!(
-        before
-            .keys()
-            .any(|k| k.starts_with("libviprs-pvec-convert/") && !k.ends_with("index.json"))
-    );
+    assert!(before.keys().any(|k| k.starts_with("libviprs-pvec-convert/") && !k.ends_with("index.json")));
 }
 
 #[test]
@@ -962,26 +752,15 @@ fn the_committed_archive_is_what_the_importer_writes() {
     for manifest in [legacy_root().join("sources.json"), md_manifest()] {
         let out = scratch("committed-archive-import");
         let run = import(&manifest, &out);
-        assert!(
-            run.status.success(),
-            "{}",
-            String::from_utf8_lossy(&run.stderr)
-        );
-        for file in documents(&out)
-            .keys()
-            .filter(|f| !f.ends_with(".refused.json"))
-        {
+        assert!(run.status.success(), "{}", String::from_utf8_lossy(&run.stderr));
+        for file in documents(&out).keys().filter(|f| !f.ends_with(".refused.json")) {
             let door = aggregate(&[
                 "--archive",
                 out.join(file).to_str().expect("path"),
                 "--root",
                 fresh.to_str().expect("root"),
             ]);
-            assert!(
-                door.status.success(),
-                "{file}: {}",
-                String::from_utf8_lossy(&door.stderr)
-            );
+            assert!(door.status.success(), "{file}: {}", String::from_utf8_lossy(&door.stderr));
         }
     }
     let legacy_rows = |dir: &Path| -> Vec<Value> {
@@ -995,19 +774,14 @@ fn the_committed_archive_is_what_the_importer_writes() {
             .map(|e| {
                 (
                     e["runId"].as_str().expect("runId").to_string(),
-                    e["documentDigest"]
-                        .as_str()
-                        .expect("documentDigest")
-                        .to_string(),
+                    e["documentDigest"].as_str().expect("documentDigest").to_string(),
                 )
             })
             .collect()
     };
     let files = |dir: &Path| -> Vec<String> {
-        let legacy_files: Vec<String> = legacy_rows(dir)
-            .iter()
-            .map(|e| e["file"].as_str().expect("file").to_string())
-            .collect();
+        let legacy_files: Vec<String> =
+            legacy_rows(dir).iter().map(|e| e["file"].as_str().expect("file").to_string()).collect();
         let mut names: Vec<String> = std::fs::read_dir(dir)
             .expect("suite directory")
             .map(|e| e.expect("entry").file_name().to_string_lossy().to_string())
@@ -1024,16 +798,9 @@ fn the_committed_archive_is_what_the_importer_writes() {
         }
         let name = dir.file_name().expect("name").to_string_lossy().to_string();
         let committed = committed_root.join(&name);
-        assert_eq!(
-            pairs(&dir),
-            pairs(&committed),
-            "{name}: runId and documentDigest"
-        );
+        assert_eq!(pairs(&dir), pairs(&committed), "{name}: runId and documentDigest");
         assert_eq!(files(&dir), files(&committed), "{name}: document files");
         suites += 1;
     }
-    assert!(
-        suites >= 6,
-        "the import touches at least the six suites it names, saw {suites}"
-    );
+    assert!(suites >= 6, "the import touches at least the six suites it names, saw {suites}");
 }
