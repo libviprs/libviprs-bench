@@ -39,11 +39,6 @@
 //! (the size must be the scan's and the overview count the pyramid's), and the zip is listed
 //! (the PNG entries must equal the pyramid's tile count). That is structural for the tools; it is
 //! not a pixel comparison, and the document does not claim one.
-//!
-//! # What was not run
-//!
-//! The architecture this host is not. `notRun` in the document's provenance names it with the
-//! reason, so a reader of the archive does not mistake a missing arch for a passing one.
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};

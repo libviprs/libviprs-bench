@@ -10,22 +10,7 @@ fn repo(path: &str) -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(path)
 }
 
-fn pinned_rev(workflow: &str) -> String {
-    std::fs::read_to_string(repo(workflow))
-        .unwrap_or_else(|e| panic!("{workflow}: {e}"))
-        .lines()
-        .find_map(|line| line.trim().strip_prefix("LIBVIPRS_REV:"))
-        .map(|rev| rev.trim().to_string())
-        .unwrap_or_else(|| panic!("{workflow} declares no LIBVIPRS_REV"))
-}
-
-fn is_commit(value: &Value) -> bool {
-    value
-        .as_str()
-        .is_some_and(|s| s.len() == 40 && s.chars().all(|c| c.is_ascii_hexdigit()))
-}
-
-fn pvec_sink_arm64_documents() -> Vec<(Value, Value)> {
+fn the_document() -> (Value, Value) {
     let mut found = Vec::new();
     for dir in std::fs::read_dir(repo("archive")).expect("the archive directory") {
         let dir = dir.unwrap().path();
@@ -51,11 +36,6 @@ fn pvec_sink_arm64_documents() -> Vec<(Value, Value)> {
             }
         }
     }
-    found
-}
-
-fn the_document() -> (Value, Value) {
-    let mut found = pvec_sink_arm64_documents();
     assert_eq!(
         found.len(),
         1,
@@ -79,7 +59,13 @@ fn ci_and_storage_measured_pin_the_epic_e_tip() {
         ".github/workflows/ci.yml",
         ".github/workflows/storage-measured.yml",
     ] {
-        assert_eq!(pinned_rev(workflow), EPIC_E_TIP, "{workflow}");
+        let pinned = std::fs::read_to_string(repo(workflow))
+            .unwrap_or_else(|e| panic!("{workflow}: {e}"))
+            .lines()
+            .find_map(|line| line.trim().strip_prefix("LIBVIPRS_REV:"))
+            .map(|rev| rev.trim().to_string())
+            .unwrap_or_else(|| panic!("{workflow} declares no LIBVIPRS_REV"));
+        assert_eq!(pinned, EPIC_E_TIP, "{workflow}");
     }
 }
 
@@ -87,16 +73,15 @@ fn ci_and_storage_measured_pin_the_epic_e_tip() {
 fn an_arm64_pvec_sink_document_with_real_commits_is_archived() {
     let (_, doc) = the_document();
     let provenance = &doc["provenance"];
-    assert!(
-        is_commit(&provenance["commit"]),
-        "harness commit {:?}",
-        provenance["commit"]
-    );
-    assert!(
-        is_commit(&provenance["library"]["commit"]),
-        "library commit {:?}",
-        provenance["library"]["commit"]
-    );
+    for (what, commit) in [
+        ("harness", &provenance["commit"]),
+        ("library", &provenance["library"]["commit"]),
+    ] {
+        let is_commit = commit
+            .as_str()
+            .is_some_and(|s| s.len() == 40 && s.chars().all(|c| c.is_ascii_hexdigit()));
+        assert!(is_commit, "{what} commit {commit:?}");
+    }
     assert_eq!(provenance["dirty"], false);
     assert_eq!(provenance["library"]["dirty"], false);
     assert_eq!(provenance["library"]["commit"], EPIC_E_TIP);
