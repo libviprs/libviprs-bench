@@ -7,7 +7,6 @@ use crate::storage::integrity::parse_document;
 use crate::storage::verdict::{Metric, Verdict};
 
 const SUITE_ID: &str = "bench.storage";
-const TIMED_METRICS: [&str; 2] = ["wall_s", "peak_rss_bytes"];
 
 #[derive(Debug)]
 pub struct StoreRow {
@@ -69,7 +68,11 @@ fn run_document(doc: &Value, backend: &str) -> Result<Value, String> {
             "arch": provenance["arch"],
             "cpuModel": provenance["cpuModel"],
         },
-        "protocol": doc["measurement"],
+        "protocol": {
+            "warmups": doc["measurement"]["warmup"],
+            "runs": doc["measurement"]["reps"]["generate"],
+            "statistic": doc["measurement"]["interval"]["statistic"],
+        },
         "fixtures": [{"id": format!("{SUITE_ID}/storage"), "digest": fixture}],
         "load": {"before": load},
         "rows": [
@@ -80,6 +83,7 @@ fn run_document(doc: &Value, backend: &str) -> Result<Value, String> {
 }
 
 fn timed_metrics() -> Result<Vec<Metric>, String> {
+    let timed = ["wall_s", "peak_rss_bytes"];
     let inventory: Value = serde_json::from_str(include_str!("../bench/suites.json"))
         .map_err(|e| format!("bench/suites.json does not parse: {e}"))?;
     let metrics = inventory["suites"]
@@ -93,7 +97,7 @@ fn timed_metrics() -> Result<Vec<Metric>, String> {
         .map_err(|e| format!("the metrics of {SUITE_ID} do not parse: {e}"))?;
     Ok(metrics
         .into_iter()
-        .filter(|m| TIMED_METRICS.contains(&m.name.as_str()))
+        .filter(|m| timed.contains(&m.name.as_str()))
         .collect())
 }
 

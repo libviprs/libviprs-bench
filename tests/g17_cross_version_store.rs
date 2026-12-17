@@ -270,7 +270,9 @@ fn the_same_machine_with_other_generate_reps_or_statistic_is_not_comparable() {
         ("/interval/statistic", json!("p95")),
     ] {
         let mut docs = release_and_latest();
-        *docs[0].1["measurement"].pointer_mut(pointer).expect("field") = other;
+        *docs[0].1["measurement"]
+            .pointer_mut(pointer)
+            .expect("field") = other;
         let dir = store("other-protocol", &docs);
         let rows = read(&dir).expect("rows");
         assert_eq!(
