@@ -19,12 +19,27 @@ fn main() {
             std::process::exit(1);
         });
         println!(
-            "| row | version | commit | arch | wall ms | peak RSS bytes | output bytes | tool version |"
+            "| row | version | commit | arch | wall ms | peak RSS bytes | output bytes | tool version | verdict |"
         );
-        println!("|---|---|---|---|---|---|---|---|");
+        println!("|---|---|---|---|---|---|---|---|---|");
         for r in &rows {
+            let verdict = if r.verdicts.is_empty() {
+                "baseline".to_string()
+            } else {
+                r.verdicts
+                    .iter()
+                    .map(|(metric, v)| {
+                        let word = serde_json::to_value(v).ok();
+                        format!(
+                            "{metric} {}",
+                            word.as_ref().and_then(|w| w.as_str()).unwrap_or("")
+                        )
+                    })
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            };
             println!(
-                "| {} | {} | {} | {} | {:.2} | {:.0} | {:.0} | {} |",
+                "| {} | {} | {} | {} | {:.2} | {:.0} | {:.0} | {} | {} |",
                 r.label,
                 r.version,
                 &r.commit[..r.commit.len().min(8)],
@@ -32,7 +47,8 @@ fn main() {
                 r.wall_ms,
                 r.peak_rss_bytes,
                 r.output_bytes,
-                r.tool_version.as_deref().unwrap_or("")
+                r.tool_version.as_deref().unwrap_or(""),
+                verdict
             );
         }
         return;

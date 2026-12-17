@@ -1,6 +1,7 @@
 use std::path::{Path, PathBuf};
 
 use libviprs_bench::cross_version_store::read;
+use libviprs_bench::storage::verdict::Verdict;
 use serde_json::{Value, json};
 
 const REAL_DOCUMENT: &str =
@@ -171,5 +172,145 @@ fn the_real_archive_storage_puts_the_pvec_row_next_to_the_previous_pmtiles_row_a
     assert_eq!(
         gdal.tool_version.as_deref(),
         Some("GDAL 3.6.2, released 2023/01/02")
+    );
+}
+
+fn verdict_of(
+    rows: &[libviprs_bench::cross_version_store::StoreRow],
+    label: &str,
+    metric: &str,
+) -> Verdict {
+    rows.iter()
+        .find(|r| r.label == label)
+        .unwrap_or_else(|| panic!("no {label} row"))
+        .verdicts
+        .iter()
+        .find(|(name, _)| name == metric)
+        .unwrap_or_else(|| panic!("no {metric} verdict on the {label} row"))
+        .1
+}
+
+#[test]
+fn the_baseline_row_has_no_verdict_and_the_other_two_have_one_per_timed_metric() {
+    let dir = store("verdict-shape", &release_and_latest());
+    let rows = read(&dir).expect("rows");
+    assert!(rows[1].verdicts.is_empty(), "{:?}", rows[1].verdicts);
+    for row in [&rows[0], &rows[2]] {
+        let names: Vec<&str> = row.verdicts.iter().map(|(n, _)| n.as_str()).collect();
+        assert_eq!(names, ["peak_rss_bytes", "wall_s"], "{}", row.label);
+    }
+    gone(&dir);
+}
+
+#[test]
+fn without_rules_the_timed_verdicts_are_unarmed_not_guessed() {
+    let dir = store("unarmed", &release_and_latest());
+    let rows = read(&dir).expect("rows");
+    assert_eq!(verdict_of(&rows, "pvec", "wall_s"), Verdict::Unarmed);
+    assert_eq!(verdict_of(&rows, "gdal-cog", "wall_s"), Verdict::Unarmed);
+    assert_eq!(
+        verdict_of(&rows, "pvec", "peak_rss_bytes"),
+        Verdict::Unarmed
+    );
+    gone(&dir);
+}
+
+#[test]
+fn with_armed_rules_each_row_is_judged_against_the_previous_pmtiles_row() {
+    let mut docs = release_and_latest();
+    for (_, doc, _) in docs.iter_mut() {
+        for cell in doc["cells"].as_array_mut().expect("cells") {
+            cell["machineLoad"]["loadAvg1m"] = json!(0.5);
+            cell["machineLoad"]["quiet"] = json!(true);
+        }
+    }
+    let dir = store("armed", &docs);
+    let suite = dir.file_name().expect("name").to_string_lossy().to_string();
+    let rules = json!({
+        "schema": "libviprs-bench.rules",
+        "schemaVersion": 1,
+        "suite": suite,
+        "source": "test",
+        "adopt": {"primary_gain": 0.15, "max_regression": 0.05, "resolve": 3.0, "hard": []},
+        "spread": {"wall_s": 0.01, "peak_rss_bytes": 0.01},
+        "aaRuns": [],
+        "aaQuiet": true
+    });
+    std::fs::write(
+        dir.join("rules.json"),
+        serde_json::to_string(&rules).expect("json"),
+    )
+    .expect("rules");
+    let rows = read(&dir).expect("rows");
+    assert_eq!(verdict_of(&rows, "pvec", "wall_s"), Verdict::Regressed);
+    assert_eq!(verdict_of(&rows, "gdal-cog", "wall_s"), Verdict::Improved);
+    gone(&dir);
+}
+
+#[test]
+fn the_same_machine_with_a_different_warmup_is_not_comparable() {
+    let mut docs = release_and_latest();
+    docs[0].1["measurement"]["warmup"] = json!({"policy": "one-discarded-pass", "passes": 1});
+    let dir = store("other-warmup", &docs);
+    let rows = read(&dir).expect("rows");
+    for metric in ["wall_s", "peak_rss_bytes"] {
+        assert_eq!(verdict_of(&rows, "pvec", metric), Verdict::NotComparable);
+        assert_eq!(
+            verdict_of(&rows, "gdal-cog", metric),
+            Verdict::NotComparable
+        );
+    }
+    gone(&dir);
+}
+
+#[test]
+fn the_same_machine_with_other_generate_reps_or_statistic_is_not_comparable() {
+    for (pointer, other) in [
+        ("/reps/generate", json!(9)),
+        ("/interval/statistic", json!("p95")),
+    ] {
+        let mut docs = release_and_latest();
+        *docs[0].1["measurement"]
+            .pointer_mut(pointer)
+            .expect("field") = other;
+        let dir = store("other-protocol", &docs);
+        let rows = read(&dir).expect("rows");
+        assert_eq!(
+            verdict_of(&rows, "pvec", "wall_s"),
+            Verdict::NotComparable,
+            "{pointer}"
+        );
+        gone(&dir);
+    }
+}
+
+#[test]
+fn a_row_from_another_machine_is_not_comparable_to_the_pmtiles_row() {
+    let mut docs = release_and_latest();
+    docs[1].1["provenance"]["arch"] = json!("aarch64");
+    docs[1].1["provenance"]["cpuModel"] = json!("another cpu");
+    let dir = store("other-machine", &docs);
+    let rows = read(&dir).expect("rows");
+    for metric in ["wall_s", "peak_rss_bytes"] {
+        assert_eq!(verdict_of(&rows, "pvec", metric), Verdict::NotComparable);
+        assert_eq!(
+            verdict_of(&rows, "gdal-cog", metric),
+            Verdict::NotComparable
+        );
+    }
+    gone(&dir);
+}
+
+#[test]
+fn the_real_archive_pairs_an_arm64_pvec_row_with_an_x86_64_pmtiles_row_and_says_not_comparable() {
+    let rows = read(&archive_storage()).expect("real archive");
+    assert_eq!(verdict_of(&rows, "pvec", "wall_s"), Verdict::NotComparable);
+    assert_eq!(
+        verdict_of(&rows, "pvec", "peak_rss_bytes"),
+        Verdict::NotComparable
+    );
+    assert_eq!(
+        verdict_of(&rows, "gdal-cog", "wall_s"),
+        Verdict::NotComparable
     );
 }
