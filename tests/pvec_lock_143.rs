@@ -16,7 +16,8 @@ fn lock_names_the_registry_pvec_crates_for_every_pvec_crate_the_manifest_declare
             manifest.contains(&format!("version = \"={PVEC_VERSION}\"")),
             "Cargo.toml no longer pins {PVEC_VERSION}"
         );
-        let stanza = format!("name = \"{name}\"\nversion = \"{PVEC_VERSION}\"\nsource = \"{registry}\"");
+        let stanza =
+            format!("name = \"{name}\"\nversion = \"{PVEC_VERSION}\"\nsource = \"{registry}\"");
         assert!(
             lock.contains(&stanza),
             "Cargo.lock has no stanza for {name} at {PVEC_VERSION}"
@@ -68,7 +69,10 @@ fn pvec_stage_needs_no_token_because_every_git_dependency_is_public() {
         ".netrc",
         ".git-credentials",
     ] {
-        assert!(!stage.contains(forbidden), "pvec stage still carries {forbidden}");
+        assert!(
+            !stage.contains(forbidden),
+            "pvec stage still carries {forbidden}"
+        );
     }
     for document in [&dockerfile, &readme] {
         assert!(

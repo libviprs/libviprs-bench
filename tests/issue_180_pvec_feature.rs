@@ -24,10 +24,7 @@ fn ci_checks_the_pvec_feature() {
 #[test]
 fn the_pvec_cell_runs_in_the_check_job() {
     let ci = read(".github/workflows/ci.yml");
-    let check_job = ci
-        .split("\n  test:")
-        .next()
-        .expect("check job");
+    let check_job = ci.split("\n  test:").next().expect("check job");
     assert!(
         check_job.contains("cargo check --lib --bins --features pvec"),
         "the pvec cell is not in the check job"
@@ -57,7 +54,10 @@ fn the_pvec_versions_are_the_ones_libviprs_declares() {
         return;
     };
     let manifest = read("Cargo.toml");
-    for (ours, theirs) in [("pvec-facade", "pvec-facade"), ("pvec-geometry", "pvec-geometry")] {
+    for (ours, theirs) in [
+        ("pvec-facade", "pvec-facade"),
+        ("pvec-geometry", "pvec-geometry"),
+    ] {
         let want = declared_version(&libviprs, theirs).expect(theirs);
         assert_eq!(
             declared_version(&manifest, ours).as_deref(),
