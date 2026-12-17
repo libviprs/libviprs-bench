@@ -110,5 +110,41 @@
     "hostName": "MERCURY",
     "legacy": true,
     "disturbed": false
+  },
+  {
+    "runId": "20261217T014821Z-b3f8a970d5d6e9d30707c99df0dbdaea27a6c705-db959c6e",
+    "documentDigest": "sha256:b758793d7d4aabfedb653bbdad8748816de06c05d1ca85ed2e02e49f2bf76dd8",
+    "startedAt": "2026-12-17T01:48:21.000Z",
+    "libraryCommit": null,
+    "emulated": false,
+    "fsType": null,
+    "file": "20261217T014821Z-b3f8a970d5d6e9d30707c99df0dbdaea27a6c705-db959c6e.json",
+    "suite": "pvec.layout",
+    "role": "aa-1",
+    "hostName": "MERCURY"
+  },
+  {
+    "runId": "20261217T015842Z-b3f8a970d5d6e9d30707c99df0dbdaea27a6c705-db959c6e",
+    "documentDigest": "sha256:a6ef2c319550087dfd945e125495ff46ff8d53d622b4f8922bcbd466765004a6",
+    "startedAt": "2026-12-17T01:58:42.000Z",
+    "libraryCommit": null,
+    "emulated": false,
+    "fsType": null,
+    "file": "20261217T015842Z-b3f8a970d5d6e9d30707c99df0dbdaea27a6c705-db959c6e.json",
+    "suite": "pvec.layout",
+    "role": "aa-2",
+    "hostName": "MERCURY"
+  },
+  {
+    "runId": "20261217T020957Z-b3f8a970d5d6e9d30707c99df0dbdaea27a6c705-db959c6e",
+    "documentDigest": "sha256:0783f59e5d31165db325813e338c9ca5d09bbe98a822a312e5727fb601c3225e",
+    "startedAt": "2026-12-17T02:09:57.000Z",
+    "libraryCommit": null,
+    "emulated": false,
+    "fsType": null,
+    "file": "20261217T020957Z-b3f8a970d5d6e9d30707c99df0dbdaea27a6c705-db959c6e.json",
+    "suite": "pvec.layout",
+    "role": "baseline",
+    "hostName": "MERCURY"
   }
 ]
