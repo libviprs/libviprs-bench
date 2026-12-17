@@ -3,6 +3,9 @@
     "suite": "engines"
   },
   {
+    "suite": "libviprs-conv-fixed"
+  },
+  {
     "suite": "libviprs-pvec-convert"
   },
   {

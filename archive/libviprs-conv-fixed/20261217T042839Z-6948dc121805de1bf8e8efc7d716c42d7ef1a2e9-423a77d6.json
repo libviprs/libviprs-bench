@@ -1,0 +1,198 @@
+{
+  "corpusLockDigest": null,
+  "family": "bench-run",
+  "finishedAt": "2026-12-17T04:28:39.751Z",
+  "fixtures": [
+    {
+      "digest": "sha256:6d9cc5ecdf3eafede730266e98e24820dd9d39a3ef4bf323803dbfa28f0fdc80",
+      "id": "libviprs.conv-fixed/rgb8-4096x4096-lcg"
+    }
+  ],
+  "harness": {
+    "commit": "6948dc121805de1bf8e8efc7d716c42d7ef1a2e9",
+    "driver": "examples/conv_fixed_row.rs",
+    "name": "conv-fixed-row",
+    "queueJob": "libviprs-g34-conv-fixed",
+    "ticket": null,
+    "version": "0.7.0"
+  },
+  "load": {
+    "after": {
+      "at": "2026-12-17T04:28:39.771Z",
+      "cores": 4,
+      "loadAvg1m": 0.72
+    },
+    "before": {
+      "at": "2026-12-17T04:28:39.751Z",
+      "cores": 4,
+      "loadAvg1m": 0.72
+    },
+    "during": [
+      {
+        "at": "2026-12-17T04:28:39.751Z",
+        "cores": 4,
+        "loadAvg1m": 0.72
+      }
+    ]
+  },
+  "protocol": {
+    "runs": 9,
+    "statistic": "median",
+    "warmups": 1
+  },
+  "provenance": {
+    "allowDirty": false,
+    "arch": "aarch64",
+    "commit": "6948dc121805de1bf8e8efc7d716c42d7ef1a2e9",
+    "containerLimits": {
+      "cpus": "4",
+      "memory": "8g"
+    },
+    "cpuModel": "unknown",
+    "dirty": false,
+    "emulated": false,
+    "hostName": "MERCURY",
+    "kernel": "6.8.0-117-generic",
+    "library": {
+      "commit": "6948dc121805de1bf8e8efc7d716c42d7ef1a2e9",
+      "dirty": false
+    },
+    "lockfileHash": "sha256:01ee3e5c36342bbe627d0230a4b52f3bed3520df289155db7409625bece67812",
+    "ncpu": 4,
+    "node": {
+      "buildFlags": "",
+      "buildProfile": "release",
+      "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+      "debugAssertions": false,
+      "features": [
+        "dwg-acadrust"
+      ],
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "rustflags": ""
+    },
+    "os": "linux",
+    "pvec": null
+  },
+  "role": "candidate",
+  "rows": [
+    {
+      "cell": {
+        "format": "Rgb8",
+        "height": 4096,
+        "kernel": "gauss_s1.4",
+        "width": 4096
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 1187.26927,
+      "metric": "integer_ms",
+      "min": 1176.7765809999999,
+      "samples": [
+        1184.353464,
+        1179.763675,
+        1179.220098,
+        1183.267893,
+        1176.7765809999999,
+        1187.26927,
+        1184.620672,
+        1179.57618,
+        1177.846405
+      ],
+      "unit": "ms",
+      "unstable": false,
+      "value": 1179.763675
+    },
+    {
+      "cell": {
+        "format": "Rgb8",
+        "height": 4096,
+        "kernel": "gauss_s1.4",
+        "width": 4096
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 1127.013568,
+      "metric": "fixed_ms",
+      "min": 1121.737996,
+      "samples": [
+        1125.0860870000001,
+        1126.996568,
+        1121.801577,
+        1127.013568,
+        1123.419812,
+        1123.764518,
+        1125.43771,
+        1121.737996,
+        1123.935475
+      ],
+      "unit": "ms",
+      "unstable": false,
+      "value": 1123.935475
+    },
+    {
+      "cell": {
+        "format": "Rgb8",
+        "height": 4096,
+        "kernel": "box5",
+        "width": 4096
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 714.342713,
+      "metric": "integer_ms",
+      "min": 704.043647,
+      "samples": [
+        710.0751290000001,
+        710.820123,
+        711.4662000000001,
+        704.043647,
+        714.342713,
+        705.366842,
+        706.2162509999999,
+        708.599603,
+        711.591282
+      ],
+      "unit": "ms",
+      "unstable": false,
+      "value": 710.0751290000001
+    },
+    {
+      "cell": {
+        "format": "Rgb8",
+        "height": 4096,
+        "kernel": "box5",
+        "width": 4096
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 655.9469489999999,
+      "metric": "fixed_ms",
+      "min": 651.8656149999999,
+      "samples": [
+        655.542536,
+        655.9469489999999,
+        652.051862,
+        653.022312,
+        653.43439,
+        651.8656149999999,
+        653.450432,
+        653.942636,
+        652.483941
+      ],
+      "unit": "ms",
+      "unstable": false,
+      "value": 653.43439
+    }
+  ],
+  "schema": "bench-run",
+  "schemaVersion": 1,
+  "startedAt": "2026-12-17T04:28:39.751Z",
+  "suite": "libviprs.conv-fixed",
+  "combinedAt": "2026-12-17T04:33:04.995Z",
+  "integrity": {
+    "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "document": "sha256:71671daa6576985b248718b5764b5ff54d832c21737021fe88abb94845a56444"
+  }
+}
