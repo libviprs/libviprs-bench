@@ -39,11 +39,6 @@
 //! (the size must be the scan's and the overview count the pyramid's), and the zip is listed
 //! (the PNG entries must equal the pyramid's tile count). That is structural for the tools; it is
 //! not a pixel comparison, and the document does not claim one.
-//!
-//! # What was not run
-//!
-//! The arm64 run. `notRun` in the document's provenance says so with the reason, so a reader of
-//! the archive does not mistake a missing arch for a passing one.
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -1097,9 +1092,9 @@ fn provenance(
                 "externalTools": external,
                 "quietBelowContentionPerCore": env_f64(super::writer_sweep::QUIET_BELOW_ENV, 0.5),
                 "notRun": [{
-                    "arch": "arm64",
-                    "reason": "no arm64 host with a usable docker was available for this run (mercury has \
-                               no docker); the x86_64 numbers stand alone and are not extrapolated",
+                    "arch": if std::env::consts::ARCH == "aarch64" { "x86_64" } else { "arm64" },
+                    "reason": "this document is one host's run; the other architecture is a separate \
+                               document, and neither is extrapolated from the other",
                 }],
             },
         }),

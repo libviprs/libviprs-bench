@@ -149,8 +149,27 @@ fn an_empty_store_is_an_error_naming_the_directory() {
 }
 
 #[test]
-fn the_real_archive_storage_has_a_pvec_row_and_no_earlier_pmtiles_row_so_it_refuses_honestly() {
-    let err = read(&archive_storage()).expect_err("no previous release has a pmtiles row yet");
-    assert!(err.contains("previous release"), "{err}");
-    assert!(err.contains("pvec 0.6.1"), "{err}");
+fn the_real_archive_storage_puts_the_pvec_row_next_to_the_previous_pmtiles_row_and_the_pinned_gdal_row()
+ {
+    let rows = read(&archive_storage())
+        .expect("the real archive has a pvec row and an earlier pmtiles row");
+    let row = |label: &str| {
+        rows.iter()
+            .find(|r| r.label == label)
+            .unwrap_or_else(|| panic!("no {label} row in {rows:?}"))
+    };
+    let pvec = row("pvec");
+    assert_eq!(pvec.version, "0.7.0");
+    assert_eq!(pvec.commit, "1fe51533390ab1774ea88f61e1bbdfc9e5b184af");
+    assert_eq!(pvec.arch, "aarch64");
+    let pmtiles = row("pmtiles");
+    assert_eq!(pmtiles.version, "0.6.1");
+    assert_eq!(pmtiles.commit, "428eaab59a0f415f6446e441ede33450023a94fc");
+    assert_eq!(pmtiles.arch, "x86_64");
+    let gdal = row("gdal-cog");
+    assert_eq!(gdal.commit, pvec.commit);
+    assert_eq!(
+        gdal.tool_version.as_deref(),
+        Some("GDAL 3.6.2, released 2023/01/02")
+    );
 }

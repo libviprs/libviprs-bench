@@ -7,7 +7,7 @@ on:
 
 env:
   CARGO_TERM_COLOR: always
-  LIBVIPRS_REV: 69949e6d3d61d8ed7f4617e9d3ca9d6d1c794a7e
+  LIBVIPRS_REV: 1fe51533390ab1774ea88f61e1bbdfc9e5b184af
 
 jobs:
   check:

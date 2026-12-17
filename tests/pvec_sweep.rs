@@ -154,7 +154,7 @@ fn a_ci_sweep_has_a_row_set_for_every_contender_with_host_and_arch_on_the_docume
             .as_str()
             .is_some_and(|a| !a.is_empty())
     );
-    // The arm64 run is recorded as not done, never fudged.
     let notes = json["provenance"]["invocation"]["resolved"]["notRun"].to_string();
-    assert!(notes.contains("arm64"), "{notes}");
+    let other = if std::env::consts::ARCH == "aarch64" { "x86_64" } else { "arm64" };
+    assert!(notes.contains(other), "{notes}");
 }
