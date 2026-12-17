@@ -73,5 +73,14 @@
     "emulated": false,
     "fsType": "ext4",
     "file": "20261101T230606Z-e799b56916b0606cefa7d12a250c05e488087cc0-80c9e360.json"
+  },
+  {
+    "runId": "20261217T063647Z-1fe51533390ab1774ea88f61e1bbdfc9e5b184af-d09d7115",
+    "documentDigest": "sha256:70f77e28d3d3369fe4ae03dd964ad98feceb4661714b6fdc58518cc2726debfa",
+    "startedAt": "2026-12-17T06:36:47.377Z",
+    "libraryCommit": "1fe51533390ab1774ea88f61e1bbdfc9e5b184af",
+    "emulated": false,
+    "fsType": "overlay",
+    "file": "20261217T063647Z-1fe51533390ab1774ea88f61e1bbdfc9e5b184af-d09d7115.json"
   }
 ]

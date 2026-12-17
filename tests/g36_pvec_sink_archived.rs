@@ -87,7 +87,11 @@ fn ci_and_storage_measured_pin_the_epic_e_tip() {
 fn an_arm64_pvec_sink_document_with_real_commits_is_archived() {
     let (_, doc) = the_document();
     let provenance = &doc["provenance"];
-    assert!(is_commit(&provenance["commit"]), "harness commit {:?}", provenance["commit"]);
+    assert!(
+        is_commit(&provenance["commit"]),
+        "harness commit {:?}",
+        provenance["commit"]
+    );
     assert!(
         is_commit(&provenance["library"]["commit"]),
         "library commit {:?}",
@@ -103,9 +107,16 @@ fn an_arm64_pvec_sink_document_with_real_commits_is_archived() {
 #[test]
 fn the_archived_document_is_admitted_and_its_digests_hold() {
     let (row, doc) = the_document();
-    assert!(admit(&doc).is_empty(), "{:?}", admit(&doc).iter().map(|r| r.code).collect::<Vec<_>>());
+    assert!(
+        admit(&doc).is_empty(),
+        "{:?}",
+        admit(&doc).iter().map(|r| r.code).collect::<Vec<_>>()
+    );
     let sealed = seal(&doc).expect("the document canonicalises");
-    assert_eq!(sealed.digests.document, row["documentDigest"].as_str().unwrap());
+    assert_eq!(
+        sealed.digests.document,
+        row["documentDigest"].as_str().unwrap()
+    );
     assert_eq!(doc["integrity"]["document"], row["documentDigest"]);
     assert_eq!(row["libraryCommit"], EPIC_E_TIP);
     assert_eq!(row["emulated"], false);
