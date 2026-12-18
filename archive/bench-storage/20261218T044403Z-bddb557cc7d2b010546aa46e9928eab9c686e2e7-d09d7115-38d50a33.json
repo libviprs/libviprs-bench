@@ -6,7 +6,7 @@
   "role": "candidate",
   "startedAt": "2026-12-18T04:44:03.610Z",
   "finishedAt": "2026-12-18T04:55:06.307Z",
-  "legacy": false,
+  "legacy": true,
   "disturbed": false,
   "source": {
     "repo": "libviprs/libviprs-bench",
@@ -5008,6 +5008,6 @@
     "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
     "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
     "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
-    "document": "sha256:c8fe20e6c4c847ba3b00417b43c787b85a52914a87a7029040bd372274120e94"
+    "document": "sha256:05eab0b4360b015c527eac05624efc792449ee11a881a6e7d811571f3d036e0e"
   }
 }

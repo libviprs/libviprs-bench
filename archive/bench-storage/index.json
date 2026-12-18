@@ -1,7 +1,7 @@
 [
   {
     "runId": "20260914T145707Z-809ee8014d002518ce55edaceba698ca7a8b8a79-0bc00939-6a712af3",
-    "documentDigest": "sha256:b7d086dfd1e171aabc14a8b68170e50b835c7332cd4d6cda032baae0fb16c713",
+    "documentDigest": "sha256:3ab1e445f0e5a374f73055caae13b1801c046d04d5fc7e22651c3be69163e373",
     "startedAt": "2026-09-14T14:57:07.877Z",
     "libraryCommit": "809ee8014d002518ce55edaceba698ca7a8b8a79",
     "emulated": false,
@@ -9,11 +9,13 @@
     "file": "20260914T145707Z-809ee8014d002518ce55edaceba698ca7a8b8a79-0bc00939-6a712af3.json",
     "suite": "bench.storage",
     "role": "candidate",
+    "legacy": true,
+    "disturbed": false,
     "hostName": "host-0bc00939"
   },
   {
     "runId": "20260915T051355Z-adcf1ff21699ded673af74297a4a83104b96abd1-29e9d16b-20d1eef7",
-    "documentDigest": "sha256:01e8bebef3f26c6c8c254c039627a4f2fd9999db59392a8c75d8f57950f14d29",
+    "documentDigest": "sha256:0ef79416375e3bf09bd3618b1e13bf00f98f2d2a695f11f1e3890bca77de26b3",
     "startedAt": "2026-09-15T05:13:55.068Z",
     "libraryCommit": "adcf1ff21699ded673af74297a4a83104b96abd1",
     "emulated": false,
@@ -21,11 +23,13 @@
     "file": "20260915T051355Z-adcf1ff21699ded673af74297a4a83104b96abd1-29e9d16b-20d1eef7.json",
     "suite": "bench.storage",
     "role": "candidate",
+    "legacy": true,
+    "disturbed": false,
     "hostName": "host-29e9d16b"
   },
   {
     "runId": "20260915T071511Z-adcf1ff21699ded673af74297a4a83104b96abd1-29e9d16b-f7e5ca1c",
-    "documentDigest": "sha256:1662c23a797078905ec1af6f27b79d15c514ea0a4efb7d8ae97d43b4b87c679b",
+    "documentDigest": "sha256:f9f709c188479b1bd433fcb62f14ca641fc7b9a2cf91a44e752a99ecacdb91a9",
     "startedAt": "2026-09-15T07:15:11.083Z",
     "libraryCommit": "adcf1ff21699ded673af74297a4a83104b96abd1",
     "emulated": false,
@@ -33,11 +37,13 @@
     "file": "20260915T071511Z-adcf1ff21699ded673af74297a4a83104b96abd1-29e9d16b-f7e5ca1c.json",
     "suite": "bench.storage",
     "role": "candidate",
+    "legacy": true,
+    "disturbed": false,
     "hostName": "host-29e9d16b"
   },
   {
     "runId": "20261024T062624Z-fe00a3dab794072312da022f06e6192409a5059d-80c9e360-bfc18036",
-    "documentDigest": "sha256:41bc6de3c7a33115693860c7901303e90fcc2b443a85feff2119dbf9ba3bf0ef",
+    "documentDigest": "sha256:7dc0b9f1848a0b4c6bf98e51127c0d2753ed50e040e5397bbcb14566903a2158",
     "startedAt": "2026-10-24T06:26:24.127Z",
     "libraryCommit": "fe00a3dab794072312da022f06e6192409a5059d",
     "emulated": false,
@@ -45,11 +51,13 @@
     "file": "20261024T062624Z-fe00a3dab794072312da022f06e6192409a5059d-80c9e360-bfc18036.json",
     "suite": "bench.storage",
     "role": "candidate",
+    "legacy": true,
+    "disturbed": false,
     "hostName": "host-80c9e360"
   },
   {
     "runId": "20261024T071004Z-150774a566881226d607d833fb72a2e16332459d-80c9e360-22a23781",
-    "documentDigest": "sha256:20dcfe519e4fa31cf001b5a3253c29ae3da91e35b5c560e98079831e6dcb1f1b",
+    "documentDigest": "sha256:e7f52cddae1541eb4131f8e8bf844b18225a0db6210b8f9a3601daf69985eefc",
     "startedAt": "2026-10-24T07:10:04.212Z",
     "libraryCommit": "150774a566881226d607d833fb72a2e16332459d",
     "emulated": false,
@@ -57,11 +65,13 @@
     "file": "20261024T071004Z-150774a566881226d607d833fb72a2e16332459d-80c9e360-22a23781.json",
     "suite": "bench.storage",
     "role": "candidate",
+    "legacy": true,
+    "disturbed": false,
     "hostName": "host-80c9e360"
   },
   {
     "runId": "20261024T071803Z-46991fe5db33256237e21fb6139b5296bb756c09-80c9e360-ca8550ee",
-    "documentDigest": "sha256:b63c16a729a2cc3a4d9c5103d6437b03db2b255a3c25184c7adf042c83501e1d",
+    "documentDigest": "sha256:72210ccc0b91a55374611e8b055de0431393f8a725e3ab8884f3281008ae2e1c",
     "startedAt": "2026-10-24T07:18:03.374Z",
     "libraryCommit": "46991fe5db33256237e21fb6139b5296bb756c09",
     "emulated": false,
@@ -69,11 +79,13 @@
     "file": "20261024T071803Z-46991fe5db33256237e21fb6139b5296bb756c09-80c9e360-ca8550ee.json",
     "suite": "bench.storage",
     "role": "candidate",
+    "legacy": true,
+    "disturbed": false,
     "hostName": "host-80c9e360"
   },
   {
     "runId": "20261031T185444Z-428eaab59a0f415f6446e441ede33450023a94fc-80c9e360-41b021fa",
-    "documentDigest": "sha256:620a31e98558fdc71c1703d7e4f88afcf86146e478aa59a3a33764c87f7de2e2",
+    "documentDigest": "sha256:1675c9999c999bc5369d9980ba3536b31c4a712f08bf21cb383d009d2338bb3b",
     "startedAt": "2026-10-31T18:54:44.848Z",
     "libraryCommit": "428eaab59a0f415f6446e441ede33450023a94fc",
     "emulated": false,
@@ -81,11 +93,13 @@
     "file": "20261031T185444Z-428eaab59a0f415f6446e441ede33450023a94fc-80c9e360-41b021fa.json",
     "suite": "bench.storage",
     "role": "candidate",
+    "legacy": true,
+    "disturbed": false,
     "hostName": "host-80c9e360"
   },
   {
     "runId": "20261101T230606Z-e799b56916b0606cefa7d12a250c05e488087cc0-80c9e360-d69dfec1",
-    "documentDigest": "sha256:192b43eb0c6b4916915e197979eabee2aeb3960494306a810b7d2de5bac16431",
+    "documentDigest": "sha256:eeb581d4ab03cdece10c89ee136e11ad6ebfb28f436dd4b88f41ea4518e07022",
     "startedAt": "2026-11-01T23:06:06.738Z",
     "libraryCommit": "e799b56916b0606cefa7d12a250c05e488087cc0",
     "emulated": false,
@@ -93,11 +107,13 @@
     "file": "20261101T230606Z-e799b56916b0606cefa7d12a250c05e488087cc0-80c9e360-d69dfec1.json",
     "suite": "bench.storage",
     "role": "candidate",
+    "legacy": true,
+    "disturbed": false,
     "hostName": "host-80c9e360"
   },
   {
     "runId": "20261217T063647Z-1fe51533390ab1774ea88f61e1bbdfc9e5b184af-d09d7115-70f77e28",
-    "documentDigest": "sha256:9184d873ce1a9d4d2009597837c0507103ef0601e1fbf5e296877d04171d9f7e",
+    "documentDigest": "sha256:52ddc743027520643d0c308c60699fd6873a8c7ba02fb2ae9735bd3da6cd548f",
     "startedAt": "2026-12-17T06:36:47.377Z",
     "libraryCommit": "1fe51533390ab1774ea88f61e1bbdfc9e5b184af",
     "emulated": false,
@@ -105,11 +121,13 @@
     "file": "20261217T063647Z-1fe51533390ab1774ea88f61e1bbdfc9e5b184af-d09d7115-70f77e28.json",
     "suite": "bench.storage",
     "role": "candidate",
+    "legacy": true,
+    "disturbed": false,
     "hostName": "host-d09d7115"
   },
   {
     "runId": "20261218T044403Z-bddb557cc7d2b010546aa46e9928eab9c686e2e7-d09d7115-38d50a33",
-    "documentDigest": "sha256:c8fe20e6c4c847ba3b00417b43c787b85a52914a87a7029040bd372274120e94",
+    "documentDigest": "sha256:05eab0b4360b015c527eac05624efc792449ee11a881a6e7d811571f3d036e0e",
     "startedAt": "2026-12-18T04:44:03.610Z",
     "libraryCommit": "bddb557cc7d2b010546aa46e9928eab9c686e2e7",
     "emulated": false,
@@ -117,11 +135,13 @@
     "file": "20261218T044403Z-bddb557cc7d2b010546aa46e9928eab9c686e2e7-d09d7115-38d50a33.json",
     "suite": "bench.storage",
     "role": "candidate",
+    "legacy": true,
+    "disturbed": false,
     "hostName": "host-d09d7115"
   },
   {
     "runId": "20261218T051049Z-bddb557cc7d2b010546aa46e9928eab9c686e2e7-d09d7115-42032811",
-    "documentDigest": "sha256:45d91c1506f40a24a536e9b6a7d18446c7a8b2bfe20707f85b214133d6e5affd",
+    "documentDigest": "sha256:bcf811befb519e10b1083049a243145c05be2c87dc75e3616770df31115af595",
     "startedAt": "2026-12-18T05:10:49.221Z",
     "libraryCommit": "bddb557cc7d2b010546aa46e9928eab9c686e2e7",
     "emulated": false,
@@ -129,11 +149,13 @@
     "file": "20261218T051049Z-bddb557cc7d2b010546aa46e9928eab9c686e2e7-d09d7115-42032811.json",
     "suite": "bench.storage",
     "role": "candidate",
+    "legacy": true,
+    "disturbed": false,
     "hostName": "host-d09d7115"
   },
   {
     "runId": "20261218T064707Z-bddb557cc7d2b010546aa46e9928eab9c686e2e7-d09d7115-fe6837f4",
-    "documentDigest": "sha256:8b4990f9c1ee512f3dddd90b4f2545e69edb6e9ff4bb142be4d36262c2f26cf7",
+    "documentDigest": "sha256:bf5eafb839c3f47a03060607850eb45d5177b55fc75703c7d30fff08865931a8",
     "startedAt": "2026-12-18T06:47:07.936Z",
     "libraryCommit": "bddb557cc7d2b010546aa46e9928eab9c686e2e7",
     "emulated": false,
@@ -141,6 +163,8 @@
     "file": "20261218T064707Z-bddb557cc7d2b010546aa46e9928eab9c686e2e7-d09d7115-fe6837f4.json",
     "suite": "bench.storage",
     "role": "candidate",
+    "legacy": true,
+    "disturbed": false,
     "hostName": "host-d09d7115"
   }
 ]

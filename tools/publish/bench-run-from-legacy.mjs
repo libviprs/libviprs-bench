@@ -23,7 +23,7 @@ function legacyToBenchRun(doc, { family, legacyRunId }) {
   if (!suite) throw new Error(`no bench-run suite is configured for the family ${family}`);
   const prov = doc.provenance ?? {};
   const bucket = legacyRunId.split('-').at(-1);
-  const hostName = `host-${bucket}`;
+  const hostName = prov.hostName ?? `host-${bucket}`;
   const renamed = RENAMED[family];
 
   const rows = [];
@@ -75,7 +75,7 @@ function legacyToBenchRun(doc, { family, legacyRunId }) {
     role: 'candidate',
     startedAt: doc.startedAt,
     finishedAt: doc.finishedAt ?? null,
-    legacy: false,
+    legacy: true,
     disturbed: doc.startingLoad?.quiet === false,
     source: {
       repo: 'libviprs/libviprs-bench',
@@ -174,6 +174,8 @@ function archiveBenchRun(dir, benchRun, runId) {
     file,
     suite: benchRun.suite,
     role: benchRun.role,
+    legacy: benchRun.legacy,
+    disturbed: benchRun.disturbed,
     hostName: benchRun.provenance.hostName,
   });
   kept.sort((a, b) => a.startedAt.localeCompare(b.startedAt) || a.runId.localeCompare(b.runId));
