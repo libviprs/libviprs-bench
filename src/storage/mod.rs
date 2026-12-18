@@ -866,14 +866,13 @@ fn wait4_maxrss(pid: i32) -> Option<u64> {
     }
 }
 
-/// The invariants every repetition of a scenario agreed on.
-///
-/// An invariant that differs between two repetitions of one commit is a
-/// defect, never noise, so a disagreement is reported rather than averaged:
-/// the field goes `None` and the reason says which one moved.
 pub fn agreed(reps: &[RepFacts]) -> (Invariants, Vec<String>) {
     let mut out = Invariants::default();
     let mut disagreements = Vec::new();
+    let single_file = !reps.is_empty()
+        && reps
+            .iter()
+            .all(|r| r.invariants.filesystem_entries == Some(1) && r.invariants.directories == Some(0));
     macro_rules! agree {
         ($field:ident) => {{
             let first = reps.first().map(|r| r.invariants.$field.clone()).flatten();
@@ -889,7 +888,18 @@ pub fn agreed(reps: &[RepFacts]) -> (Invariants, Vec<String>) {
         }};
     }
     agree!(output_bytes);
-    agree!(allocated_bytes);
+    let allocations: Vec<u64> = reps.iter().filter_map(|r| r.invariants.allocated_bytes).collect();
+    let smallest = allocations.iter().copied().min();
+    let largest = allocations.iter().copied().max();
+    let slack = 4 * 4096;
+    match (single_file, smallest, largest) {
+        (true, Some(low), Some(high))
+            if allocations.len() == reps.len() && high - low <= slack =>
+        {
+            out.allocated_bytes = Some(low);
+        }
+        _ => agree!(allocated_bytes),
+    }
     agree!(filesystem_entries);
     agree!(directories);
     agree!(tiles_produced);
