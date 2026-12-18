@@ -6,6 +6,9 @@
     "suite": "libviprs-conv-fixed"
   },
   {
+    "suite": "libviprs-pmtiles"
+  },
+  {
     "suite": "libviprs-pvec-convert"
   },
   {

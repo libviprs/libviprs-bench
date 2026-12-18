@@ -1,0 +1,2555 @@
+{
+  "corpusLockDigest": null,
+  "family": "bench-run",
+  "finishedAt": "2026-12-18T04:25:13.253Z",
+  "fixtures": [
+    {
+      "digest": "sha256:64c7fabb919fd9e7c793d6d3bab38b976ba86582dd7ca97b2d783587e8a80be9",
+      "id": "libviprs.pvec-convert/block_heavy"
+    },
+    {
+      "digest": "sha256:68b0e8c0674a07fd41e13ac1f2b33b510fdf71fdd1d4062538e7386b58cd20a4",
+      "id": "libviprs.pvec-convert/large_industrial"
+    },
+    {
+      "digest": "sha256:4122864067d7592cd5fc4dd9eb0d674fe559d6092b10f0fe4f62c7d124d4c303",
+      "id": "libviprs.pvec-convert/paper_space"
+    },
+    {
+      "digest": "sha256:7da75e309fa538a31ae8ca7754c45fc8df412fa404e8c53ce243a2d63fdac3e2",
+      "id": "libviprs.pvec-convert/simple"
+    },
+    {
+      "digest": "sha256:cd8f961c481041d17583b996907645d9f07f706b7946e66968118a1f3086861a",
+      "id": "libviprs.pvec-convert/spline_heavy"
+    }
+  ],
+  "harness": {
+    "commit": "bddb557cc7d2b010546aa46e9928eab9c686e2e7",
+    "driver": "tests/pvec_bounded_memory_bench.rs",
+    "name": "pvec-bench",
+    "queueJob": "libviprs-g38-libviprs-pvec-convert-r3",
+    "ticket": null,
+    "version": "0.7.0"
+  },
+  "load": {
+    "after": {
+      "at": "2026-12-18T04:25:13.293Z",
+      "cores": 4,
+      "loadAvg1m": 1.5
+    },
+    "before": {
+      "at": "2026-12-18T04:25:13.253Z",
+      "cores": 4,
+      "loadAvg1m": 1.5
+    },
+    "during": [
+      {
+        "at": "2026-12-18T04:25:13.253Z",
+        "cores": 4,
+        "loadAvg1m": 1.5
+      }
+    ]
+  },
+  "protocol": {
+    "runs": 3,
+    "statistic": "median",
+    "warmups": 1
+  },
+  "provenance": {
+    "allowDirty": false,
+    "arch": "aarch64",
+    "commit": "bddb557cc7d2b010546aa46e9928eab9c686e2e7",
+    "containerLimits": {
+      "cpus": "4",
+      "memory": "8g"
+    },
+    "cpuModel": "unknown",
+    "dirty": false,
+    "emulated": false,
+    "hostName": "MERCURY",
+    "kernel": "6.8.0-117-generic",
+    "library": {
+      "commit": "bddb557cc7d2b010546aa46e9928eab9c686e2e7",
+      "dirty": false
+    },
+    "lockfileHash": "sha256:be63440437160be249b3923189bd5642898766449be5f241544c3a4610f0accd",
+    "ncpu": 4,
+    "node": {
+      "buildFlags": "",
+      "buildProfile": "release",
+      "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+      "debugAssertions": false,
+      "features": [
+        "pvec-convert",
+        "dwg-acadrust"
+      ],
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "rustflags": ""
+    },
+    "os": "linux",
+    "pvec": null
+  },
+  "role": "candidate",
+  "rows": [
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 4.513913112,
+      "metric": "wall_secs",
+      "min": 4.424685878,
+      "samples": [
+        4.424685878,
+        4.496965893,
+        4.513913112
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 4.496965893
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "tracked_peak",
+      "unit": "bytes",
+      "value": 672555102.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "peak_rss_bytes",
+      "unit": "bytes",
+      "value": 786587648.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "artifact_bytes",
+      "unit": "bytes",
+      "value": 11123312.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "allocated_bytes",
+      "unit": "bytes",
+      "value": 1961792581.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "bytes_spilled",
+      "unit": "bytes",
+      "value": 0.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 512500.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "spill_count",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 9.383090486,
+      "metric": "wall_secs",
+      "min": 9.258682401,
+      "samples": [
+        9.258682401,
+        9.305063493,
+        9.383090486
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 9.305063493
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "tracked_peak",
+      "unit": "bytes",
+      "value": 1344983986.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "peak_rss_bytes",
+      "unit": "bytes",
+      "value": 1579704320.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "artifact_bytes",
+      "unit": "bytes",
+      "value": 22225400.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "allocated_bytes",
+      "unit": "bytes",
+      "value": 3923831484.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "bytes_spilled",
+      "unit": "bytes",
+      "value": 0.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 1025000.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "spill_count",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 20.097318087,
+      "metric": "wall_secs",
+      "min": 19.665922494,
+      "samples": [
+        19.665922494,
+        19.930186228,
+        20.097318087
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 19.930186228
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "tracked_peak",
+      "unit": "bytes",
+      "value": 2689837610.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "peak_rss_bytes",
+      "unit": "bytes",
+      "value": 3011198976.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "artifact_bytes",
+      "unit": "bytes",
+      "value": 44004416.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "allocated_bytes",
+      "unit": "bytes",
+      "value": 7838988782.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "bytes_spilled",
+      "unit": "bytes",
+      "value": 0.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 2050000.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "spill_count",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 0.076180948,
+      "metric": "wall_secs",
+      "min": 0.064129119,
+      "samples": [
+        0.064129119,
+        0.06471274,
+        0.076180948
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 0.06471274
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "tracked_peak",
+      "unit": "bytes",
+      "value": 19138334.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "peak_rss_bytes",
+      "unit": "bytes",
+      "value": 32522240.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "artifact_bytes",
+      "unit": "bytes",
+      "value": 938416.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "allocated_bytes",
+      "unit": "bytes",
+      "value": 63217667.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "bytes_spilled",
+      "unit": "bytes",
+      "value": 0.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 5000.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "spill_count",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 0.129333397,
+      "metric": "wall_secs",
+      "min": 0.122862485,
+      "samples": [
+        0.122862485,
+        0.124129851,
+        0.129333397
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 0.124129851
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "tracked_peak",
+      "unit": "bytes",
+      "value": 38082564.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "peak_rss_bytes",
+      "unit": "bytes",
+      "value": 53563392.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "artifact_bytes",
+      "unit": "bytes",
+      "value": 1872248.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "allocated_bytes",
+      "unit": "bytes",
+      "value": 125288820.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "bytes_spilled",
+      "unit": "bytes",
+      "value": 0.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 10000.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "spill_count",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 0.243847776,
+      "metric": "wall_secs",
+      "min": 0.237882778,
+      "samples": [
+        0.237882778,
+        0.23895027,
+        0.243847776
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 0.23895027
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "tracked_peak",
+      "unit": "bytes",
+      "value": 75961202.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "peak_rss_bytes",
+      "unit": "bytes",
+      "value": 96567296.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "artifact_bytes",
+      "unit": "bytes",
+      "value": 3740048.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "allocated_bytes",
+      "unit": "bytes",
+      "value": 249822067.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "bytes_spilled",
+      "unit": "bytes",
+      "value": 0.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 20000.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "spill_count",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 0.144696994,
+      "metric": "wall_secs",
+      "min": 0.142581884,
+      "samples": [
+        0.142581884,
+        0.143995749,
+        0.144696994
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 0.143995749
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "tracked_peak",
+      "unit": "bytes",
+      "value": 16561116.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "peak_rss_bytes",
+      "unit": "bytes",
+      "value": 31424512.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "artifact_bytes",
+      "unit": "bytes",
+      "value": 355928.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "allocated_bytes",
+      "unit": "bytes",
+      "value": 90979674.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "bytes_spilled",
+      "unit": "bytes",
+      "value": 0.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 11220.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 0.5,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "spill_count",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 0.292528382,
+      "metric": "wall_secs",
+      "min": 0.28280337,
+      "samples": [
+        0.28280337,
+        0.285016061,
+        0.292528382
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 0.285016061
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "tracked_peak",
+      "unit": "bytes",
+      "value": 32889612.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "peak_rss_bytes",
+      "unit": "bytes",
+      "value": 53862400.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "artifact_bytes",
+      "unit": "bytes",
+      "value": 706824.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "allocated_bytes",
+      "unit": "bytes",
+      "value": 180726228.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "bytes_spilled",
+      "unit": "bytes",
+      "value": 0.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 22440.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 1.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "spill_count",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 0.581523873,
+      "metric": "wall_secs",
+      "min": 0.554913108,
+      "samples": [
+        0.554913108,
+        0.559521991,
+        0.581523873
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 0.559521991
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "tracked_peak",
+      "unit": "bytes",
+      "value": 65548924.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "peak_rss_bytes",
+      "unit": "bytes",
+      "value": 88244224.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "artifact_bytes",
+      "unit": "bytes",
+      "value": 1399120.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "allocated_bytes",
+      "unit": "bytes",
+      "value": 360192722.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "bytes_spilled",
+      "unit": "bytes",
+      "value": 0.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 44880.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 2.0,
+        "strategy": "direct"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "spill_count",
+      "unit": "count",
+      "value": 0.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 6.428657398,
+      "metric": "wall_secs",
+      "min": 6.315201983,
+      "samples": [
+        6.315201983,
+        6.372338229,
+        6.428657398
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 6.372338229
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "tracked_peak",
+      "unit": "bytes",
+      "value": 551903510.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "peak_rss_bytes",
+      "unit": "bytes",
+      "value": 652607488.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "artifact_bytes",
+      "unit": "bytes",
+      "value": 13677400.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "allocated_bytes",
+      "unit": "bytes",
+      "value": 9169430759.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "bytes_spilled",
+      "unit": "bytes",
+      "value": 136902320.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 512500.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "spill_count",
+      "unit": "count",
+      "value": 11.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 13.105834596,
+      "metric": "wall_secs",
+      "min": 13.083081118,
+      "samples": [
+        13.083081118,
+        13.099776105,
+        13.105834596
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 13.099776105
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "tracked_peak",
+      "unit": "bytes",
+      "value": 1099037369.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "peak_rss_bytes",
+      "unit": "bytes",
+      "value": 1287839744.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "artifact_bytes",
+      "unit": "bytes",
+      "value": 28478920.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "allocated_bytes",
+      "unit": "bytes",
+      "value": 18725622667.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "bytes_spilled",
+      "unit": "bytes",
+      "value": 274821612.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 1025000.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "spill_count",
+      "unit": "count",
+      "value": 16.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 27.518484061,
+      "metric": "wall_secs",
+      "min": 26.819397279,
+      "samples": [
+        26.819397279,
+        27.224596887,
+        27.518484061
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 27.224596887
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "tracked_peak",
+      "unit": "bytes",
+      "value": 2177354171.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "peak_rss_bytes",
+      "unit": "bytes",
+      "value": 2466308096.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "artifact_bytes",
+      "unit": "bytes",
+      "value": 54310312.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "allocated_bytes",
+      "unit": "bytes",
+      "value": 36700715052.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "bytes_spilled",
+      "unit": "bytes",
+      "value": 547200329.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 2050000.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "spill_count",
+      "unit": "count",
+      "value": 26.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 0.120733249,
+      "metric": "wall_secs",
+      "min": 0.112648849,
+      "samples": [
+        0.112648849,
+        0.118933054,
+        0.120733249
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 0.118933054
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "tracked_peak",
+      "unit": "bytes",
+      "value": 16824697.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "peak_rss_bytes",
+      "unit": "bytes",
+      "value": 30347264.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "artifact_bytes",
+      "unit": "bytes",
+      "value": 938416.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "allocated_bytes",
+      "unit": "bytes",
+      "value": 243410012.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "bytes_spilled",
+      "unit": "bytes",
+      "value": 3168868.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 5000.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "spill_count",
+      "unit": "count",
+      "value": 6.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 0.255371563,
+      "metric": "wall_secs",
+      "min": 0.224086956,
+      "samples": [
+        0.224086956,
+        0.230091705,
+        0.255371563
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 0.230091705
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "tracked_peak",
+      "unit": "bytes",
+      "value": 33393799.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "peak_rss_bytes",
+      "unit": "bytes",
+      "value": 48844800.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "artifact_bytes",
+      "unit": "bytes",
+      "value": 1872248.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "allocated_bytes",
+      "unit": "bytes",
+      "value": 485547621.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "bytes_spilled",
+      "unit": "bytes",
+      "value": 6335356.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 10000.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "spill_count",
+      "unit": "count",
+      "value": 6.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 0.451841595,
+      "metric": "wall_secs",
+      "min": 0.433407562,
+      "samples": [
+        0.433407562,
+        0.440162388,
+        0.451841595
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 0.440162388
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "tracked_peak",
+      "unit": "bytes",
+      "value": 66521731.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "peak_rss_bytes",
+      "unit": "bytes",
+      "value": 85565440.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "artifact_bytes",
+      "unit": "bytes",
+      "value": 3740048.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "allocated_bytes",
+      "unit": "bytes",
+      "value": 970196703.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "bytes_spilled",
+      "unit": "bytes",
+      "value": 12666498.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 20000.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "spline_heavy",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "spill_count",
+      "unit": "count",
+      "value": 6.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 0.186327606,
+      "metric": "wall_secs",
+      "min": 0.17312066,
+      "samples": [
+        0.17312066,
+        0.182836131,
+        0.186327606
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 0.182836131
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "tracked_peak",
+      "unit": "bytes",
+      "value": 13246897.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "peak_rss_bytes",
+      "unit": "bytes",
+      "value": 29151232.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "artifact_bytes",
+      "unit": "bytes",
+      "value": 366720.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "allocated_bytes",
+      "unit": "bytes",
+      "value": 223241453.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "bytes_spilled",
+      "unit": "bytes",
+      "value": 1257904.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 11220.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 0.5,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "spill_count",
+      "unit": "count",
+      "value": 5.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 0.343682714,
+      "metric": "wall_secs",
+      "min": 0.340918691,
+      "samples": [
+        0.340918691,
+        0.341481938,
+        0.343682714
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 0.341481938
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "tracked_peak",
+      "unit": "bytes",
+      "value": 26221663.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "peak_rss_bytes",
+      "unit": "bytes",
+      "value": 46362624.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "artifact_bytes",
+      "unit": "bytes",
+      "value": 729368.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "allocated_bytes",
+      "unit": "bytes",
+      "value": 445357953.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "bytes_spilled",
+      "unit": "bytes",
+      "value": 2629818.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 22440.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "spill_count",
+      "unit": "count",
+      "value": 5.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 0.701420324,
+      "metric": "wall_secs",
+      "min": 0.698930218,
+      "samples": [
+        0.698930218,
+        0.699545297,
+        0.701420324
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 0.699545297
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "tracked_peak",
+      "unit": "bytes",
+      "value": 52173557.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "peak_rss_bytes",
+      "unit": "bytes",
+      "value": 80642048.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "artifact_bytes",
+      "unit": "bytes",
+      "value": 1449640.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "allocated_bytes",
+      "unit": "bytes",
+      "value": 889576864.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "bytes_spilled",
+      "unit": "bytes",
+      "value": 5250854.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 44880.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "block_heavy",
+        "scale": 2.0,
+        "spill_budget": 67108864,
+        "strategy": "spill"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "spill_count",
+      "unit": "count",
+      "value": 5.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 134217728,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 13.598299812,
+      "metric": "wall_secs",
+      "min": 13.086441968,
+      "samples": [
+        13.086441968,
+        13.150346734,
+        13.598299812
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 13.150346734
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 134217728,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "tracked_peak",
+      "unit": "bytes",
+      "value": 1103640778.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 134217728,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "peak_rss_bytes",
+      "unit": "bytes",
+      "value": 1299021824.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 134217728,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "artifact_bytes",
+      "unit": "bytes",
+      "value": 28478920.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 134217728,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "allocated_bytes",
+      "unit": "bytes",
+      "value": 18709995378.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 134217728,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "bytes_spilled",
+      "unit": "bytes",
+      "value": 274821612.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 134217728,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 1025000.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 134217728,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "spill_count",
+      "unit": "count",
+      "value": 11.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 268435456,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 12.854824279,
+      "metric": "wall_secs",
+      "min": 12.603720837000001,
+      "samples": [
+        12.603720837000001,
+        12.629629883,
+        12.854824279
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 12.629629883
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 268435456,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "tracked_peak",
+      "unit": "bytes",
+      "value": 1128806450.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 268435456,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "peak_rss_bytes",
+      "unit": "bytes",
+      "value": 1360756736.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 268435456,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "artifact_bytes",
+      "unit": "bytes",
+      "value": 28478920.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 268435456,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "allocated_bytes",
+      "unit": "bytes",
+      "value": 18362649803.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 268435456,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "bytes_spilled",
+      "unit": "bytes",
+      "value": 122496612.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 268435456,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 1025000.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 268435456,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "spill_count",
+      "unit": "count",
+      "value": 5.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 13.105834596,
+      "metric": "wall_secs",
+      "min": 13.083081118,
+      "samples": [
+        13.083081118,
+        13.099776105,
+        13.105834596
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 13.099776105
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "tracked_peak",
+      "unit": "bytes",
+      "value": 1099037369.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "peak",
+      "metric": "peak_rss_bytes",
+      "unit": "bytes",
+      "value": 1287839744.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "artifact_bytes",
+      "unit": "bytes",
+      "value": 28478920.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "allocated_bytes",
+      "unit": "bytes",
+      "value": 18725622667.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "bytes",
+      "metric": "bytes_spilled",
+      "unit": "bytes",
+      "value": 274821612.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 1025000.0
+    },
+    {
+      "cell": {
+        "bench": "bounded_memory",
+        "cell": "large_industrial",
+        "scale": 1.0,
+        "spill_budget": 67108864,
+        "strategy": "spill_budget"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "spill_count",
+      "unit": "count",
+      "value": 16.0
+    }
+  ],
+  "schema": "bench-run",
+  "schemaVersion": 1,
+  "startedAt": "2026-12-18T04:25:13.253Z",
+  "suite": "libviprs.pvec-convert",
+  "combinedAt": "2026-12-18T05:33:21.330Z",
+  "integrity": {
+    "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "document": "sha256:f70ae72dd561b774aa66fdde7f4b6934393da6460dfaa227ade037bfc0c97fbb"
+  }
+}
