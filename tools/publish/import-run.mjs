@@ -71,6 +71,7 @@ import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { canonicalJson, computeDigests, CanonicalError } from './canonical-json.mjs';
+import { importBenchRun } from './import-bench-run.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, '..', '..');
@@ -209,6 +210,26 @@ try {
 } catch (e) {
   console.error(`refused: ${documentPath} is not JSON (${e.message})`);
   process.exit(EXIT.REFUSED);
+}
+
+if (doc.schema === 'bench-run') {
+  const result = importBenchRun({
+    doc,
+    documentPath,
+    archiveDir: resolve(flag('archive') ?? dirname(documentPath)),
+    historyPath,
+    dryRun: has('dry-run'),
+  });
+  if (result.refusals.length > 0) {
+    console.error('REFUSED. This run may not be published:\n');
+    for (const why of result.refusals) console.error(`  · ${why}\n`);
+    process.exit(EXIT.REFUSED);
+  }
+  console.log(`run       ${result.entry.runId}`);
+  console.log(`family    ${result.entry.family} (${result.entry.familyName}), ${result.entry.rows} rows`);
+  console.log(`history   ${result.before} → ${result.after} entries`);
+  console.log(has('dry-run') ? '\n--dry-run: nothing written' : `\nwrote ${historyPath}`);
+  process.exit(EXIT.OK);
 }
 
 // --- 1. the document is one of ours -----------------------------------------
@@ -545,22 +566,12 @@ if (Object.hasOwn(READ_SAMPLES, profile)) {
   }
 }
 
-// Three buckets rather than causl's two. `measured` is a number the page may
-// draw. `structural` is an honest not-a-number: a directory tree has no root
-// directory to decode, and four generate cells refused themselves because
-// allocated_bytes moved between reps of one pyramid. `refusing` is the set whose
-// presence refuses the whole run, and it is empty, because inheriting causl's
-// "no cell may be failed" rule refuses this real capture for containing an
-// impossibility it correctly reported. What survives is the run-level form: at
-// least one cell must have been measured.
 const OUTCOMES = producer.outcomes ?? {};
 const MEASURED = new Set(OUTCOMES.measured ?? ['ok']);
-// `refusing` is legitimately empty in both shipped configs: no outcome is
-// refused on its name alone today. So the rule that has to be non-empty is the
-// classification as a whole, not each of its three parts.
 const REFUSING = new Set(OUTCOMES.refusing ?? []);
 const STRUCTURAL = new Set(OUTCOMES.structural ?? []);
-if (MEASURED.size + REFUSING.size + STRUCTURAL.size === 0) {
+const SKIPPED = new Set(OUTCOMES.skipped ?? []);
+if (MEASURED.size + REFUSING.size + STRUCTURAL.size + SKIPPED.size === 0) {
   refuseConfig(
     'outcomes',
     'no cell outcome is classified as anything, so every cell in every document is ' +
@@ -571,7 +582,11 @@ if (MEASURED.size + REFUSING.size + STRUCTURAL.size === 0) {
 const okCells = cells.filter((c) => MEASURED.has(c.outcome));
 
 const unclassified = cells.filter(
-  (c) => !MEASURED.has(c.outcome) && !REFUSING.has(c.outcome) && !STRUCTURAL.has(c.outcome),
+  (c) =>
+    !MEASURED.has(c.outcome) &&
+    !REFUSING.has(c.outcome) &&
+    !STRUCTURAL.has(c.outcome) &&
+    !SKIPPED.has(c.outcome),
 );
 if (unclassified.length > 0) {
   const kinds = [...new Set(unclassified.map((c) => JSON.stringify(c.outcome ?? null)))];

@@ -400,6 +400,13 @@
               },
               "description": "Outcomes that are a fact about the backend rather than a broken run: imported as a skip with its reason, never as a refusal."
             },
+            "skipped": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Outcomes of a cell the runner chose not to run, such as a backend tool that is not installed: imported as a skip with its reason."
+            },
             "refusing": {
               "type": "array",
               "items": {
