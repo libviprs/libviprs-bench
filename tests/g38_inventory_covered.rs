@@ -1,17 +1,8 @@
 use serde_json::Value;
 use std::path::Path;
 
-const FINAL_COMMITS: [&str; 2] = [
-    "545cb7b406c7c8920dd5058c08e0d5e5a75493e3",
-    "bddb557cc7d2b010546aa46e9928eab9c686e2e7",
-];
-
-fn root() -> &'static Path {
-    Path::new(env!("CARGO_MANIFEST_DIR"))
-}
-
 fn read(path: &str) -> Option<Value> {
-    let text = std::fs::read_to_string(root().join(path)).ok()?;
+    let text = std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join(path)).ok()?;
     Some(serde_json::from_str(&text).unwrap_or_else(|e| panic!("{path} does not parse: {e}")))
 }
 
@@ -25,6 +16,10 @@ fn suite_ids() -> Vec<String> {
 }
 
 fn runs_at_the_final_commits(id: &str) -> usize {
+    const FINAL_COMMITS: [&str; 2] = [
+        "545cb7b406c7c8920dd5058c08e0d5e5a75493e3",
+        "bddb557cc7d2b010546aa46e9928eab9c686e2e7",
+    ];
     let dir = id
         .strip_prefix("bench.")
         .map_or_else(|| id.replace('.', "-"), str::to_string);

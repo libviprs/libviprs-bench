@@ -4,7 +4,7 @@ I took the full sweep at the final commits and built the first report over the s
 
 ## What ran
 
-| job | suite | limits | run ids | in-container load (pre, min to max) |
+| job | suite | limits | run ids | queue sampler load (pre, min to max) |
 |---|---|---|---|---|
 | libviprs-g38-libviprs-pvec-convert-r3 | libviprs.pvec-convert | 4 cpus, 8 GB | 20261218T041558Z, T041717Z, T041852Z, T042513Z (bddb557c) | 0.95, 0.38 to 1.63 |
 | libviprs-g38-libviprs-pmtiles | libviprs.pmtiles | 4 cpus, 8 GB | 20261218T042730Z | 0.28, 0.28 to 0.56 |
@@ -15,13 +15,13 @@ I took the full sweep at the final commits and built the first report over the s
 | libviprs-g38-bench-pvec-sink-r4 | bench.storage (pvec-sink) | 5 cpus, 10 GB | 20261218T064707Z | 0.94, 0.94 to 1.36 |
 | libviprs-g38-bench-format | bench.format | 4 cpus, 8 GB | not archivable, raw lines in bench/raw | 0.18, one second |
 
-Every accepted pass sat under load 2 the whole way and saw no other container on MERCURY at any 10 to 15 second sample. The five pvec suites of the release commit were not retaken, #213 covers them. The libviprs.instanced-viewport suite and five pvec suites have no run document at these commits, and bench/not-taken.json says why for each.
+Every accepted pass sat under load 2 the whole way and saw no other container on MERCURY at any 10 to 15 second sample. The load column is that sampler. The worst per-cell loadAvg1m inside the archived documents is 1.89 for pmtiles-writer and 1.10 for engines (storage 1.47 and pvec-sink 1.36 match the column), all under 2. The five pvec suites of the release commit were not retaken, #213 covers them. The libviprs.instanced-viewport suite and five pvec suites have no run document at these commits, and bench/not-taken.json says why for each.
 
 ## Thrown away
 
-- libviprs-g38-libviprs-pvec-convert (first pass) and -r2: another agent's cargo containers ran on MERCURY during them (one sample in the first, 36 in the second). Retaken as -r3, clean.
+- libviprs-g38-libviprs-pvec-convert (first pass) and -r2: another job's cargo containers ran on MERCURY during them (one sample in the first, 36 in the second). Retaken as -r3, clean.
 - libviprs-g38-bench-storage (first pass): a foreign container appeared six minutes in, the monitor killed my container at once. Retaken as -r2, clean.
-- libviprs-g38-bench-pvec-sink (first pass) ran clean but in the plain rust image, which has no gdal_translate and no vips, so two of the four backends were skipped rows. I did not archive it. The pass -r2 waited 33 minutes in the queue behind another agent's turn and then died on a missing image (the images on MERCURY had been pruned in between), -r3 died the same way, and -r4 ran in an image with the pinned Debian snapshot tools (GDAL 3.6.2, vips 8.14.1, the same two versions as the G3.6 run) and archived.
+- libviprs-g38-bench-pvec-sink (first pass) ran clean but in the plain rust image, which has no gdal_translate and no vips, so two of the four backends were skipped rows. I did not archive it. The pass -r2 waited 33 minutes in the queue behind another job's turn and then died on a missing image (the images on MERCURY had been pruned in between), -r3 died the same way, and -r4 ran in an image with the pinned Debian snapshot tools (GDAL 3.6.2, vips 8.14.1, the same two versions as the G3.6 run) and archived.
 
 ## The store and the page
 
@@ -47,15 +47,15 @@ The page is 477 MiB and data.json is 177 MiB, over the 256 MB and 80 MB budget t
 | pvec.tier0-cost (545cb7b) | 120 | 60 not-taken against the previous run, 60 without a previous |
 | pvec.raster | 309 | legacy only, no run at these commits |
 
-Nothing reads regressed. Time rules are unarmed everywhere (no quiet A/A pair of spreads small enough), so a time delta is shown and never flagged, as the rules say. The exact rows that moved against the 2026-12-14 libviprs run (69949e6d) are in the target review.
+Nothing reads regressed. Time rules are unarmed everywhere (no quiet A/A pair of spreads small enough), so a time delta is shown and never flagged, as the rules say. The exact rows that moved against the 2026-11-06 libviprs run at 1b142ad0 are in the target review.
 
 ## The sweep rows
 
 - libviprs.conv-fixed (gauss_s1.4 and box5, 4096x4096 Rgb8, conv_ms, median of 9): 859.2 and 515.0 in the first run, 860.1 and 515.1 in the second, so the two agree to 0.1 percent. The example at this tip times the integer path only, so the fixed against integer ratio of #1913 cannot be read again from these rows.
-- bench.storage, pvec-sink (A0 scan 18720x13240, 7 fresh-process reps, 5 cpus and 10 GB), against the G3.6 run on the same host: pvec wall 11.485 s (was 11.376), pmtiles 11.731 (11.529), gdal-cog 3.638 (3.466), libvips-zip 0.923 (0.902). Peak RSS and heap peak of the pvec and pmtiles rows are byte for byte the G3.6 numbers (760,537,088 and 587,611,609; 649,674,752 and 378,279,404). The wall rows moved by 0.9, 1.7, 5.0 and 2.4 percent, inside the coefficient of variation of the runs (0.007 to 0.04).
+- bench.storage, pvec-sink (A0 scan 18720x13240, 7 fresh-process reps, 5 cpus and 10 GB), against the G3.6 run on the same host: pvec wall 11.485 s (was 11.376), pmtiles 11.731 (11.529), gdal-cog 3.638 (3.466), libvips-zip 0.923 (0.902). Peak RSS and heap peak of the pvec and pmtiles rows are byte for byte the G3.6 numbers (760,537,088 and 587,611,609; 649,674,752 and 378,279,404). The wall rows moved by 1.0 (pvec), 1.8 (pmtiles), 5.0 (gdal-cog) and 2.4 (libvips-zip) percent. pmtiles and libvips-zip are inside the coefficient of variation of both runs. gdal-cog is outside both (5.0 percent against 0.038 and 0.011), and pvec is outside the new run's (1.0 percent against 0.007) and inside only the noisy G3.6 one (0.137).
 - bench.storage, storage (full): 583 cells, 557 ok, 11 failed (directory decode_root, a directory has no root to decode, by design), 15 refused (pmtiles generate rows, allocated_bytes differs between reps).
 - bench.storage, pmtiles-writer (full): 522 cells, 504 ok, 18 skipped.
-- bench.engines (full): 558 cells, all ok. Largest canvas 8192x5760 at one thread, pyramid wall: monolithic 1263.6 ms, streaming 1383.6, mapreduce 1290.8.
+- bench.engines (full): 558 cells, all ok. Largest canvas 8192x5760 at one thread (the +c1 cells), pyramid wall: monolithic 1262.4 ms, streaming 1393.4, mapreduce 1311.3.
 - bench.format: the synthetic control, 23 rows, kept raw.
 
 ## Things I patched or that read oddly
