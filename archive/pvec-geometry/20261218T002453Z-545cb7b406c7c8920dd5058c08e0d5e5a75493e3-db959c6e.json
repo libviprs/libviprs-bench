@@ -1,0 +1,6452 @@
+{
+  "schema": "bench-run",
+  "schemaVersion": 1,
+  "family": "bench-run",
+  "suite": "pvec.geometry",
+  "role": "baseline",
+  "startedAt": "2026-12-18T00:24:53.000Z",
+  "finishedAt": "2026-12-18T00:27:52.000Z",
+  "provenance": {
+    "hostName": "MERCURY",
+    "os": "linux",
+    "arch": "aarch64",
+    "cpuModel": "Apple_M1",
+    "ncpu": 6,
+    "kernel": "Linux_6.8.0-117-generic",
+    "containerLimits": {
+      "cpus": 6,
+      "memory": "11.65GiB"
+    },
+    "emulated": false,
+    "commit": "545cb7b406c7c8920dd5058c08e0d5e5a75493e3",
+    "dirty": false,
+    "allowDirty": false,
+    "pvec": {
+      "commit": "545cb7b406c7c8920dd5058c08e0d5e5a75493e3",
+      "dirty": false
+    },
+    "library": null,
+    "node": {
+      "rustc": "rustc_1.99.1_(58cf8f9c3_2026-10-13)",
+      "cargo": "cargo_1.99.1_(5f94df478_2026-08-27)",
+      "buildProfile": "release",
+      "buildFlags": null,
+      "rustflags": null,
+      "debugAssertions": false,
+      "features": [
+        "default"
+      ]
+    },
+    "lockfileHash": "d1ebf6dc5a71359b"
+  },
+  "load": {
+    "before": {
+      "cores": 6,
+      "loadAvg1m": 1.03
+    },
+    "during": [
+      {
+        "at": "2026-12-18T00:24:53.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.03
+      },
+      {
+        "at": "2026-12-18T00:25:03.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.03
+      },
+      {
+        "at": "2026-12-18T00:25:13.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.02
+      },
+      {
+        "at": "2026-12-18T00:25:23.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.02
+      },
+      {
+        "at": "2026-12-18T00:25:33.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.02
+      },
+      {
+        "at": "2026-12-18T00:25:43.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.01
+      },
+      {
+        "at": "2026-12-18T00:25:53.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.01
+      },
+      {
+        "at": "2026-12-18T00:26:03.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.01
+      },
+      {
+        "at": "2026-12-18T00:26:13.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.01
+      },
+      {
+        "at": "2026-12-18T00:26:23.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-18T00:26:33.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-18T00:26:43.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-18T00:26:53.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-18T00:27:03.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-18T00:27:13.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-18T00:27:23.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-18T00:27:33.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      },
+      {
+        "at": "2026-12-18T00:27:43.000Z",
+        "cores": 6,
+        "loadAvg1m": 1
+      }
+    ],
+    "after": {
+      "cores": 6,
+      "loadAvg1m": 1
+    },
+    "quiet": true
+  },
+  "harness": {
+    "name": "pvec-bench",
+    "version": "0.0.0",
+    "commit": "545cb7b406c7c8920dd5058c08e0d5e5a75493e3",
+    "driver": "tools/geometry-bench.sh",
+    "queueJob": "pvec-g37-release-geometry",
+    "ticket": "1797553490.341055-pvec-g37-release-geometry-6010"
+  },
+  "fixtures": [
+    {
+      "id": "pvec/circle",
+      "digest": "git-blob:019cc33abb420d5cab53efdd420a9e6956853b52"
+    },
+    {
+      "id": "pvec/ellipse",
+      "digest": "git-blob:019cc33abb420d5cab53efdd420a9e6956853b52"
+    },
+    {
+      "id": "pvec/trimmed",
+      "digest": "git-blob:019cc33abb420d5cab53efdd420a9e6956853b52"
+    },
+    {
+      "id": "pvec/bezier",
+      "digest": "git-blob:019cc33abb420d5cab53efdd420a9e6956853b52"
+    },
+    {
+      "id": "pvec/bspline3",
+      "digest": "git-blob:019cc33abb420d5cab53efdd420a9e6956853b52"
+    },
+    {
+      "id": "pvec/bspline7",
+      "digest": "git-blob:019cc33abb420d5cab53efdd420a9e6956853b52"
+    },
+    {
+      "id": "pvec/nurbs",
+      "digest": "git-blob:019cc33abb420d5cab53efdd420a9e6956853b52"
+    },
+    {
+      "id": "pvec/huge-coordinate-1e5",
+      "digest": "fnv1a64:0x62c51acb2660422f"
+    },
+    {
+      "id": "pvec/architectural-1e5",
+      "digest": "fnv1a64:0xaa905bbcf6b3e91e"
+    }
+  ],
+  "corpusLockDigest": "9df09435a433a1d2",
+  "protocol": {
+    "warmups": 5,
+    "runs": 30,
+    "statistic": "median"
+  },
+  "rows": [
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/identity//point_at_ns",
+      "kind": "time",
+      "value": 5.488612740339633,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/identity//point_at_ns_p95",
+      "kind": "time",
+      "value": 5.706931806427668,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/identity//point_at_ns_p99",
+      "kind": "time",
+      "value": 5.732609748840332,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/identity//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.05294196320892085,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/identity//derivative_ns",
+      "kind": "time",
+      "value": 5.928593113970217,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/identity//derivative_ns_p95",
+      "kind": "time",
+      "value": 6.1012110916087,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/identity//derivative_ns_p99",
+      "kind": "time",
+      "value": 6.175564647122265,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/identity//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.06594842796986444,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/identity//bounds_ns",
+      "kind": "time",
+      "value": 19.658015801278903,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/identity//bounds_ns_p95",
+      "kind": "time",
+      "value": 23.929887309204144,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/identity//bounds_ns_p99",
+      "kind": "time",
+      "value": 24.338218782450674,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/identity//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.3685382280398587,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/translation//point_at_ns",
+      "kind": "time",
+      "value": 5.56326418860222,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/translation//point_at_ns_p95",
+      "kind": "time",
+      "value": 5.6995389002450505,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/translation//point_at_ns_p99",
+      "kind": "time",
+      "value": 5.7784541277479295,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/translation//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.06365295753270415,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/translation//derivative_ns",
+      "kind": "time",
+      "value": 5.997940199502626,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/translation//derivative_ns_p95",
+      "kind": "time",
+      "value": 6.205431963946368,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/translation//derivative_ns_p99",
+      "kind": "time",
+      "value": 6.363182279798719,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/translation//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.09900842476825605,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/translation//bounds_ns",
+      "kind": "time",
+      "value": 20.13269803273299,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/translation//bounds_ns_p95",
+      "kind": "time",
+      "value": 23.132260412554285,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/translation//bounds_ns_p99",
+      "kind": "time",
+      "value": 23.655530884134034,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/translation//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.34350217620843,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/uniform-scale//point_at_ns",
+      "kind": "time",
+      "value": 5.646094219501203,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/uniform-scale//point_at_ns_p95",
+      "kind": "time",
+      "value": 5.806357661380043,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/uniform-scale//point_at_ns_p99",
+      "kind": "time",
+      "value": 5.961267446542715,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/uniform-scale//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.08553436950058999,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/uniform-scale//derivative_ns",
+      "kind": "time",
+      "value": 5.946724110822462,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/uniform-scale//derivative_ns_p95",
+      "kind": "time",
+      "value": 6.0690087324736135,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/uniform-scale//derivative_ns_p99",
+      "kind": "time",
+      "value": 6.107925821940104,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/uniform-scale//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.04896146702335646,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/uniform-scale//bounds_ns",
+      "kind": "time",
+      "value": 19.64422804474692,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/uniform-scale//bounds_ns_p95",
+      "kind": "time",
+      "value": 23.46064307967569,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/uniform-scale//bounds_ns_p99",
+      "kind": "time",
+      "value": 23.488693660119257,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/uniform-scale//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.340785191313792,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/rotation-scale//point_at_ns",
+      "kind": "time",
+      "value": 5.702597255997977,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/rotation-scale//point_at_ns_p95",
+      "kind": "time",
+      "value": 6.1010590106545886,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/rotation-scale//point_at_ns_p99",
+      "kind": "time",
+      "value": 7.110785432564196,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/rotation-scale//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.2934548731774917,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/rotation-scale//derivative_ns",
+      "kind": "time",
+      "value": 6.0393120615105875,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/rotation-scale//derivative_ns_p95",
+      "kind": "time",
+      "value": 6.165512136337331,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/rotation-scale//derivative_ns_p99",
+      "kind": "time",
+      "value": 6.274081922557256,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/rotation-scale//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.07315877813445736,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/rotation-scale//bounds_ns",
+      "kind": "time",
+      "value": 19.175462735775035,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/rotation-scale//bounds_ns_p95",
+      "kind": "time",
+      "value": 22.950208078335372,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/rotation-scale//bounds_ns_p99",
+      "kind": "time",
+      "value": 23.695319213466107,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/rotation-scale//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.3417376278945101,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/chain-offset//point_at_ns",
+      "kind": "time",
+      "value": 5.659203517584153,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/chain-offset//point_at_ns_p95",
+      "kind": "time",
+      "value": 7.037100722506585,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/chain-offset//point_at_ns_p99",
+      "kind": "time",
+      "value": 7.738902417919304,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/chain-offset//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.40420102892724147,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/chain-offset//derivative_ns",
+      "kind": "time",
+      "value": 5.727371023885858,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/chain-offset//derivative_ns_p95",
+      "kind": "time",
+      "value": 6.253548564608135,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/chain-offset//derivative_ns_p99",
+      "kind": "time",
+      "value": 42.17743890935724,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/chain-offset//derivative_ns_spread",
+      "kind": "time",
+      "value": 6.373084175675895,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/chain-offset//bounds_ns",
+      "kind": "time",
+      "value": 16.58109021763924,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/chain-offset//bounds_ns_p95",
+      "kind": "time",
+      "value": 22.583127830370476,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/chain-offset//bounds_ns_p99",
+      "kind": "time",
+      "value": 22.882156564238993,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/line/chain-offset//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.3831421016307141,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/identity//point_at_ns",
+      "kind": "time",
+      "value": 3.493009323846726,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/identity//point_at_ns_p95",
+      "kind": "time",
+      "value": 3.541948978859405,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/identity//point_at_ns_p99",
+      "kind": "time",
+      "value": 3.555427255556565,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/identity//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.019531079655155444,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/identity//derivative_ns",
+      "kind": "time",
+      "value": 4.11400135536365,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/identity//derivative_ns_p95",
+      "kind": "time",
+      "value": 4.164593228426846,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/identity//derivative_ns_p99",
+      "kind": "time",
+      "value": 4.194038722826087,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/identity//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.020962850223043186,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/identity//bounds_ns",
+      "kind": "time",
+      "value": 57.062773889227024,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/identity//bounds_ns_p95",
+      "kind": "time",
+      "value": 57.413366886099205,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/identity//bounds_ns_p99",
+      "kind": "time",
+      "value": 57.50228663211482,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/identity//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.034520693472091725,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/translation//point_at_ns",
+      "kind": "time",
+      "value": 3.502350495376733,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/translation//point_at_ns_p95",
+      "kind": "time",
+      "value": 3.5590175591626214,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/translation//point_at_ns_p99",
+      "kind": "time",
+      "value": 3.5651303302453186,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/translation//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.02179406541524441,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/translation//derivative_ns",
+      "kind": "time",
+      "value": 4.142937332695232,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/translation//derivative_ns_p95",
+      "kind": "time",
+      "value": 4.209761135057471,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/translation//derivative_ns_p99",
+      "kind": "time",
+      "value": 4.210330648159762,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/translation//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.02501450615963809,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/translation//bounds_ns",
+      "kind": "time",
+      "value": 55.890445622172166,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/translation//bounds_ns_p95",
+      "kind": "time",
+      "value": 58.66123216743837,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/translation//bounds_ns_p99",
+      "kind": "time",
+      "value": 61.73273102120095,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/translation//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.1119240378201908,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/uniform-scale//point_at_ns",
+      "kind": "time",
+      "value": 3.5544194066247274,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/uniform-scale//point_at_ns_p95",
+      "kind": "time",
+      "value": 3.7450774898373984,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/uniform-scale//point_at_ns_p99",
+      "kind": "time",
+      "value": 11.382713175708462,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/uniform-scale//point_at_ns_spread",
+      "kind": "time",
+      "value": 2.2209381608644434,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/uniform-scale//derivative_ns",
+      "kind": "time",
+      "value": 4.190930957925128,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/uniform-scale//derivative_ns_p95",
+      "kind": "time",
+      "value": 4.612537605035816,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/uniform-scale//derivative_ns_p99",
+      "kind": "time",
+      "value": 16.024033521569294,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/uniform-scale//derivative_ns_spread",
+      "kind": "time",
+      "value": 2.8426882877854305,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/uniform-scale//bounds_ns",
+      "kind": "time",
+      "value": 57.00103975149213,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/uniform-scale//bounds_ns_p95",
+      "kind": "time",
+      "value": 59.044312492127474,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/uniform-scale//bounds_ns_p99",
+      "kind": "time",
+      "value": 59.069337906376006,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/uniform-scale//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.061737187475961915,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/rotation-scale//point_at_ns",
+      "kind": "time",
+      "value": 3.5566152628185677,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/rotation-scale//point_at_ns_p95",
+      "kind": "time",
+      "value": 3.59759305642958,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/rotation-scale//point_at_ns_p99",
+      "kind": "time",
+      "value": 3.597803022163556,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/rotation-scale//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.014426320617367847,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/rotation-scale//derivative_ns",
+      "kind": "time",
+      "value": 4.176014685142013,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/rotation-scale//derivative_ns_p95",
+      "kind": "time",
+      "value": 4.198170397865417,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/rotation-scale//derivative_ns_p99",
+      "kind": "time",
+      "value": 4.200525826270427,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/rotation-scale//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.020806787510180346,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/rotation-scale//bounds_ns",
+      "kind": "time",
+      "value": 57.01363876978397,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/rotation-scale//bounds_ns_p95",
+      "kind": "time",
+      "value": 57.30298863219655,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/rotation-scale//bounds_ns_p99",
+      "kind": "time",
+      "value": 57.41680893250857,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/rotation-scale//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.034176274350906234,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/chain-offset//point_at_ns",
+      "kind": "time",
+      "value": 3.5586077347542475,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/chain-offset//point_at_ns_p95",
+      "kind": "time",
+      "value": 3.5765234231948853,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/chain-offset//point_at_ns_p99",
+      "kind": "time",
+      "value": 3.6046080223937866,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/chain-offset//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.014489165443158569,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/chain-offset//derivative_ns",
+      "kind": "time",
+      "value": 4.161877755011954,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/chain-offset//derivative_ns_p95",
+      "kind": "time",
+      "value": 4.248813283968968,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/chain-offset//derivative_ns_p99",
+      "kind": "time",
+      "value": 14.661240234375,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/chain-offset//derivative_ns_spread",
+      "kind": "time",
+      "value": 2.533881044375183,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/chain-offset//bounds_ns",
+      "kind": "time",
+      "value": 55.78766410582098,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/chain-offset//bounds_ns_p95",
+      "kind": "time",
+      "value": 57.1408306923452,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/chain-offset//bounds_ns_p99",
+      "kind": "time",
+      "value": 57.56903935895861,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/polyline/chain-offset//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.03763124696320933,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/identity//point_at_ns",
+      "kind": "time",
+      "value": 20.390835910373262,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/identity//point_at_ns_p95",
+      "kind": "time",
+      "value": 22.832585841049383,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/identity//point_at_ns_p99",
+      "kind": "time",
+      "value": 23.244197797171676,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/identity//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.1514214409785701,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/identity//derivative_ns",
+      "kind": "time",
+      "value": 21.01025945490057,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/identity//derivative_ns_p95",
+      "kind": "time",
+      "value": 21.68507941750919,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/identity//derivative_ns_p99",
+      "kind": "time",
+      "value": 21.7277437097886,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/identity//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.037817576395455466,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/identity//bounds_ns",
+      "kind": "time",
+      "value": 106.29085691795821,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/identity//bounds_ns_p95",
+      "kind": "time",
+      "value": 109.48132079051845,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/identity//bounds_ns_p99",
+      "kind": "time",
+      "value": 110.33007766533302,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/identity//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.044815773157862046,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/translation//point_at_ns",
+      "kind": "time",
+      "value": 20.218265407688016,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/translation//point_at_ns_p95",
+      "kind": "time",
+      "value": 20.79041967499122,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/translation//point_at_ns_p99",
+      "kind": "time",
+      "value": 20.838687549937855,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/translation//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.03710006699731138,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/translation//derivative_ns",
+      "kind": "time",
+      "value": 21.07818322894217,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/translation//derivative_ns_p95",
+      "kind": "time",
+      "value": 21.809783208937873,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/translation//derivative_ns_p99",
+      "kind": "time",
+      "value": 21.84802028111049,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/translation//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.04059267548590691,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/translation//bounds_ns",
+      "kind": "time",
+      "value": 106.93630602760037,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/translation//bounds_ns_p95",
+      "kind": "time",
+      "value": 109.46183676745272,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/translation//bounds_ns_p99",
+      "kind": "time",
+      "value": 112.3607532358581,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/translation//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.06324393092560664,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/uniform-scale//point_at_ns",
+      "kind": "time",
+      "value": 20.489889526367186,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/uniform-scale//point_at_ns_p95",
+      "kind": "time",
+      "value": 20.760759332206813,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/uniform-scale//point_at_ns_p99",
+      "kind": "time",
+      "value": 20.76398802339361,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/uniform-scale//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.03700848709923714,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/uniform-scale//derivative_ns",
+      "kind": "time",
+      "value": 21.073769404970367,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/uniform-scale//derivative_ns_p95",
+      "kind": "time",
+      "value": 22.12307702489646,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/uniform-scale//derivative_ns_p99",
+      "kind": "time",
+      "value": 24.44238525390625,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/uniform-scale//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.16798018169667497,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/uniform-scale//bounds_ns",
+      "kind": "time",
+      "value": 107.12328530291023,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/uniform-scale//bounds_ns_p95",
+      "kind": "time",
+      "value": 143.64449774050246,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/uniform-scale//bounds_ns_p99",
+      "kind": "time",
+      "value": 175.72641608883058,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/uniform-scale//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.6557031039579344,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/rotation-scale//point_at_ns",
+      "kind": "time",
+      "value": 20.227515587439903,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/rotation-scale//point_at_ns_p95",
+      "kind": "time",
+      "value": 20.76284550013167,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/rotation-scale//point_at_ns_p99",
+      "kind": "time",
+      "value": 24.497926432291667,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/rotation-scale//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.2253802887760629,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/rotation-scale//derivative_ns",
+      "kind": "time",
+      "value": 21.148454337284484,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/rotation-scale//derivative_ns_p95",
+      "kind": "time",
+      "value": 21.748298196231616,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/rotation-scale//derivative_ns_p99",
+      "kind": "time",
+      "value": 21.808813912527903,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/rotation-scale//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.04031341467435717,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/rotation-scale//bounds_ns",
+      "kind": "time",
+      "value": 139.93417210820894,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/rotation-scale//bounds_ns_p95",
+      "kind": "time",
+      "value": 140.91783623536475,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/rotation-scale//bounds_ns_p99",
+      "kind": "time",
+      "value": 141.24020318620066,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/rotation-scale//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.011270079537331711,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/chain-offset//point_at_ns",
+      "kind": "time",
+      "value": 20.358736504448785,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/chain-offset//point_at_ns_p95",
+      "kind": "time",
+      "value": 23.651065141726765,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/chain-offset//point_at_ns_p99",
+      "kind": "time",
+      "value": 23.899994292816558,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/chain-offset//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.18402733303579086,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/chain-offset//derivative_ns",
+      "kind": "time",
+      "value": 21.099624107623924,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/chain-offset//derivative_ns_p95",
+      "kind": "time",
+      "value": 21.66225155101103,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/chain-offset//derivative_ns_p99",
+      "kind": "time",
+      "value": 21.84883771623884,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/chain-offset//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.040019054396174494,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/chain-offset//bounds_ns",
+      "kind": "time",
+      "value": 106.32116168625006,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/chain-offset//bounds_ns_p95",
+      "kind": "time",
+      "value": 109.23700707712023,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/chain-offset//bounds_ns_p99",
+      "kind": "time",
+      "value": 109.2441083080867,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/circle/chain-offset//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.03559539256382708,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/identity//point_at_ns",
+      "kind": "time",
+      "value": 20.57340769487969,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/identity//point_at_ns_p95",
+      "kind": "time",
+      "value": 21.118521854795258,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/identity//point_at_ns_p99",
+      "kind": "time",
+      "value": 21.163479509024786,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/identity//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.03703215755778949,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/identity//derivative_ns",
+      "kind": "time",
+      "value": 21.014594684947618,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/identity//derivative_ns_p95",
+      "kind": "time",
+      "value": 21.370444364325945,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/identity//derivative_ns_p99",
+      "kind": "time",
+      "value": 21.440793769304143,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/identity//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.023571919960807555,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/identity//bounds_ns",
+      "kind": "time",
+      "value": 106.40686173683613,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/identity//bounds_ns_p95",
+      "kind": "time",
+      "value": 127.11628507998915,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/identity//bounds_ns_p99",
+      "kind": "time",
+      "value": 260.67759013223554,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/identity//bounds_ns_spread",
+      "kind": "time",
+      "value": 1.4588856872822455,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/translation//point_at_ns",
+      "kind": "time",
+      "value": 20.537233479817708,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/translation//point_at_ns_p95",
+      "kind": "time",
+      "value": 20.956941084428266,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/translation//point_at_ns_p99",
+      "kind": "time",
+      "value": 21.074236990391523,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/translation//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.0395739234671076,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/translation//derivative_ns",
+      "kind": "time",
+      "value": 21.339587189430414,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/translation//derivative_ns_p95",
+      "kind": "time",
+      "value": 22.389830798637576,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/translation//derivative_ns_p99",
+      "kind": "time",
+      "value": 22.438956656107088,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/translation//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.06469902771756421,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/translation//bounds_ns",
+      "kind": "time",
+      "value": 105.87658226730926,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/translation//bounds_ns_p95",
+      "kind": "time",
+      "value": 108.14024293540946,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/translation//bounds_ns_p99",
+      "kind": "time",
+      "value": 110.01645740436517,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/translation//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.04404690778813028,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/uniform-scale//point_at_ns",
+      "kind": "time",
+      "value": 20.35964084201389,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/uniform-scale//point_at_ns_p95",
+      "kind": "time",
+      "value": 20.67383704024754,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/uniform-scale//point_at_ns_p99",
+      "kind": "time",
+      "value": 21.00991335782138,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/uniform-scale//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.043515782920955245,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/uniform-scale//derivative_ns",
+      "kind": "time",
+      "value": 21.155850114493536,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/uniform-scale//derivative_ns_p95",
+      "kind": "time",
+      "value": 21.402203227198402,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/uniform-scale//derivative_ns_p99",
+      "kind": "time",
+      "value": 21.449990205986555,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/uniform-scale//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.024193468081195126,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/uniform-scale//bounds_ns",
+      "kind": "time",
+      "value": 106.4086348870858,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/uniform-scale//bounds_ns_p95",
+      "kind": "time",
+      "value": 108.87761626219229,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/uniform-scale//bounds_ns_p99",
+      "kind": "time",
+      "value": 109.23351948392357,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/uniform-scale//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.03505631485332142,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/rotation-scale//point_at_ns",
+      "kind": "time",
+      "value": 20.7317566603757,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/rotation-scale//point_at_ns_p95",
+      "kind": "time",
+      "value": 21.872391473679315,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/rotation-scale//point_at_ns_p99",
+      "kind": "time",
+      "value": 44.41846201371173,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/rotation-scale//point_at_ns_spread",
+      "kind": "time",
+      "value": 1.1497573899682976,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/rotation-scale//derivative_ns",
+      "kind": "time",
+      "value": 21.193397609666846,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/rotation-scale//derivative_ns_p95",
+      "kind": "time",
+      "value": 24.69042236328125,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/rotation-scale//derivative_ns_p99",
+      "kind": "time",
+      "value": 56.871791294642854,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/rotation-scale//derivative_ns_spread",
+      "kind": "time",
+      "value": 1.690368470748254,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/rotation-scale//bounds_ns",
+      "kind": "time",
+      "value": 140.02058598416966,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/rotation-scale//bounds_ns_p95",
+      "kind": "time",
+      "value": 142.54710303283673,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/rotation-scale//bounds_ns_p99",
+      "kind": "time",
+      "value": 144.38273309978442,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/rotation-scale//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.03285867876598716,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/chain-offset//point_at_ns",
+      "kind": "time",
+      "value": 20.47488505045573,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/chain-offset//point_at_ns_p95",
+      "kind": "time",
+      "value": 20.817359924316406,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/chain-offset//point_at_ns_p99",
+      "kind": "time",
+      "value": 20.890878850763496,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/chain-offset//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.02956124827123963,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/chain-offset//derivative_ns",
+      "kind": "time",
+      "value": 21.326457178869912,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/chain-offset//derivative_ns_p95",
+      "kind": "time",
+      "value": 21.80569603329613,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/chain-offset//derivative_ns_p99",
+      "kind": "time",
+      "value": 24.86417038376267,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/chain-offset//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.17785978777873054,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/chain-offset//bounds_ns",
+      "kind": "time",
+      "value": 106.57708615798482,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/chain-offset//bounds_ns_p95",
+      "kind": "time",
+      "value": 116.67617206943753,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/chain-offset//bounds_ns_p99",
+      "kind": "time",
+      "value": 121.38307547902642,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/ellipse/chain-offset//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.14988364518618638,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/identity//point_at_ns",
+      "kind": "time",
+      "value": 19.563884329288562,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/identity//point_at_ns_p95",
+      "kind": "time",
+      "value": 19.665905891580785,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/identity//point_at_ns_p99",
+      "kind": "time",
+      "value": 19.738973638062838,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/identity//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.018877953570569386,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/identity//derivative_ns",
+      "kind": "time",
+      "value": 24.169395446777344,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/identity//derivative_ns_p95",
+      "kind": "time",
+      "value": 39.97693534519362,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/identity//derivative_ns_p99",
+      "kind": "time",
+      "value": 44.71813071646341,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/identity//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.8531288245611801,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/identity//bounds_ns",
+      "kind": "time",
+      "value": 75.46815425368642,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/identity//bounds_ns_p95",
+      "kind": "time",
+      "value": 76.88221153846153,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/identity//bounds_ns_p99",
+      "kind": "time",
+      "value": 77.74988855946259,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/identity//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.032436505466770904,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/translation//point_at_ns",
+      "kind": "time",
+      "value": 19.625392183344417,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/translation//point_at_ns_p95",
+      "kind": "time",
+      "value": 20.20401302798764,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/translation//point_at_ns_p99",
+      "kind": "time",
+      "value": 21.013178738680754,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/translation//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.08628634435610935,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/translation//derivative_ns",
+      "kind": "time",
+      "value": 24.304999100534538,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/translation//derivative_ns_p95",
+      "kind": "time",
+      "value": 24.95166675464527,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/translation//derivative_ns_p99",
+      "kind": "time",
+      "value": 25.1640516307256,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/translation//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.041200680360166324,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/translation//bounds_ns",
+      "kind": "time",
+      "value": 75.47186325012734,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/translation//bounds_ns_p95",
+      "kind": "time",
+      "value": 76.9876057234357,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/translation//bounds_ns_p99",
+      "kind": "time",
+      "value": 80.83067079741379,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/translation//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.07348697517379452,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/uniform-scale//point_at_ns",
+      "kind": "time",
+      "value": 19.63847253677693,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/uniform-scale//point_at_ns_p95",
+      "kind": "time",
+      "value": 20.640119574043187,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/uniform-scale//point_at_ns_p99",
+      "kind": "time",
+      "value": 27.1797996969784,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/uniform-scale//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.40112068120224115,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/uniform-scale//derivative_ns",
+      "kind": "time",
+      "value": 24.246273643092103,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/uniform-scale//derivative_ns_p95",
+      "kind": "time",
+      "value": 24.610467122395832,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/uniform-scale//derivative_ns_p99",
+      "kind": "time",
+      "value": 24.896440660631335,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/uniform-scale//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.0326370182406099,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/uniform-scale//bounds_ns",
+      "kind": "time",
+      "value": 75.57418283222694,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/uniform-scale//bounds_ns_p95",
+      "kind": "time",
+      "value": 76.69363291475786,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/uniform-scale//bounds_ns_p99",
+      "kind": "time",
+      "value": 77.12972246215861,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/uniform-scale//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.023720718441685953,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/rotation-scale//point_at_ns",
+      "kind": "time",
+      "value": 19.51679635555186,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/rotation-scale//point_at_ns_p95",
+      "kind": "time",
+      "value": 19.92958931300951,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/rotation-scale//point_at_ns_p99",
+      "kind": "time",
+      "value": 20.12883783696772,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/rotation-scale//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.03684741663683249,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/rotation-scale//derivative_ns",
+      "kind": "time",
+      "value": 24.58625691731771,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/rotation-scale//derivative_ns_p95",
+      "kind": "time",
+      "value": 24.731416829427083,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/rotation-scale//derivative_ns_p99",
+      "kind": "time",
+      "value": 24.843859698321367,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/rotation-scale//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.018218627325445217,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/rotation-scale//bounds_ns",
+      "kind": "time",
+      "value": 129.5272163959417,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/rotation-scale//bounds_ns_p95",
+      "kind": "time",
+      "value": 133.231781933788,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/rotation-scale//bounds_ns_p99",
+      "kind": "time",
+      "value": 134.2067080589751,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/rotation-scale//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.03809414900707792,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/chain-offset//point_at_ns",
+      "kind": "time",
+      "value": 19.610607066053024,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/chain-offset//point_at_ns_p95",
+      "kind": "time",
+      "value": 19.787866735971104,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/chain-offset//point_at_ns_p99",
+      "kind": "time",
+      "value": 19.830798733618952,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/chain-offset//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.019350673109700067,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/chain-offset//derivative_ns",
+      "kind": "time",
+      "value": 24.101835552014805,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/chain-offset//derivative_ns_p95",
+      "kind": "time",
+      "value": 24.320307681435033,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/chain-offset//derivative_ns_p99",
+      "kind": "time",
+      "value": 24.599446614583332,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/chain-offset//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.022987149415065328,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/chain-offset//bounds_ns",
+      "kind": "time",
+      "value": 75.36387308271958,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/chain-offset//bounds_ns_p95",
+      "kind": "time",
+      "value": 75.45944844655506,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/chain-offset//bounds_ns_p99",
+      "kind": "time",
+      "value": 76.28791700569569,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/trimmed/chain-offset//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.01315282449512907,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/identity//point_at_ns",
+      "kind": "time",
+      "value": 55.806573116418086,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/identity//point_at_ns_p95",
+      "kind": "time",
+      "value": 57.58978843688965,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/identity//point_at_ns_p99",
+      "kind": "time",
+      "value": 57.63492774963379,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/identity//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.03622015679289189,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/identity//derivative_ns",
+      "kind": "time",
+      "value": 80.07129436990489,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/identity//derivative_ns_p95",
+      "kind": "time",
+      "value": 81.24443518597147,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/identity//derivative_ns_p99",
+      "kind": "time",
+      "value": 81.72054921025816,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/identity//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.02856749263408144,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/identity//bounds_ns",
+      "kind": "time",
+      "value": 343.5369333791209,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/identity//bounds_ns_p95",
+      "kind": "time",
+      "value": 347.69305967383247,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/identity//bounds_ns_p99",
+      "kind": "time",
+      "value": 349.638644202088,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/identity//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.02194428261390472,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/translation//point_at_ns",
+      "kind": "time",
+      "value": 56.09478944720644,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/translation//point_at_ns_p95",
+      "kind": "time",
+      "value": 58.45587158203125,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/translation//point_at_ns_p99",
+      "kind": "time",
+      "value": 58.77836608886719,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/translation//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.054254316067436914,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/translation//derivative_ns",
+      "kind": "time",
+      "value": 79.48974736531575,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/translation//derivative_ns_p95",
+      "kind": "time",
+      "value": 80.88608186141305,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/translation//derivative_ns_p99",
+      "kind": "time",
+      "value": 81.10335109544837,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/translation//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.021286622417013432,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/translation//bounds_ns",
+      "kind": "time",
+      "value": 342.6168793371074,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/translation//bounds_ns_p95",
+      "kind": "time",
+      "value": 348.7232225836431,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/translation//bounds_ns_p99",
+      "kind": "time",
+      "value": 349.6357312639821,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/translation//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.021968364117485047,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/uniform-scale//point_at_ns",
+      "kind": "time",
+      "value": 55.82337258078836,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/uniform-scale//point_at_ns_p95",
+      "kind": "time",
+      "value": 56.39533765388258,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/uniform-scale//point_at_ns_p99",
+      "kind": "time",
+      "value": 56.75807513612689,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/uniform-scale//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.021853126391706893,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/uniform-scale//derivative_ns",
+      "kind": "time",
+      "value": 79.53213373819987,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/uniform-scale//derivative_ns_p95",
+      "kind": "time",
+      "value": 80.6977830969769,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/uniform-scale//derivative_ns_p99",
+      "kind": "time",
+      "value": 81.29563041355298,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/uniform-scale//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.024427016832026815,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/uniform-scale//bounds_ns",
+      "kind": "time",
+      "value": 342.79522455226606,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/uniform-scale//bounds_ns_p95",
+      "kind": "time",
+      "value": 354.7784488464448,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/uniform-scale//bounds_ns_p99",
+      "kind": "time",
+      "value": 357.1388875666413,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/uniform-scale//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.04387558063977254,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/rotation-scale//point_at_ns",
+      "kind": "time",
+      "value": 55.804453531901046,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/rotation-scale//point_at_ns_p95",
+      "kind": "time",
+      "value": 56.28860566110322,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/rotation-scale//point_at_ns_p99",
+      "kind": "time",
+      "value": 56.70143451112689,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/rotation-scale//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.021149343716458244,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/rotation-scale//derivative_ns",
+      "kind": "time",
+      "value": 79.86231795601223,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/rotation-scale//derivative_ns_p95",
+      "kind": "time",
+      "value": 90.98051525297619,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/rotation-scale//derivative_ns_p99",
+      "kind": "time",
+      "value": 263.7936575753348,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/rotation-scale//derivative_ns_spread",
+      "kind": "time",
+      "value": 2.308845964014231,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/rotation-scale//bounds_ns",
+      "kind": "time",
+      "value": 386.6705997526793,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/rotation-scale//bounds_ns_p95",
+      "kind": "time",
+      "value": 390.63220052083335,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/rotation-scale//bounds_ns_p99",
+      "kind": "time",
+      "value": 396.1689057221284,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/rotation-scale//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.028166541756498867,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/chain-offset//point_at_ns",
+      "kind": "time",
+      "value": 55.93330429539536,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/chain-offset//point_at_ns_p95",
+      "kind": "time",
+      "value": 60.5024158108619,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/chain-offset//point_at_ns_p99",
+      "kind": "time",
+      "value": 62.067254638671876,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/chain-offset//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.11599287093926319,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/chain-offset//derivative_ns",
+      "kind": "time",
+      "value": 79.83887780230978,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/chain-offset//derivative_ns_p95",
+      "kind": "time",
+      "value": 81.31188434103261,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/chain-offset//derivative_ns_p99",
+      "kind": "time",
+      "value": 81.49531886888587,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/chain-offset//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.021911999543705703,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/chain-offset//bounds_ns",
+      "kind": "time",
+      "value": 342.5531523922571,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/chain-offset//bounds_ns_p95",
+      "kind": "time",
+      "value": 347.2918055555556,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/chain-offset//bounds_ns_p99",
+      "kind": "time",
+      "value": 350.9720247005988,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/composite/chain-offset//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.02579581305955572,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/identity//point_at_ns",
+      "kind": "time",
+      "value": 132.43968854631697,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/identity//point_at_ns_p95",
+      "kind": "time",
+      "value": 132.70952933175224,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/identity//point_at_ns_p99",
+      "kind": "time",
+      "value": 132.76075090680803,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/identity//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.004020016007381013,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/identity//derivative_ns",
+      "kind": "time",
+      "value": 170.37248646129262,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/identity//derivative_ns_p95",
+      "kind": "time",
+      "value": 170.98884166370738,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/identity//derivative_ns_p99",
+      "kind": "time",
+      "value": 172.17114812677556,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/identity//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.012665960836419575,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/identity//bounds_ns",
+      "kind": "time",
+      "value": 224.46906414552416,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/identity//bounds_ns_p95",
+      "kind": "time",
+      "value": 231.04575837851158,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/identity//bounds_ns_p99",
+      "kind": "time",
+      "value": 408.4639118975904,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/identity//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.8217990926063757,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/translation//point_at_ns",
+      "kind": "time",
+      "value": 132.5818307059152,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/translation//point_at_ns_p95",
+      "kind": "time",
+      "value": 135.1785147530692,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/translation//point_at_ns_p99",
+      "kind": "time",
+      "value": 328.67242431640625,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/translation//point_at_ns_spread",
+      "kind": "time",
+      "value": 1.481540681376432,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/translation//derivative_ns",
+      "kind": "time",
+      "value": 170.58471957120028,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/translation//derivative_ns_p95",
+      "kind": "time",
+      "value": 175.9053400213068,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/translation//derivative_ns_p99",
+      "kind": "time",
+      "value": 177.4221857244318,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/translation//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.043043820652525454,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/translation//bounds_ns",
+      "kind": "time",
+      "value": 225.35016865945147,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/translation//bounds_ns_p95",
+      "kind": "time",
+      "value": 229.66061918462293,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/translation//bounds_ns_p99",
+      "kind": "time",
+      "value": 230.21699343397154,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/translation//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.027295031367654005,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/uniform-scale//point_at_ns",
+      "kind": "time",
+      "value": 132.56929670061385,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/uniform-scale//point_at_ns_p95",
+      "kind": "time",
+      "value": 134.26626586914062,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/uniform-scale//point_at_ns_p99",
+      "kind": "time",
+      "value": 135.72691563197546,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/uniform-scale//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.025990443700822447,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/uniform-scale//derivative_ns",
+      "kind": "time",
+      "value": 170.6617043235085,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/uniform-scale//derivative_ns_p95",
+      "kind": "time",
+      "value": 173.80959805575284,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/uniform-scale//derivative_ns_p99",
+      "kind": "time",
+      "value": 175.90904097123578,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/uniform-scale//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.03298627790736742,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/uniform-scale//bounds_ns",
+      "kind": "time",
+      "value": 224.34530876196172,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/uniform-scale//bounds_ns_p95",
+      "kind": "time",
+      "value": 226.9120583252662,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/uniform-scale//bounds_ns_p99",
+      "kind": "time",
+      "value": 227.57518203883495,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/uniform-scale//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.015738706567357263,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/rotation-scale//point_at_ns",
+      "kind": "time",
+      "value": 132.56012398856026,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/rotation-scale//point_at_ns_p95",
+      "kind": "time",
+      "value": 136.9799325125558,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/rotation-scale//point_at_ns_p99",
+      "kind": "time",
+      "value": 240.58398946126303,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/rotation-scale//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.8262091513994232,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/rotation-scale//derivative_ns",
+      "kind": "time",
+      "value": 170.57558649236506,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/rotation-scale//derivative_ns_p95",
+      "kind": "time",
+      "value": 172.51076438210228,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/rotation-scale//derivative_ns_p99",
+      "kind": "time",
+      "value": 172.69479647549716,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/rotation-scale//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.015356185302594909,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/rotation-scale//bounds_ns",
+      "kind": "time",
+      "value": 294.4942387719849,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/rotation-scale//bounds_ns_p95",
+      "kind": "time",
+      "value": 299.4377095306513,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/rotation-scale//bounds_ns_p99",
+      "kind": "time",
+      "value": 306.1929702808622,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/rotation-scale//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.04087690898721723,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/chain-offset//point_at_ns",
+      "kind": "time",
+      "value": 132.51852634974887,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/chain-offset//point_at_ns_p95",
+      "kind": "time",
+      "value": 133.80360630580358,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/chain-offset//point_at_ns_p99",
+      "kind": "time",
+      "value": 135.0655299595424,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/chain-offset//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.021010857820649827,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/chain-offset//derivative_ns",
+      "kind": "time",
+      "value": 170.6402033025568,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/chain-offset//derivative_ns_p95",
+      "kind": "time",
+      "value": 172.59260697798297,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/chain-offset//derivative_ns_p99",
+      "kind": "time",
+      "value": 173.05476518110797,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/chain-offset//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.017553374482090902,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/chain-offset//bounds_ns",
+      "kind": "time",
+      "value": 224.61586537292067,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/chain-offset//bounds_ns_p95",
+      "kind": "time",
+      "value": 230.40613482800984,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/chain-offset//bounds_ns_p99",
+      "kind": "time",
+      "value": 232.05312190747154,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bezier/chain-offset//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.03595074364583959,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/identity//point_at_ns",
+      "kind": "time",
+      "value": 25.38892395855629,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/identity//point_at_ns_p95",
+      "kind": "time",
+      "value": 25.77948252360026,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/identity//point_at_ns_p99",
+      "kind": "time",
+      "value": 29.850013979019657,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/identity//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.18005974219245022,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/identity//derivative_ns",
+      "kind": "time",
+      "value": 34.243769327799484,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/identity//derivative_ns_p95",
+      "kind": "time",
+      "value": 34.64821293668927,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/identity//derivative_ns_p99",
+      "kind": "time",
+      "value": 34.66121572818396,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/identity//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.014945767220407353,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/identity//bounds_ns",
+      "kind": "time",
+      "value": 51.74073642758804,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/identity//bounds_ns_p95",
+      "kind": "time",
+      "value": 54.44938436519921,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/identity//bounds_ns_p99",
+      "kind": "time",
+      "value": 54.85742576067876,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/identity//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.08904323985063471,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/translation//point_at_ns",
+      "kind": "time",
+      "value": 25.31595810145548,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/translation//point_at_ns_p95",
+      "kind": "time",
+      "value": 25.961476500605194,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/translation//point_at_ns_p99",
+      "kind": "time",
+      "value": 26.937665414119113,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/translation//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.0659542881430465,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/translation//derivative_ns",
+      "kind": "time",
+      "value": 33.48327359286222,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/translation//derivative_ns_p95",
+      "kind": "time",
+      "value": 33.93165192780671,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/translation//derivative_ns_p99",
+      "kind": "time",
+      "value": 33.939562762225115,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/translation//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.015365269797761616,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/translation//bounds_ns",
+      "kind": "time",
+      "value": 51.74365851018629,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/translation//bounds_ns_p95",
+      "kind": "time",
+      "value": 52.3068807883285,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/translation//bounds_ns_p99",
+      "kind": "time",
+      "value": 52.744944025652565,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/translation//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.020753719118952695,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/uniform-scale//point_at_ns",
+      "kind": "time",
+      "value": 25.3201904296875,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/uniform-scale//point_at_ns_p95",
+      "kind": "time",
+      "value": 25.905062823228434,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/uniform-scale//point_at_ns_p99",
+      "kind": "time",
+      "value": 25.940093564315582,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/uniform-scale//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.02599736749697629,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/uniform-scale//derivative_ns",
+      "kind": "time",
+      "value": 34.20868372034143,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/uniform-scale//derivative_ns_p95",
+      "kind": "time",
+      "value": 34.986252118956365,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/uniform-scale//derivative_ns_p99",
+      "kind": "time",
+      "value": 35.35447927621695,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/uniform-scale//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.035678382397521496,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/uniform-scale//bounds_ns",
+      "kind": "time",
+      "value": 51.085082143542365,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/uniform-scale//bounds_ns_p95",
+      "kind": "time",
+      "value": 52.56356876541825,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/uniform-scale//bounds_ns_p99",
+      "kind": "time",
+      "value": 52.7015317594154,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/uniform-scale//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.048029157260690826,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/rotation-scale//point_at_ns",
+      "kind": "time",
+      "value": 25.373821937874574,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/rotation-scale//point_at_ns_p95",
+      "kind": "time",
+      "value": 25.694889492458767,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/rotation-scale//point_at_ns_p99",
+      "kind": "time",
+      "value": 25.76263427734375,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/rotation-scale//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.018955477747506923,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/rotation-scale//derivative_ns",
+      "kind": "time",
+      "value": 34.29335982711227,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/rotation-scale//derivative_ns_p95",
+      "kind": "time",
+      "value": 34.88299215064858,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/rotation-scale//derivative_ns_p99",
+      "kind": "time",
+      "value": 35.05155743293042,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/rotation-scale//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.026693853048282475,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/rotation-scale//bounds_ns",
+      "kind": "time",
+      "value": 51.79493386788097,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/rotation-scale//bounds_ns_p95",
+      "kind": "time",
+      "value": 52.72802481721035,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/rotation-scale//bounds_ns_p99",
+      "kind": "time",
+      "value": 56.18867239002757,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/rotation-scale//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.11167572722288031,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/chain-offset//point_at_ns",
+      "kind": "time",
+      "value": 25.30932157333583,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/chain-offset//point_at_ns_p95",
+      "kind": "time",
+      "value": 25.665643480088974,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/chain-offset//point_at_ns_p99",
+      "kind": "time",
+      "value": 25.81451416015625,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/chain-offset//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.021103171233717122,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/chain-offset//derivative_ns",
+      "kind": "time",
+      "value": 33.52338478781961,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/chain-offset//derivative_ns_p95",
+      "kind": "time",
+      "value": 38.20531972249349,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/chain-offset//derivative_ns_p99",
+      "kind": "time",
+      "value": 67.85332400299782,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/chain-offset//derivative_ns_spread",
+      "kind": "time",
+      "value": 1.0269614622257357,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/chain-offset//bounds_ns",
+      "kind": "time",
+      "value": 51.741665421645315,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/chain-offset//bounds_ns_p95",
+      "kind": "time",
+      "value": 52.96810911016949,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/chain-offset//bounds_ns_p99",
+      "kind": "time",
+      "value": 53.63609839816934,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/chain-offset//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.06542656390997496,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/identity//point_at_ns",
+      "kind": "time",
+      "value": 117.8089771270752,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/identity//point_at_ns_p95",
+      "kind": "time",
+      "value": 119.33626937866211,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/identity//point_at_ns_p99",
+      "kind": "time",
+      "value": 121.2690200805664,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/identity//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.035187512163885167,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/identity//derivative_ns",
+      "kind": "time",
+      "value": 101.35654489617599,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/identity//derivative_ns_p95",
+      "kind": "time",
+      "value": 106.39937337239583,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/identity//derivative_ns_p99",
+      "kind": "time",
+      "value": 106.42636108398438,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/identity//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.05204206962328428,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/identity//bounds_ns",
+      "kind": "time",
+      "value": 68.28524685924674,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/identity//bounds_ns_p95",
+      "kind": "time",
+      "value": 74.81621050111714,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/identity//bounds_ns_p99",
+      "kind": "time",
+      "value": 82.38735171353251,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/identity//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.20780613864104608,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/translation//point_at_ns",
+      "kind": "time",
+      "value": 117.99534034729004,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/translation//point_at_ns_p95",
+      "kind": "time",
+      "value": 119.39539337158203,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/translation//point_at_ns_p99",
+      "kind": "time",
+      "value": 119.63778305053711,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/translation//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.02317568598279882,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/translation//derivative_ns",
+      "kind": "time",
+      "value": 101.65428884405839,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/translation//derivative_ns_p95",
+      "kind": "time",
+      "value": 102.72600979275174,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/translation//derivative_ns_p99",
+      "kind": "time",
+      "value": 103.03965928819444,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/translation//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.017611258934419737,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/translation//bounds_ns",
+      "kind": "time",
+      "value": 68.24198017137223,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/translation//bounds_ns_p95",
+      "kind": "time",
+      "value": 69.01562269949942,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/translation//bounds_ns_p99",
+      "kind": "time",
+      "value": 69.52880497256007,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/translation//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.01981113601778016,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/uniform-scale//point_at_ns",
+      "kind": "time",
+      "value": 117.64121437072754,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/uniform-scale//point_at_ns_p95",
+      "kind": "time",
+      "value": 129.0896484375,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/uniform-scale//point_at_ns_p99",
+      "kind": "time",
+      "value": 205.35364641462053,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/uniform-scale//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.7537593515326179,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/uniform-scale//derivative_ns",
+      "kind": "time",
+      "value": 101.37113390470806,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/uniform-scale//derivative_ns_p95",
+      "kind": "time",
+      "value": 103.83974880642361,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/uniform-scale//derivative_ns_p99",
+      "kind": "time",
+      "value": 104.27348497178819,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/uniform-scale//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.030878867606255793,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/uniform-scale//bounds_ns",
+      "kind": "time",
+      "value": 69.35986709746763,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/uniform-scale//bounds_ns_p95",
+      "kind": "time",
+      "value": 70.87487951693377,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/uniform-scale//bounds_ns_p99",
+      "kind": "time",
+      "value": 71.5283891516631,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/uniform-scale//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.048022681144749196,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/rotation-scale//point_at_ns",
+      "kind": "time",
+      "value": 117.24695587158203,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/rotation-scale//point_at_ns_p95",
+      "kind": "time",
+      "value": 118.39357376098633,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/rotation-scale//point_at_ns_p99",
+      "kind": "time",
+      "value": 118.95829772949219,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/rotation-scale//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.018490813872883375,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/rotation-scale//derivative_ns",
+      "kind": "time",
+      "value": 101.30816007915297,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/rotation-scale//derivative_ns_p95",
+      "kind": "time",
+      "value": 103.33338758680556,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/rotation-scale//derivative_ns_p99",
+      "kind": "time",
+      "value": 104.0975850423177,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/rotation-scale//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.029313693858951616,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/rotation-scale//bounds_ns",
+      "kind": "time",
+      "value": 68.29599632138695,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/rotation-scale//bounds_ns_p95",
+      "kind": "time",
+      "value": 68.91015223063354,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/rotation-scale//bounds_ns_p99",
+      "kind": "time",
+      "value": 69.03364517375938,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/rotation-scale//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.01223262147201314,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/chain-offset//point_at_ns",
+      "kind": "time",
+      "value": 117.95194816589355,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/chain-offset//point_at_ns_p95",
+      "kind": "time",
+      "value": 124.39373779296875,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/chain-offset//point_at_ns_p99",
+      "kind": "time",
+      "value": 296.5028839111328,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/chain-offset//point_at_ns_spread",
+      "kind": "time",
+      "value": 1.5270714761717714,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/chain-offset//derivative_ns",
+      "kind": "time",
+      "value": 101.56855854235198,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/chain-offset//derivative_ns_p95",
+      "kind": "time",
+      "value": 103.32674492730035,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/chain-offset//derivative_ns_p99",
+      "kind": "time",
+      "value": 103.49586317274306,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/chain-offset//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.02290311952615119,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/chain-offset//bounds_ns",
+      "kind": "time",
+      "value": 68.32225832998847,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/chain-offset//bounds_ns_p95",
+      "kind": "time",
+      "value": 69.25252760747526,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/chain-offset//bounds_ns_p99",
+      "kind": "time",
+      "value": 69.38158807532929,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline7/chain-offset//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.017396846216469534,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/identity//point_at_ns",
+      "kind": "time",
+      "value": 45.2359619140625,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/identity//point_at_ns_p95",
+      "kind": "time",
+      "value": 46.088487243652345,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/identity//point_at_ns_p99",
+      "kind": "time",
+      "value": 46.83901824951172,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/identity//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.03685888672868042,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/identity//derivative_ns",
+      "kind": "time",
+      "value": 115.4738597869873,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/identity//derivative_ns_p95",
+      "kind": "time",
+      "value": 118.01131439208984,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/identity//derivative_ns_p99",
+      "kind": "time",
+      "value": 118.7891845703125,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/identity//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.03014557322516257,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/identity//bounds_ns",
+      "kind": "time",
+      "value": 49.111512899423786,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/identity//bounds_ns_p95",
+      "kind": "time",
+      "value": 50.27911147162931,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/identity//bounds_ns_p99",
+      "kind": "time",
+      "value": 50.43760759629869,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/identity//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.028984830886380757,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/translation//point_at_ns",
+      "kind": "time",
+      "value": 45.25239972370427,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/translation//point_at_ns_p95",
+      "kind": "time",
+      "value": 45.75435136004192,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/translation//point_at_ns_p99",
+      "kind": "time",
+      "value": 45.79882965087891,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/translation//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.013790566447270902,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/translation//derivative_ns",
+      "kind": "time",
+      "value": 115.55619239807129,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/translation//derivative_ns_p95",
+      "kind": "time",
+      "value": 121.0754280090332,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/translation//derivative_ns_p99",
+      "kind": "time",
+      "value": 134.95890154157365,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/translation//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.16955149291225746,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/translation//bounds_ns",
+      "kind": "time",
+      "value": 49.09124810189549,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/translation//bounds_ns_p95",
+      "kind": "time",
+      "value": 50.36258460464117,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/translation//bounds_ns_p99",
+      "kind": "time",
+      "value": 51.01101230957563,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/translation//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.040749686675912854,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/uniform-scale//point_at_ns",
+      "kind": "time",
+      "value": 45.32298539324505,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/uniform-scale//point_at_ns_p95",
+      "kind": "time",
+      "value": 49.90079147751267,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/uniform-scale//point_at_ns_p99",
+      "kind": "time",
+      "value": 55.77135490648674,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/uniform-scale//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.23327185331700057,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/uniform-scale//derivative_ns",
+      "kind": "time",
+      "value": 116.07887840270996,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/uniform-scale//derivative_ns_p95",
+      "kind": "time",
+      "value": 116.77791213989258,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/uniform-scale//derivative_ns_p99",
+      "kind": "time",
+      "value": 117.05208969116211,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/uniform-scale//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.014381462206190422,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/uniform-scale//bounds_ns",
+      "kind": "time",
+      "value": 49.56737403510627,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/uniform-scale//bounds_ns_p95",
+      "kind": "time",
+      "value": 65.55293840022374,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/uniform-scale//bounds_ns_p99",
+      "kind": "time",
+      "value": 67.27884839623995,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/uniform-scale//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.36828981975453695,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/rotation-scale//point_at_ns",
+      "kind": "time",
+      "value": 45.26790563071646,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/rotation-scale//point_at_ns_p95",
+      "kind": "time",
+      "value": 48.529121800472865,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/rotation-scale//point_at_ns_p99",
+      "kind": "time",
+      "value": 49.663044697529564,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/rotation-scale//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.09868049471052509,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/rotation-scale//derivative_ns",
+      "kind": "time",
+      "value": 115.4959545135498,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/rotation-scale//derivative_ns_p95",
+      "kind": "time",
+      "value": 115.77164077758789,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/rotation-scale//derivative_ns_p99",
+      "kind": "time",
+      "value": 115.82933807373047,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/rotation-scale//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.003907014372482697,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/rotation-scale//bounds_ns",
+      "kind": "time",
+      "value": 49.11051067350205,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/rotation-scale//bounds_ns_p95",
+      "kind": "time",
+      "value": 50.00272833333333,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/rotation-scale//bounds_ns_p99",
+      "kind": "time",
+      "value": 50.019151128361074,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/rotation-scale//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.02043836440674621,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/chain-offset//point_at_ns",
+      "kind": "time",
+      "value": 45.25432233112615,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/chain-offset//point_at_ns_p95",
+      "kind": "time",
+      "value": 45.944993591308595,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/chain-offset//point_at_ns_p99",
+      "kind": "time",
+      "value": 46.04283905029297,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/chain-offset//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.019284769680452885,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/chain-offset//derivative_ns",
+      "kind": "time",
+      "value": 115.62485694885254,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/chain-offset//derivative_ns_p95",
+      "kind": "time",
+      "value": 118.44030380249023,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/chain-offset//derivative_ns_p99",
+      "kind": "time",
+      "value": 118.78696060180664,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/chain-offset//derivative_ns_spread",
+      "kind": "time",
+      "value": 0.029484866767924667,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/chain-offset//bounds_ns",
+      "kind": "time",
+      "value": 49.0753866991206,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/chain-offset//bounds_ns_p95",
+      "kind": "time",
+      "value": 49.70602600466547,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/chain-offset//bounds_ns_p99",
+      "kind": "time",
+      "value": 49.70998475609756,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/nurbs/chain-offset//bounds_ns_spread",
+      "kind": "time",
+      "value": 0.014093138850564443,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/identity//point_at_ns",
+      "kind": "time",
+      "value": 25.1315375,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/identity//point_at_ns_p95",
+      "kind": "time",
+      "value": 25.34862,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/identity//point_at_ns_p99",
+      "kind": "time",
+      "value": 25.38028,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/identity//point_at_ns_spread",
+      "kind": "time",
+      "value": 0.01236792615652734,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/synthetic/linux-aarch64/bspline3/identity//prototype_point_at_ns",
+      "kind": "time",
+      "value": 24.348005,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/huge-coordinate-1e5/linux-aarch64/mixed/chain-offset//point_at_ns",
+      "kind": "time",
+      "value": 11.8194140625,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "eval/huge-coordinate-1e5/linux-aarch64/mixed/identity//point_at_ns",
+      "kind": "time",
+      "value": 11.929818196614583,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/0.1/segments_per_curve",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/0.1/ns_per_segment",
+      "kind": "time",
+      "value": 415.328125,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/0.1/ns_per_tess",
+      "kind": "count",
+      "value": 415.328125,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/0.1/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/0.1/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 4,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/0.25/segments_per_curve",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/0.25/ns_per_segment",
+      "kind": "time",
+      "value": 145.8125,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/0.25/ns_per_tess",
+      "kind": "count",
+      "value": 145.8125,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/0.25/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/0.25/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 4,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/0.5/segments_per_curve",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/0.5/ns_per_segment",
+      "kind": "time",
+      "value": 136,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/0.5/ns_per_tess",
+      "kind": "count",
+      "value": 136,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/0.5/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/0.5/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 4,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/1/segments_per_curve",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/1/ns_per_segment",
+      "kind": "time",
+      "value": 487.640625,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/1/ns_per_tess",
+      "kind": "count",
+      "value": 487.640625,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/1/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/1/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 4,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/0.1/segments_per_curve",
+      "kind": "count",
+      "value": 15,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/0.1/ns_per_segment",
+      "kind": "time",
+      "value": 5.764583333333333,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/0.1/ns_per_tess",
+      "kind": "count",
+      "value": 86.46875,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/0.1/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/0.1/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 10,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/0.25/segments_per_curve",
+      "kind": "count",
+      "value": 15,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/0.25/ns_per_segment",
+      "kind": "time",
+      "value": 5.733333333333333,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/0.25/ns_per_tess",
+      "kind": "count",
+      "value": 86,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/0.25/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/0.25/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 10,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/0.5/segments_per_curve",
+      "kind": "count",
+      "value": 15,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/0.5/ns_per_segment",
+      "kind": "time",
+      "value": 5.564583333333333,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/0.5/ns_per_tess",
+      "kind": "count",
+      "value": 83.46875,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/0.5/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/0.5/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 10,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/1/segments_per_curve",
+      "kind": "count",
+      "value": 15,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/1/ns_per_segment",
+      "kind": "time",
+      "value": 5.684375,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/1/ns_per_tess",
+      "kind": "count",
+      "value": 85.265625,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/1/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/1/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 10,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/0.1/segments_per_curve",
+      "kind": "count",
+      "value": 216,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/0.1/ns_per_segment",
+      "kind": "time",
+      "value": 315.80577256944446,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/0.1/ns_per_tess",
+      "kind": "count",
+      "value": 68214.046875,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/0.1/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/0.1/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 13,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/0.1/achieved_error_px",
+      "kind": "count",
+      "value": 0.07478896031224185,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/0.25/segments_per_curve",
+      "kind": "count",
+      "value": 136,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/0.25/ns_per_segment",
+      "kind": "time",
+      "value": 322.8638556985294,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/0.25/ns_per_tess",
+      "kind": "count",
+      "value": 43909.484375,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/0.25/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/0.25/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 11,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/0.25/achieved_error_px",
+      "kind": "count",
+      "value": 0.18865034217662704,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/0.5/segments_per_curve",
+      "kind": "count",
+      "value": 96,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/0.5/ns_per_segment",
+      "kind": "time",
+      "value": 330.77294921875,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/0.5/ns_per_tess",
+      "kind": "count",
+      "value": 31754.203125,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/0.5/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/0.5/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 11,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/0.5/achieved_error_px",
+      "kind": "count",
+      "value": 0.37859362298348154,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/1/segments_per_curve",
+      "kind": "count",
+      "value": 72,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/1/ns_per_segment",
+      "kind": "time",
+      "value": 338.3478732638889,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/1/ns_per_tess",
+      "kind": "count",
+      "value": 24361.046875,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/1/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/1/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 10,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/circle/identity/1/achieved_error_px",
+      "kind": "count",
+      "value": 0.6730057222813794,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/0.1/segments_per_curve",
+      "kind": "count",
+      "value": 212,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/0.1/ns_per_segment",
+      "kind": "time",
+      "value": 361.70725235849056,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/0.1/ns_per_tess",
+      "kind": "count",
+      "value": 76681.9375,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/0.1/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/0.1/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 13,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/0.1/achieved_error_px",
+      "kind": "count",
+      "value": 0.09334548623887638,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/0.25/segments_per_curve",
+      "kind": "count",
+      "value": 132,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/0.25/ns_per_segment",
+      "kind": "time",
+      "value": 354.3051609848485,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/0.25/ns_per_tess",
+      "kind": "count",
+      "value": 46768.28125,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/0.25/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/0.25/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 12,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/0.25/achieved_error_px",
+      "kind": "count",
+      "value": 0.23208516661424156,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/0.5/segments_per_curve",
+      "kind": "count",
+      "value": 92,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/0.5/ns_per_segment",
+      "kind": "time",
+      "value": 365.5759171195652,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/0.5/ns_per_tess",
+      "kind": "count",
+      "value": 33632.984375,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/0.5/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/0.5/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 10,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/0.5/achieved_error_px",
+      "kind": "count",
+      "value": 0.4650135668840382,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/1/segments_per_curve",
+      "kind": "count",
+      "value": 64,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/1/ns_per_segment",
+      "kind": "time",
+      "value": 348.739501953125,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/1/ns_per_tess",
+      "kind": "count",
+      "value": 22319.328125,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/1/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/1/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 10,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/ellipse/identity/1/achieved_error_px",
+      "kind": "count",
+      "value": 0.8860373689078537,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/0.1/segments_per_curve",
+      "kind": "count",
+      "value": 104,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/0.1/ns_per_segment",
+      "kind": "time",
+      "value": 211.16060697115384,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/0.1/ns_per_tess",
+      "kind": "count",
+      "value": 21960.703125,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/0.1/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/0.1/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 11,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/0.1/achieved_error_px",
+      "kind": "count",
+      "value": 0.07544216031689387,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/0.25/segments_per_curve",
+      "kind": "count",
+      "value": 72,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/0.25/ns_per_segment",
+      "kind": "time",
+      "value": 209.80447048611111,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/0.25/ns_per_tess",
+      "kind": "count",
+      "value": 15105.921875,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/0.25/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/0.25/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 10,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/0.25/achieved_error_px",
+      "kind": "count",
+      "value": 0.15740261287217522,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/0.5/segments_per_curve",
+      "kind": "count",
+      "value": 48,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/0.5/ns_per_segment",
+      "kind": "time",
+      "value": 234.9150390625,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/0.5/ns_per_tess",
+      "kind": "count",
+      "value": 11275.921875,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/0.5/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/0.5/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 10,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/0.5/achieved_error_px",
+      "kind": "count",
+      "value": 0.3541453730077386,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/1/segments_per_curve",
+      "kind": "count",
+      "value": 40,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/1/ns_per_segment",
+      "kind": "time",
+      "value": 256.883203125,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/1/ns_per_tess",
+      "kind": "count",
+      "value": 10275.328125,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/1/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/1/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 9,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/trimmed/identity/1/achieved_error_px",
+      "kind": "count",
+      "value": 0.5099551347357643,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/0.1/segments_per_curve",
+      "kind": "count",
+      "value": 151,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/0.1/ns_per_segment",
+      "kind": "time",
+      "value": 701.8393004966888,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/0.1/ns_per_tess",
+      "kind": "count",
+      "value": 105977.734375,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/0.1/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/0.1/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 12,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/0.1/achieved_error_px",
+      "kind": "count",
+      "value": 0.07805486248738899,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/0.25/segments_per_curve",
+      "kind": "count",
+      "value": 97,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/0.25/ns_per_segment",
+      "kind": "time",
+      "value": 745.0703930412371,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/0.25/ns_per_tess",
+      "kind": "count",
+      "value": 72271.828125,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/0.25/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/0.25/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 10,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/0.25/achieved_error_px",
+      "kind": "count",
+      "value": 0.19294756044368114,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/0.5/segments_per_curve",
+      "kind": "count",
+      "value": 73,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/0.5/ns_per_segment",
+      "kind": "time",
+      "value": 810.0907534246576,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/0.5/ns_per_tess",
+      "kind": "count",
+      "value": 59136.625,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/0.5/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/0.5/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 10,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/0.5/achieved_error_px",
+      "kind": "count",
+      "value": 0.3176489671519172,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/1/segments_per_curve",
+      "kind": "count",
+      "value": 57,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/1/ns_per_segment",
+      "kind": "time",
+      "value": 850.8991228070175,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/1/ns_per_tess",
+      "kind": "count",
+      "value": 48501.25,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/1/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/1/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 9,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/composite/identity/1/achieved_error_px",
+      "kind": "count",
+      "value": 0.5360179447502842,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/0.1/segments_per_curve",
+      "kind": "count",
+      "value": 104,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/0.1/ns_per_segment",
+      "kind": "time",
+      "value": 1337.6721754807693,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/0.1/ns_per_tess",
+      "kind": "count",
+      "value": 139117.90625,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/0.1/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/0.1/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 11,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/0.1/achieved_error_px",
+      "kind": "count",
+      "value": 0.07587326058988299,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/0.25/segments_per_curve",
+      "kind": "count",
+      "value": 68,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/0.25/ns_per_segment",
+      "kind": "time",
+      "value": 1404.0284926470588,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/0.25/ns_per_tess",
+      "kind": "count",
+      "value": 95473.9375,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/0.25/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/0.25/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 10,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/0.25/achieved_error_px",
+      "kind": "count",
+      "value": 0.19536184202242185,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/0.5/segments_per_curve",
+      "kind": "count",
+      "value": 48,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/0.5/ns_per_segment",
+      "kind": "time",
+      "value": 1430.5625,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/0.5/ns_per_tess",
+      "kind": "count",
+      "value": 68667,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/0.5/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/0.5/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 10,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/0.5/achieved_error_px",
+      "kind": "count",
+      "value": 0.3561950397222995,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/1/segments_per_curve",
+      "kind": "count",
+      "value": 36,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/1/ns_per_segment",
+      "kind": "time",
+      "value": 1518.3346354166667,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/1/ns_per_tess",
+      "kind": "count",
+      "value": 54660.046875,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/1/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/1/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 9,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bezier/identity/1/achieved_error_px",
+      "kind": "count",
+      "value": 0.7805671974502736,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/0.1/segments_per_curve",
+      "kind": "count",
+      "value": 255,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/0.1/ns_per_segment",
+      "kind": "time",
+      "value": 354.86648284313725,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/0.1/ns_per_tess",
+      "kind": "count",
+      "value": 90490.953125,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/0.1/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/0.1/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 21,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/0.1/achieved_error_px",
+      "kind": "count",
+      "value": 0.09475971055954482,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/0.25/segments_per_curve",
+      "kind": "count",
+      "value": 160,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/0.25/ns_per_segment",
+      "kind": "time",
+      "value": 352.23330078125,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/0.25/ns_per_tess",
+      "kind": "count",
+      "value": 56357.328125,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/0.25/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/0.25/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 21,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/0.25/achieved_error_px",
+      "kind": "count",
+      "value": 0.23517646991088198,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/0.5/segments_per_curve",
+      "kind": "count",
+      "value": 112,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/0.5/ns_per_segment",
+      "kind": "time",
+      "value": 357.91587611607144,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/0.5/ns_per_tess",
+      "kind": "count",
+      "value": 40086.578125,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/0.5/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/0.5/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 20,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/0.5/achieved_error_px",
+      "kind": "count",
+      "value": 0.4740103939503365,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/1/segments_per_curve",
+      "kind": "count",
+      "value": 81,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/1/ns_per_segment",
+      "kind": "time",
+      "value": 365.76832561728395,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/1/ns_per_tess",
+      "kind": "count",
+      "value": 29627.234375,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/1/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/1/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 20,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline3/identity/1/achieved_error_px",
+      "kind": "count",
+      "value": 0.8971561347314564,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/0.1/segments_per_curve",
+      "kind": "count",
+      "value": 234,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/0.1/ns_per_segment",
+      "kind": "time",
+      "value": 1000.1255341880342,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/0.1/ns_per_tess",
+      "kind": "count",
+      "value": 234029.375,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/0.1/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/0.1/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 22,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/0.1/achieved_error_px",
+      "kind": "count",
+      "value": 0.09159070970078387,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/0.25/segments_per_curve",
+      "kind": "count",
+      "value": 146,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/0.25/ns_per_segment",
+      "kind": "time",
+      "value": 1005.5329623287671,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/0.25/ns_per_tess",
+      "kind": "count",
+      "value": 146807.8125,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/0.25/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/0.25/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 21,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/0.25/achieved_error_px",
+      "kind": "count",
+      "value": 0.23252809922168607,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/0.5/segments_per_curve",
+      "kind": "count",
+      "value": 108,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/0.5/ns_per_segment",
+      "kind": "time",
+      "value": 1047.3969907407406,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/0.5/ns_per_tess",
+      "kind": "count",
+      "value": 113118.875,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/0.5/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/0.5/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 20,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/0.5/achieved_error_px",
+      "kind": "count",
+      "value": 0.47008960300766933,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/1/segments_per_curve",
+      "kind": "count",
+      "value": 74,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/1/ns_per_segment",
+      "kind": "time",
+      "value": 1087.3021537162163,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/1/ns_per_tess",
+      "kind": "count",
+      "value": 80460.359375,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/1/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/1/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 17,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/bspline7/identity/1/achieved_error_px",
+      "kind": "count",
+      "value": 0.9141049922635772,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/0.1/segments_per_curve",
+      "kind": "count",
+      "value": 217,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/0.1/ns_per_segment",
+      "kind": "time",
+      "value": 658.3202044930875,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/0.1/ns_per_tess",
+      "kind": "count",
+      "value": 142855.484375,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/0.1/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/0.1/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 20,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/0.1/achieved_error_px",
+      "kind": "count",
+      "value": 0.0945257789729993,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/0.25/segments_per_curve",
+      "kind": "count",
+      "value": 137,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/0.25/ns_per_segment",
+      "kind": "time",
+      "value": 673.2914005474453,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/0.25/ns_per_tess",
+      "kind": "count",
+      "value": 92240.921875,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/0.25/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/0.25/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 20,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/0.25/achieved_error_px",
+      "kind": "count",
+      "value": 0.23441129576609168,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/0.5/segments_per_curve",
+      "kind": "count",
+      "value": 95,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/0.5/ns_per_segment",
+      "kind": "time",
+      "value": 670.5842105263158,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/0.5/ns_per_tess",
+      "kind": "count",
+      "value": 63705.5,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/0.5/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/0.5/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 19,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/0.5/achieved_error_px",
+      "kind": "count",
+      "value": 0.4687766563692135,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/1/segments_per_curve",
+      "kind": "count",
+      "value": 67,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/1/ns_per_segment",
+      "kind": "time",
+      "value": 697.8292910447761,
+      "unit": "per_s",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/1/ns_per_tess",
+      "kind": "count",
+      "value": 46754.5625,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/1/allocs_per_tess",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/1/facade_allocs_per_tess",
+      "kind": "count",
+      "value": 19,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/nurbs/identity/1/achieved_error_px",
+      "kind": "count",
+      "value": 0.9231810862285983,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/circle/identity//curve_build_ns",
+      "kind": "time",
+      "value": 54.15538921981012,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/circle/identity//curve_build_ns_p95",
+      "kind": "time",
+      "value": 54.717165655920844,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/circle/identity//curve_build_ns_p99",
+      "kind": "time",
+      "value": 54.76478781450861,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/circle/identity//curve_build_ns_spread",
+      "kind": "time",
+      "value": 0.013569783548014872,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/circle/identity//curve_build_allocs",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/ellipse/identity//curve_build_ns",
+      "kind": "time",
+      "value": 54.388064819655526,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/ellipse/identity//curve_build_ns_p95",
+      "kind": "time",
+      "value": 55.15821000899077,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/ellipse/identity//curve_build_ns_p99",
+      "kind": "time",
+      "value": 55.323297705193745,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/ellipse/identity//curve_build_ns_spread",
+      "kind": "time",
+      "value": 0.018622832128329506,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/ellipse/identity//curve_build_allocs",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/trimmed/identity//curve_build_ns",
+      "kind": "time",
+      "value": 97.6239251494367,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/trimmed/identity//curve_build_ns_p95",
+      "kind": "time",
+      "value": 100.84845551084622,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/trimmed/identity//curve_build_ns_p99",
+      "kind": "time",
+      "value": 104.14226502075898,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/trimmed/identity//curve_build_ns_spread",
+      "kind": "time",
+      "value": 0.07038564978286774,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/trimmed/identity//curve_build_allocs",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/bezier/identity//curve_build_ns",
+      "kind": "time",
+      "value": 126.4020586686569,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/bezier/identity//curve_build_ns_p95",
+      "kind": "time",
+      "value": 133.22754685140777,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/bezier/identity//curve_build_ns_p99",
+      "kind": "time",
+      "value": 734.3165429093123,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/bezier/identity//curve_build_ns_spread",
+      "kind": "time",
+      "value": 4.8114823973723695,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/bezier/identity//curve_build_allocs",
+      "kind": "count",
+      "value": 3,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/bspline3/identity//curve_build_ns",
+      "kind": "time",
+      "value": 396.78425849923633,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/bspline3/identity//curve_build_ns_p95",
+      "kind": "time",
+      "value": 400.5727638097018,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/bspline3/identity//curve_build_ns_p99",
+      "kind": "time",
+      "value": 402.4299243440468,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/bspline3/identity//curve_build_ns_spread",
+      "kind": "time",
+      "value": 0.015242105415523446,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/bspline3/identity//curve_build_allocs",
+      "kind": "count",
+      "value": 7,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/bspline7/identity//curve_build_ns",
+      "kind": "time",
+      "value": 544.5320731894053,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/bspline7/identity//curve_build_ns_p95",
+      "kind": "time",
+      "value": 548.0624052321015,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/bspline7/identity//curve_build_ns_p99",
+      "kind": "time",
+      "value": 555.9374756777793,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/bspline7/identity//curve_build_ns_spread",
+      "kind": "time",
+      "value": 0.02268122751365822,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/bspline7/identity//curve_build_allocs",
+      "kind": "count",
+      "value": 7,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/nurbs/identity//curve_build_ns",
+      "kind": "time",
+      "value": 364.37662905517834,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/nurbs/identity//curve_build_ns_p95",
+      "kind": "time",
+      "value": 365.7175823773939,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/nurbs/identity//curve_build_ns_p99",
+      "kind": "time",
+      "value": 370.91040144406116,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/nurbs/identity//curve_build_ns_spread",
+      "kind": "time",
+      "value": 0.019480857232194664,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "build/synthetic/linux-aarch64/nurbs/identity//curve_build_allocs",
+      "kind": "count",
+      "value": 8,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "summary/architectural-1e5/linux-aarch64/mix/identity//weighted_point_at_ns",
+      "kind": "time",
+      "value": 6.696788231664068,
+      "unit": "ns",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "summary/architectural-1e5/linux-aarch64/mix/identity/0.5/weighted_ns_per_tess",
+      "kind": "count",
+      "value": 2330.2436387499997,
+      "unit": "count",
+      "host": "MERCURY"
+    }
+  ],
+  "outOfPlainRange": [
+    {
+      "metric": "accuracy/synthetic/linux-aarch64/line/chain-offset//error",
+      "raw": "0.00000000046551917876058724"
+    },
+    {
+      "metric": "accuracy/synthetic/linux-aarch64/line/chain-offset//tolerance",
+      "raw": "0.00000002"
+    },
+    {
+      "metric": "accuracy/synthetic/linux-aarch64/polyline/chain-offset//error",
+      "raw": "0.00000000046560444388887845"
+    },
+    {
+      "metric": "accuracy/synthetic/linux-aarch64/polyline/chain-offset//tolerance",
+      "raw": "0.0000000629971427923521"
+    },
+    {
+      "metric": "accuracy/synthetic/linux-aarch64/circle/chain-offset//error",
+      "raw": "0.0000000004656612873077393"
+    },
+    {
+      "metric": "accuracy/synthetic/linux-aarch64/circle/chain-offset//tolerance",
+      "raw": "0.00000011313708498984762"
+    },
+    {
+      "metric": "accuracy/synthetic/linux-aarch64/ellipse/chain-offset//error",
+      "raw": "0.00000000046563286559830885"
+    },
+    {
+      "metric": "accuracy/synthetic/linux-aarch64/ellipse/chain-offset//tolerance",
+      "raw": "0.00000010252804494381037"
+    },
+    {
+      "metric": "accuracy/synthetic/linux-aarch64/trimmed/chain-offset//error",
+      "raw": "0.00000000046563286559830885"
+    },
+    {
+      "metric": "accuracy/synthetic/linux-aarch64/trimmed/chain-offset//tolerance",
+      "raw": "0.00000008284300987473185"
+    },
+    {
+      "metric": "accuracy/synthetic/linux-aarch64/composite/chain-offset//error",
+      "raw": "0.0000000028031763577018864"
+    },
+    {
+      "metric": "accuracy/synthetic/linux-aarch64/composite/chain-offset//tolerance",
+      "raw": "0.0000000194164878389476"
+    },
+    {
+      "metric": "accuracy/synthetic/linux-aarch64/bezier/chain-offset//error",
+      "raw": "0.000000002775777829810977"
+    },
+    {
+      "metric": "accuracy/synthetic/linux-aarch64/bezier/chain-offset//tolerance",
+      "raw": "0.000000021931712199461312"
+    },
+    {
+      "metric": "accuracy/synthetic/linux-aarch64/bspline3/chain-offset//error",
+      "raw": "0.0000000023377992874884512"
+    },
+    {
+      "metric": "accuracy/synthetic/linux-aarch64/bspline3/chain-offset//tolerance",
+      "raw": "0.00000004560701700396551"
+    },
+    {
+      "metric": "accuracy/synthetic/linux-aarch64/bspline7/chain-offset//error",
+      "raw": "0.000000003280689497842104"
+    },
+    {
+      "metric": "accuracy/synthetic/linux-aarch64/bspline7/chain-offset//tolerance",
+      "raw": "0.00000007694153624668539"
+    },
+    {
+      "metric": "accuracy/synthetic/linux-aarch64/nurbs/chain-offset//error",
+      "raw": "0.0000000033265905585722066"
+    },
+    {
+      "metric": "accuracy/synthetic/linux-aarch64/nurbs/chain-offset//tolerance",
+      "raw": "0.000000037947331922020554"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/0.1/achieved_error_px",
+      "raw": "0.0000000000025421149729252077"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/0.25/achieved_error_px",
+      "raw": "0.0000000000025421149729252077"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/0.5/achieved_error_px",
+      "raw": "0.0000000000025421149729252077"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/line/identity/1/achieved_error_px",
+      "raw": "0.0000000000025421149729252077"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/0.1/achieved_error_px",
+      "raw": "0.0000000000007218539297653207"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/0.25/achieved_error_px",
+      "raw": "0.0000000000007218539297653207"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/0.5/achieved_error_px",
+      "raw": "0.0000000000007218539297653207"
+    },
+    {
+      "metric": "tess/synthetic/linux-aarch64/polyline/identity/1/achieved_error_px",
+      "raw": "0.0000000000007218539297653207"
+    }
+  ],
+  "combinedAt": "2026-12-18T02:24:23.106Z",
+  "integrity": {
+    "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "document": "sha256:f0739287c73024b7f8778dc91e6620bc37f59fc8ec361ed816f30beaa23fa1c6"
+  }
+}

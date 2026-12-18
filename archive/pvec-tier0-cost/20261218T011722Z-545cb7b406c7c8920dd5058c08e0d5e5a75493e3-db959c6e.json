@@ -1,0 +1,550 @@
+{
+  "schema": "bench-run",
+  "schemaVersion": 1,
+  "family": "bench-run",
+  "suite": "pvec.tier0-cost",
+  "role": "baseline",
+  "startedAt": "2026-12-18T01:17:22.000Z",
+  "finishedAt": "2026-12-18T01:18:51.000Z",
+  "provenance": {
+    "hostName": "MERCURY",
+    "os": "linux",
+    "arch": "aarch64",
+    "cpuModel": "Apple_M1",
+    "ncpu": 6,
+    "kernel": "Linux_6.8.0-117-generic",
+    "containerLimits": {
+      "cpus": 6,
+      "memory": "11.65GiB"
+    },
+    "emulated": false,
+    "commit": "545cb7b406c7c8920dd5058c08e0d5e5a75493e3",
+    "dirty": false,
+    "allowDirty": false,
+    "pvec": {
+      "commit": "545cb7b406c7c8920dd5058c08e0d5e5a75493e3",
+      "dirty": false
+    },
+    "library": null,
+    "node": {
+      "rustc": "rustc_1.99.1_(58cf8f9c3_2026-10-13)",
+      "cargo": "cargo_1.99.1_(5f94df478_2026-08-27)",
+      "buildProfile": "release",
+      "buildFlags": null,
+      "rustflags": null,
+      "debugAssertions": false,
+      "features": [
+        "default"
+      ]
+    },
+    "lockfileHash": "d1ebf6dc5a71359b"
+  },
+  "load": {
+    "before": {
+      "cores": 6,
+      "loadAvg1m": 1.78
+    },
+    "during": [
+      {
+        "at": "2026-12-18T01:17:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.78
+      },
+      {
+        "at": "2026-12-18T01:17:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.66
+      },
+      {
+        "at": "2026-12-18T01:17:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.56
+      },
+      {
+        "at": "2026-12-18T01:17:52.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.47
+      },
+      {
+        "at": "2026-12-18T01:18:02.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.4
+      },
+      {
+        "at": "2026-12-18T01:18:12.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.34
+      },
+      {
+        "at": "2026-12-18T01:18:22.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.28
+      },
+      {
+        "at": "2026-12-18T01:18:32.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.24
+      },
+      {
+        "at": "2026-12-18T01:18:42.000Z",
+        "cores": 6,
+        "loadAvg1m": 1.2
+      }
+    ],
+    "after": {
+      "cores": 6,
+      "loadAvg1m": 1.2
+    },
+    "quiet": true
+  },
+  "harness": {
+    "name": "pvec-bench",
+    "version": "0.0.0",
+    "commit": "545cb7b406c7c8920dd5058c08e0d5e5a75493e3",
+    "driver": "tools/g37-extra.sh",
+    "queueJob": "pvec-g37-release-tier0-cost",
+    "ticket": "1797556639.842993-pvec-g37-release-tier0-cost-24170"
+  },
+  "fixtures": [
+    {
+      "id": "pvec/spline-heavy-1e5",
+      "digest": "fnv1a64:0xbc875d6de9faacda"
+    }
+  ],
+  "corpusLockDigest": "9df09435a433a1d2",
+  "protocol": {
+    "warmups": 5,
+    "runs": 30,
+    "statistic": "median"
+  },
+  "rows": [
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/b_spline_curve/max_error=0.05/curves",
+      "kind": "count",
+      "value": 51021,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/b_spline_curve/max_error=0.05/sample",
+      "kind": "count",
+      "value": 50,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/b_spline_curve/max_error=0.05/exact",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/b_spline_curve/max_error=0.05/preview",
+      "kind": "count",
+      "value": 48,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/b_spline_curve/max_error=0.05/infeasible",
+      "kind": "count",
+      "value": 2,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/b_spline_curve/max_error=0.05/bad_bound",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/b_spline_curve/max_error=0.05/tier0_ns_per_curve",
+      "kind": "count",
+      "value": 23994602.82,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/b_spline_curve/max_error=0.05/tier0_ns_per_curve_p95",
+      "kind": "count",
+      "value": 24424400.68,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/b_spline_curve/max_error=0.05/tier0_ns_per_curve_p99",
+      "kind": "count",
+      "value": 24889902.3,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/b_spline_curve/max_error=0.05/tier0_ns_per_curve_spread",
+      "kind": "count",
+      "value": 0.040750674113471407,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/ellipse/max_error=0.05/curves",
+      "kind": "count",
+      "value": 5077,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/ellipse/max_error=0.05/sample",
+      "kind": "count",
+      "value": 50,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/ellipse/max_error=0.05/exact",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/ellipse/max_error=0.05/preview",
+      "kind": "count",
+      "value": 50,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/ellipse/max_error=0.05/infeasible",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/ellipse/max_error=0.05/bad_bound",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/ellipse/max_error=0.05/tier0_ns_per_curve",
+      "kind": "count",
+      "value": 5399559.74,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/ellipse/max_error=0.05/tier0_ns_per_curve_p95",
+      "kind": "count",
+      "value": 5433486.34,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/ellipse/max_error=0.05/tier0_ns_per_curve_p99",
+      "kind": "count",
+      "value": 5485678.08,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/ellipse/max_error=0.05/tier0_ns_per_curve_spread",
+      "kind": "count",
+      "value": 0.019573218019437965,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/line/max_error=0.05/curves",
+      "kind": "count",
+      "value": 15072,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/line/max_error=0.05/sample",
+      "kind": "count",
+      "value": 50,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/line/max_error=0.05/exact",
+      "kind": "count",
+      "value": 50,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/line/max_error=0.05/preview",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/line/max_error=0.05/infeasible",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/line/max_error=0.05/bad_bound",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/line/max_error=0.05/tier0_ns_per_curve",
+      "kind": "count",
+      "value": 13.34,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/line/max_error=0.05/tier0_ns_per_curve_p95",
+      "kind": "count",
+      "value": 14.18,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/line/max_error=0.05/tier0_ns_per_curve_p99",
+      "kind": "count",
+      "value": 14.18,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/line/max_error=0.05/tier0_ns_per_curve_spread",
+      "kind": "count",
+      "value": 0.0644677661169415,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/polyline/max_error=0.05/curves",
+      "kind": "count",
+      "value": 9868,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/polyline/max_error=0.05/sample",
+      "kind": "count",
+      "value": 50,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/polyline/max_error=0.05/exact",
+      "kind": "count",
+      "value": 50,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/polyline/max_error=0.05/preview",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/polyline/max_error=0.05/infeasible",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/polyline/max_error=0.05/bad_bound",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/polyline/max_error=0.05/tier0_ns_per_curve",
+      "kind": "count",
+      "value": 7.5,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/polyline/max_error=0.05/tier0_ns_per_curve_p95",
+      "kind": "count",
+      "value": 12.5,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/polyline/max_error=0.05/tier0_ns_per_curve_p99",
+      "kind": "count",
+      "value": 140.84,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/polyline/max_error=0.05/tier0_ns_per_curve_spread",
+      "kind": "count",
+      "value": 17.890666666666668,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/rational_b_spline_curve/max_error=0.05/curves",
+      "kind": "count",
+      "value": 8890,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/rational_b_spline_curve/max_error=0.05/sample",
+      "kind": "count",
+      "value": 50,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/rational_b_spline_curve/max_error=0.05/exact",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/rational_b_spline_curve/max_error=0.05/preview",
+      "kind": "count",
+      "value": 49,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/rational_b_spline_curve/max_error=0.05/infeasible",
+      "kind": "count",
+      "value": 1,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/rational_b_spline_curve/max_error=0.05/bad_bound",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/rational_b_spline_curve/max_error=0.05/tier0_ns_per_curve",
+      "kind": "count",
+      "value": 19808949.490000002,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/rational_b_spline_curve/max_error=0.05/tier0_ns_per_curve_p95",
+      "kind": "count",
+      "value": 20357220.42,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/rational_b_spline_curve/max_error=0.05/tier0_ns_per_curve_p99",
+      "kind": "count",
+      "value": 20521383.36,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/rational_b_spline_curve/max_error=0.05/tier0_ns_per_curve_spread",
+      "kind": "count",
+      "value": 0.039377040180438194,
+      "unit": "ratio",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/trimmed_curve/max_error=0.05/curves",
+      "kind": "count",
+      "value": 10072,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/trimmed_curve/max_error=0.05/sample",
+      "kind": "count",
+      "value": 50,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/trimmed_curve/max_error=0.05/exact",
+      "kind": "count",
+      "value": 50,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/trimmed_curve/max_error=0.05/preview",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/trimmed_curve/max_error=0.05/infeasible",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/trimmed_curve/max_error=0.05/bad_bound",
+      "kind": "count",
+      "value": 0,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/trimmed_curve/max_error=0.05/tier0_ns_per_curve",
+      "kind": "count",
+      "value": 58.75,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/trimmed_curve/max_error=0.05/tier0_ns_per_curve_p95",
+      "kind": "count",
+      "value": 64.18,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/trimmed_curve/max_error=0.05/tier0_ns_per_curve_p99",
+      "kind": "count",
+      "value": 66.68,
+      "unit": "count",
+      "host": "MERCURY"
+    },
+    {
+      "metric": "tier0_cost/spline-heavy-1e5/linux-aarch64/trimmed_curve/max_error=0.05/tier0_ns_per_curve_spread",
+      "kind": "count",
+      "value": 0.14229787234042565,
+      "unit": "ratio",
+      "host": "MERCURY"
+    }
+  ],
+  "outOfPlainRange": [],
+  "combinedAt": "2026-12-18T02:24:23.365Z",
+  "integrity": {
+    "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "document": "sha256:dd1ad5dde24c75c9ce619203d245fd8e0eec9f4521466b8d61f4965f6cfb514c"
+  }
+}
