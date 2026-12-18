@@ -16,8 +16,7 @@ fn read(path: &str) -> Option<Value> {
 }
 
 fn suite_ids() -> Vec<String> {
-    read("bench/suites.json")
-        .expect("bench/suites.json is missing")["suites"]
+    read("bench/suites.json").expect("bench/suites.json is missing")["suites"]
         .as_array()
         .expect("suites is an array")
         .iter()
@@ -26,7 +25,9 @@ fn suite_ids() -> Vec<String> {
 }
 
 fn runs_at_the_final_commits(id: &str) -> usize {
-    let dir = id.strip_prefix("bench.").map_or_else(|| id.replace('.', "-"), str::to_string);
+    let dir = id
+        .strip_prefix("bench.")
+        .map_or_else(|| id.replace('.', "-"), str::to_string);
     let Some(Value::Array(rows)) = read(&format!("archive/{dir}/index.json")) else {
         return 0;
     };
