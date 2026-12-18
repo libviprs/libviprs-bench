@@ -161,7 +161,7 @@ fn the_real_archive_storage_puts_the_pvec_row_next_to_the_previous_pmtiles_row_a
     };
     let pvec = row("pvec");
     assert_eq!(pvec.version, "0.7.0");
-    assert_eq!(pvec.commit, "1fe51533390ab1774ea88f61e1bbdfc9e5b184af");
+    assert_eq!(pvec.commit, "bddb557cc7d2b010546aa46e9928eab9c686e2e7");
     assert_eq!(pvec.arch, "aarch64");
     let pmtiles = row("pmtiles");
     assert_eq!(pmtiles.version, "0.6.1");
