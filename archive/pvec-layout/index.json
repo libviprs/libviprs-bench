@@ -146,5 +146,17 @@
     "suite": "pvec.layout",
     "role": "baseline",
     "hostName": "MERCURY"
+  },
+  {
+    "runId": "20261218T002908Z-545cb7b406c7c8920dd5058c08e0d5e5a75493e3-db959c6e",
+    "documentDigest": "sha256:7524f6a026636739fae73519a34647232e929f3fd4b378e964235c9ac1430977",
+    "startedAt": "2026-12-18T00:29:08.000Z",
+    "libraryCommit": null,
+    "emulated": false,
+    "fsType": null,
+    "file": "20261218T002908Z-545cb7b406c7c8920dd5058c08e0d5e5a75493e3-db959c6e.json",
+    "suite": "pvec.layout",
+    "role": "baseline",
+    "hostName": "MERCURY"
   }
 ]
