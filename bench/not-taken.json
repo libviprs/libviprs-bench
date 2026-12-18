@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "suites": [
+    {
+      "id": "pvec.prefetch",
+      "reason": "pvec seals run documents for five suites at the release commit (layout, geometry, progressive, step and tier0-cost) and libviprs-bench #213 archived them. The prefetch sweep has no sealed document at 6aa8134. Taking one means building and driving pvec-bench on MERCURY through the pvec tools, which this sweep did not do, so it is left for the pvec side."
+    },
+    {
+      "id": "pvec.raster",
+      "reason": "pvec seals run documents for five suites at the release commit (layout, geometry, progressive, step and tier0-cost) and libviprs-bench #213 archived them. The raster bench has no sealed document at 6aa8134, and the only archived raster document is the legacy import of 2026-12-14. Taking one means building and driving pvec-bench on MERCURY through the pvec tools, which this sweep did not do, so it is left for the pvec side."
+    },
+    {
+      "id": "pvec.identity",
+      "reason": "pvec seals run documents for five suites at the release commit (layout, geometry, progressive, step and tier0-cost) and libviprs-bench #213 archived them. The identity rows are a text file from tools/g37-extra.sh that G3.7 hashed and did not seal. Taking one means building and driving pvec-bench on MERCURY through the pvec tools, which this sweep did not do, so it is left for the pvec side."
+    },
+    {
+      "id": "pvec.leaf",
+      "reason": "pvec seals run documents for five suites at the release commit (layout, geometry, progressive, step and tier0-cost) and libviprs-bench #213 archived them. The leaf sweep and the rejudge have no sealed document at 6aa8134. Taking one means building and driving pvec-bench on MERCURY through the pvec tools, which this sweep did not do, so it is left for the pvec side."
+    },
+    {
+      "id": "pvec.profiles",
+      "reason": "pvec seals run documents for five suites at the release commit (layout, geometry, progressive, step and tier0-cost) and libviprs-bench #213 archived them. The baseline profile cells have no sealed document at 6aa8134. Taking one means building and driving pvec-bench on MERCURY through the pvec tools, which this sweep did not do, so it is left for the pvec side."
+    },
+    {
+      "id": "libviprs.instanced-viewport",
+      "reason": "The instanced viewport model is counts and arithmetic priced from the pvec geometry rows. It runs no timer and libviprs has no run document writer for it, so there is no measurement to archive."
+    },
+    {
+      "id": "bench.format",
+      "reason": "The format binary prints its rows as JSON lines and the family has no run document writer, so there is no admissible document to archive. I ran it once on MERCURY (job libviprs-g38-bench-format, clean) and kept the raw lines in bench/raw/format-20261218T050437Z.jsonl."
+    }
+  ]
+}

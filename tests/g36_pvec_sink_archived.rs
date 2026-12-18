@@ -22,6 +22,9 @@ fn the_document() -> (Value, Value) {
             let Some(file) = row["file"].as_str() else {
                 continue;
             };
+            if row["libraryCommit"] != ARCHIVED_RUN_LIBRARY_COMMIT {
+                continue;
+            }
             let Ok(text) = std::fs::read_to_string(dir.join(file)) else {
                 continue;
             };
