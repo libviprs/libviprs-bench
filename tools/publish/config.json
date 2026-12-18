@@ -97,15 +97,6 @@
       "skipped": ["skipped"],
       "refusing": []
     },
-    "_outcomes": [
-      "Three buckets, not causl's two. Upstream refuses the whole import if any cell is",
-      "`failed`, because there a failed cell means a runner crashed. Seven cells in the",
-      "real capture are `failed` for a fact about the backend (a directory tree has no",
-      "root directory to decode) and four are `refused` because allocated_bytes moved",
-      "between reps of one generation. Both import as skips carrying their reason, and",
-      "`refusing` is empty because the run-level form of causl's check is the one that",
-      "survives: at least one cell must be measured."
-    ],
 
     "publishableProfiles": ["full", "xl"],
     "_publishableProfiles": [
