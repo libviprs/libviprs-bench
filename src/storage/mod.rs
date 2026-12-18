@@ -866,9 +866,6 @@ fn wait4_maxrss(pid: i32) -> Option<u64> {
     }
 }
 
-const ALLOCATION_SLACK_BLOCKS: u64 = 4;
-const ALLOCATION_BLOCK_BYTES: u64 = 4096;
-
 pub fn agreed(reps: &[RepFacts]) -> (Invariants, Vec<String>) {
     let mut out = Invariants::default();
     let mut disagreements = Vec::new();
@@ -894,7 +891,7 @@ pub fn agreed(reps: &[RepFacts]) -> (Invariants, Vec<String>) {
     let allocations: Vec<u64> = reps.iter().filter_map(|r| r.invariants.allocated_bytes).collect();
     let smallest = allocations.iter().copied().min();
     let largest = allocations.iter().copied().max();
-    let slack = ALLOCATION_SLACK_BLOCKS * ALLOCATION_BLOCK_BYTES;
+    let slack = 4 * 4096;
     match (single_file, smallest, largest) {
         (true, Some(low), Some(high))
             if allocations.len() == reps.len() && high - low <= slack =>
