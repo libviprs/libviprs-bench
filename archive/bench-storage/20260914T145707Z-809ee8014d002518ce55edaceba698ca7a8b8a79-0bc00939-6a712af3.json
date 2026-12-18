@@ -1,0 +1,4367 @@
+{
+  "schema": "bench-run",
+  "schemaVersion": 1,
+  "family": "bench-run",
+  "suite": "bench.storage",
+  "role": "candidate",
+  "startedAt": "2026-09-14T14:57:07.877Z",
+  "finishedAt": "2026-09-14T14:58:40.961Z",
+  "legacy": false,
+  "disturbed": false,
+  "source": {
+    "repo": "libviprs/libviprs-bench",
+    "family": "libviprs-storage",
+    "runner": "libviprs-storage",
+    "runId": "20260914T145707Z-809ee8014d002518ce55edaceba698ca7a8b8a79-0bc00939",
+    "documentDigest": "sha256:6a712af369d3229bb359a13bc3b6ece1bd3bff02257f540f85c0e0f1b0cf49d3",
+    "profile": "full"
+  },
+  "provenance": {
+    "hostName": "host-0bc00939",
+    "os": "linux",
+    "arch": "aarch64",
+    "cpuModel": "aarch64 CPU implementer=0x61 CPU architecture=8 CPU part=0x000 CPU variant=0x0",
+    "ncpu": 8,
+    "kernel": null,
+    "containerLimits": {
+      "cpu": null,
+      "memoryBytes": null
+    },
+    "emulated": false,
+    "emulationEvidence": [
+      {
+        "source": "proc-self-maps",
+        "verdict": "native",
+        "detail": "read 23 mappings, none of them a translator"
+      },
+      {
+        "source": "binfmt-misc",
+        "verdict": "inconclusive",
+        "detail": "the directory exists and lists no handlers, which inside a Docker Desktop container is what it says whether or not translation is happening"
+      },
+      {
+        "source": "daemon-arch",
+        "verdict": "inconclusive",
+        "detail": "BENCH_DAEMON_ARCH was not set, so the runner supplied no daemon architecture to compare against"
+      },
+      {
+        "source": "uname",
+        "verdict": "inconclusive",
+        "detail": "the kernel reports machine aarch64, matching this binary, which a personality-mangling translator would also produce"
+      }
+    ],
+    "commit": "809ee8014d002518ce55edaceba698ca7a8b8a79",
+    "dirty": false,
+    "allowDirty": false,
+    "library": {
+      "name": "libviprs",
+      "version": "0.5.0",
+      "commit": "809ee8014d002518ce55edaceba698ca7a8b8a79",
+      "dirty": false,
+      "gitNote": "clean read",
+      "mainCommit": "809ee8014d002518ce55edaceba698ca7a8b8a79",
+      "mainRelation": "at-main",
+      "commitsBehindMain": 0
+    },
+    "node": {
+      "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+      "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+      "buildProfile": "release",
+      "buildFlags": "",
+      "rustflags": "",
+      "debugAssertions": false
+    },
+    "filesystem": {
+      "scratchDir": "/scratch/libviprs-storage-provenance",
+      "fsType": "unknown",
+      "mountSource": "/dev/vda1",
+      "bindMount": true,
+      "declaredTmpfs": false
+    },
+    "lockfileHash": "sha256:b3469bda363a76a9ed1637477d3bb365d00df608e57f2096d5dd72bfc5e9c1a3"
+  },
+  "load": null,
+  "harness": {
+    "name": "libviprs-storage",
+    "version": "0.5.0",
+    "commit": "192e14e4e20bc911676ed325c2b048e09e6a7594",
+    "driver": "unrecorded",
+    "queueJob": null,
+    "ticket": null
+  },
+  "fixtures": [
+    {
+      "id": "bench.storage/2048x2048@256+gradient",
+      "digest": "99a07b58adaca1f2"
+    },
+    {
+      "id": "bench.storage/8192x8192@256+gradient",
+      "digest": "19ac8aba6c3b1fe3"
+    },
+    {
+      "id": "bench.storage/4096x6256@46+gradient",
+      "digest": "415fa439a87a4679"
+    },
+    {
+      "id": "bench.storage/8192x8192@64+gradient",
+      "digest": "cd719d1253147ebe"
+    },
+    {
+      "id": "bench.storage/8192x8192@64+noise",
+      "digest": "2a839d81402302aa"
+    },
+    {
+      "id": "bench.storage/4096x6256@46+noise",
+      "digest": "f5735e6987d633b8"
+    }
+  ],
+  "corpusLockDigest": null,
+  "protocol": {
+    "warmups": {
+      "policy": "one-discarded-pass",
+      "passes": 1
+    },
+    "runs": {
+      "generate": 7,
+      "read": 20
+    },
+    "statistic": "median"
+  },
+  "rows": [
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 65.411,
+      "unit": "ms",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "tiles_per_s",
+      "kind": "time",
+      "value": 1421.7792114476158,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 46.422917,
+      "unit": "ms",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "generate",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "tiles_per_s",
+      "kind": "time",
+      "value": 2003.3209029066397,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "generate",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 3.834,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_plan_order",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "max",
+      "kind": "time",
+      "value": 5.083500000000001,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_plan_order",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 264690.1450488516,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_plan_order",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 4.1045,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_plan_order",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "max",
+      "kind": "time",
+      "value": 5.2085,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_plan_order",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 254098.3606557377,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_plan_order",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 4.082999999999999,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_tileid_order",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "max",
+      "kind": "time",
+      "value": 5.125,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_tileid_order",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 256773.1748765615,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_tileid_order",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 3.792,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_tileid_order",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "max",
+      "kind": "time",
+      "value": 5.0415,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_tileid_order",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 268398.8456537066,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_tileid_order",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 3.75,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_random",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "max",
+      "kind": "time",
+      "value": 4.75,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_random",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 271632.78114830947,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_random",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 4.042,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_random",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "max",
+      "kind": "time",
+      "value": 5.729,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_random",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 253363.14106816144,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_random",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 22.0415,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "open",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.9795,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "open",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 5.7085,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "first_lookup",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 22.8335,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "first_lookup",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.042,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "decode_root",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "ns_per_entry",
+      "kind": "time",
+      "value": 11.204301075268818,
+      "unit": "ratio",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "decode_root",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": null,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "decode_root",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 267214.4805308159,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@1",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 3.7910000000000004,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@1",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 247039.83467951376,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@1",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 4.167,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@1",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 383310.4703007544,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@2",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 4.271,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@2",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 386828.82768016343,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@2",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 4.2295,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@2",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 362662.3298645944,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@4",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 4.333,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@4",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 379011.4758631388,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@4",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 4.333,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@4",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 391931.6622643984,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@8",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 4.458,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@8",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 392374.0080777988,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@8",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 4.4795,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@8",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "requests_declared",
+      "kind": "count",
+      "value": 94,
+      "unit": "count",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "requests",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "request_bytes_declared",
+      "kind": "bytes",
+      "value": 8234588,
+      "unit": "bytes",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "requests",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "requests",
+      "kind": "count",
+      "value": 96,
+      "unit": "count",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "requests",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "request_bytes",
+      "kind": "bytes",
+      "value": 8148921,
+      "unit": "bytes",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "requests",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": null,
+      "unit": "ms",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "tiles_per_s",
+      "kind": "time",
+      "value": null,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 736.940167,
+      "unit": "ms",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "generate",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "tiles_per_s",
+      "kind": "time",
+      "value": 1863.1091932325085,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "generate",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 4.625,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_plan_order",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 6.442049999999998,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_plan_order",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 212603.7967028087,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_plan_order",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 5.73975,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_plan_order",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 9.069249999999997,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_plan_order",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 170866.4625942876,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_plan_order",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 4.917,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_tileid_order",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 7.43519,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_tileid_order",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 198657.52806319855,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_tileid_order",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 4.73975,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_tileid_order",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 6.965999999999993,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_tileid_order",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 205796.99027573696,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_tileid_order",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 4.51025,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_random",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 6.419434999999993,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_random",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 217955.5215147491,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_random",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 5.353999999999999,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_random",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 7.835684999999997,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_random",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 183233.40968325076,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_random",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 45.896,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "open",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.0625,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "open",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 5.125,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "first_lookup",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 44.6875,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "first_lookup",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 12.729,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "decode_root",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "ns_per_entry",
+      "kind": "time",
+      "value": 9.270939548434086,
+      "unit": "ratio",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "decode_root",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": null,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "decode_root",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 227132.84634500422,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@1",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 4.333500000000001,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@1",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 176844.7715971133,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@1",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 5.542,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@1",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 214168.94641074634,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@2",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 7.5205,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@2",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 331569.8773653838,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@2",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 5.396,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@2",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 463371.85137137864,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@4",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 6,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@4",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 451847.78150543466,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@4",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 6.583,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@4",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 613770.9956868561,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@8",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 7.1875,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@8",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 630726.662962311,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@8",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 6.3955,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@8",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "requests_declared",
+      "kind": "count",
+      "value": 513,
+      "unit": "count",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "requests",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "request_bytes_declared",
+      "kind": "bytes",
+      "value": 48631887,
+      "unit": "bytes",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "requests",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "requests",
+      "kind": "count",
+      "value": 515,
+      "unit": "count",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "requests",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "request_bytes",
+      "kind": "bytes",
+      "value": 51426076,
+      "unit": "bytes",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "requests",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 483.58662499999997,
+      "unit": "ms",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "tiles_per_s",
+      "kind": "time",
+      "value": 33849.15784219632,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 445.79325,
+      "unit": "ms",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "generate",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "tiles_per_s",
+      "kind": "time",
+      "value": 36718.81528040185,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "generate",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.375,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_plan_order",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 1.542,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_plan_order",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 707346.7004461698,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_plan_order",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.375,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_plan_order",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 0.5,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_plan_order",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 2392498.865086714,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_plan_order",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.375,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_tileid_order",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 0.458,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_tileid_order",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 2488985.0195765244,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_tileid_order",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.375,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_tileid_order",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 1.5205,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_tileid_order",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 700151.439857767,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_tileid_order",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.375,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_random",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 1.7454349999999994,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_random",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 700989.6007415771,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_random",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.41600000000000004,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_random",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 0.459,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_random",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 2412029.0505892555,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_random",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 289.58299999999997,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "open",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.2295,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "open",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 5.688,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "first_lookup",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 298.75,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "first_lookup",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 510.312,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "decode_root",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "ns_per_entry",
+      "kind": "time",
+      "value": 31.17551469240638,
+      "unit": "ratio",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "decode_root",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": null,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "decode_root",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 696302.9999087383,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@1",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.3955000000000002,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@1",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 585962.4817190595,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@1",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.5,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@1",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1584261.3980640767,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@2",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.583,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@2",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 764158.1469824247,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@2",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.75,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@2",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 866304.0223770919,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@4",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 2.1045,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@4",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1983065.82112038,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@4",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.6455,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@4",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1569908.6956814625,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@8",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.75,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@8",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 815717.8522547638,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@8",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 3.0829999999999997,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@8",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "requests_declared",
+      "kind": "count",
+      "value": 513,
+      "unit": "count",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "requests",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "request_bytes_declared",
+      "kind": "bytes",
+      "value": 1639548,
+      "unit": "bytes",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "requests",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "requests",
+      "kind": "count",
+      "value": 515,
+      "unit": "count",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "requests",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "request_bytes",
+      "kind": "bytes",
+      "value": 1833479,
+      "unit": "bytes",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "requests",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": null,
+      "unit": "ms",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "tiles_per_s",
+      "kind": "time",
+      "value": null,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 959.887084,
+      "unit": "ms",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "generate",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "tiles_per_s",
+      "kind": "time",
+      "value": 22764.135869964473,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "generate",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.6045,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_plan_order",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 1.8936899999999999,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_plan_order",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 600355.1677683091,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_plan_order",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.5419999999999999,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_plan_order",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 0.7034899999999995,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_plan_order",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1770999.9117734185,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_plan_order",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.5419999999999999,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_tileid_order",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 0.7454349999999994,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_tileid_order",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1749557.9700085016,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_tileid_order",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.583,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_tileid_order",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 1.792,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_tileid_order",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 612698.0635252388,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_tileid_order",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.542,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_random",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 1.667,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_random",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 634287.727842022,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_random",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.583,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_random",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 0.771,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_random",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1633310.460970728,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_random",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 21.1665,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "open",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.2915,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "open",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 5.7085,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "first_lookup",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 101.3545,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "first_lookup",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.125,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "decode_root",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "ns_per_entry",
+      "kind": "time",
+      "value": 20.833333333333332,
+      "unit": "ratio",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "decode_root",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": null,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "decode_root",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 563853.364761991,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@1",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.708,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@1",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1626992.6608943245,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@1",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.5835,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@1",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1829250.957281515,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@2",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.8334999999999999,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@2",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 890977.1971442681,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@2",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.9165,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@2",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1003719.5043158836,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@4",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 2.4375,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@4",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1283976.543658054,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@4",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.9590000000000001,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@4",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1274364.5786116475,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@8",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.292,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@8",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1163376.7042350788,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@8",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 3.458,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@8",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "requests_declared",
+      "kind": "count",
+      "value": 513,
+      "unit": "count",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "requests",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "request_bytes_declared",
+      "kind": "bytes",
+      "value": 3139560,
+      "unit": "bytes",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "requests",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "requests",
+      "kind": "count",
+      "value": 516,
+      "unit": "count",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "requests",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "request_bytes",
+      "kind": "bytes",
+      "value": 3651506,
+      "unit": "bytes",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "requests",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1295.029334,
+      "unit": "ms",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "tiles_per_s",
+      "kind": "time",
+      "value": 16872.97687111696,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1110.8239179999998,
+      "unit": "ms",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "generate",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "tiles_per_s",
+      "kind": "time",
+      "value": 19670.984434096423,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "generate",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.75,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_plan_order",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 2.1016899999999996,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_plan_order",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 557785.6600994663,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_plan_order",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.71925,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_plan_order",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 0.917,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_plan_order",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1331671.3589129741,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_plan_order",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.709,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_tileid_order",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 0.917,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_tileid_order",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1336064.4726295206,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_tileid_order",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.584,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_tileid_order",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 1.95889,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_tileid_order",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 611512.0898572832,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_tileid_order",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.625,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_random",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 1.9328799999999995,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_random",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 607069.2376504918,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_random",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.75,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_random",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 0.917,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_random",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1320836.3535260367,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_random",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 20.6455,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "open",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.354,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "open",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 6.458,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "first_lookup",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 89.438,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "first_lookup",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.125,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "decode_root",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "ns_per_entry",
+      "kind": "time",
+      "value": 20.833333333333332,
+      "unit": "ratio",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "decode_root",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": null,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "decode_root",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 586824.1703986274,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@1",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.6455,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@1",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1340169.1134826625,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@1",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.709,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@1",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1587085.554114893,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@2",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.0410000000000001,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@2",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 877839.7317049701,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@2",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 2,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@2",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1038857.0983743203,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@4",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 2.354,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@4",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1519682.584917503,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@4",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.1665,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@4",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1358466.1330528022,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@8",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.542,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@8",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1155060.3968950624,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@8",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 3.021,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@8",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "requests_declared",
+      "kind": "count",
+      "value": 513,
+      "unit": "count",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "requests",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "request_bytes_declared",
+      "kind": "bytes",
+      "value": 6348888,
+      "unit": "bytes",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "requests",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "requests",
+      "kind": "count",
+      "value": 516,
+      "unit": "count",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "requests",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "request_bytes",
+      "kind": "bytes",
+      "value": 5413706,
+      "unit": "bytes",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "requests",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 635.7905000000001,
+      "unit": "ms",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "tiles_per_s",
+      "kind": "time",
+      "value": 25745.902148585108,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 494.506917,
+      "unit": "ms",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "generate",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "tiles_per_s",
+      "kind": "time",
+      "value": 33101.66033531944,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "generate",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.417,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_plan_order",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 1.6847449999999997,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_plan_order",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 683146.8229601434,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_plan_order",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.458,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_plan_order",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 0.5419999999999999,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_plan_order",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 2092307.1003694232,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_plan_order",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.458,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_tileid_order",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 0.5419999999999999,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_tileid_order",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 2168341.751740639,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_tileid_order",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.4160000000000001,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_tileid_order",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 1.5392449999999998,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_tileid_order",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 696994.4998396637,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_tileid_order",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.417,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_random",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 1.657314999999999,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_random",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 688653.9446681412,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_random",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.459,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_random",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p99",
+      "kind": "time",
+      "value": 0.5602449999999997,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_random",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 2091041.1447528221,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_random",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 261.3125,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "open",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.042,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "open",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 5.375,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "first_lookup",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 261.25,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "first_lookup",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 125.0205,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "decode_root",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "ns_per_entry",
+      "kind": "time",
+      "value": 7.637638218583909,
+      "unit": "ratio",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "decode_root",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": null,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "decode_root",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 684072.835281197,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@1",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.417,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@1",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 2090334.1753772735,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@1",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.459,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@1",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 2233185.513784047,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@2",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.667,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@2",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 975392.3554278573,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@2",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.7910000000000001,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@2",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1529789.5685666008,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@4",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 1.9580000000000002,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@4",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 2968863.745079667,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@4",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.667,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@4",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 2507152.55942484,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@8",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 0.7080000000000001,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "read_concurrent@8",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "lookups_per_s",
+      "kind": "time",
+      "value": 1409617.247828567,
+      "unit": "1/s",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@8",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "p50",
+      "kind": "time",
+      "value": 2.3329999999999997,
+      "unit": "us",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "read_concurrent@8",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "requests_declared",
+      "kind": "count",
+      "value": 513,
+      "unit": "count",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "requests",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "request_bytes_declared",
+      "kind": "bytes",
+      "value": 3264732,
+      "unit": "bytes",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "directory",
+        "scenario": "requests",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "requests",
+      "kind": "count",
+      "value": 515,
+      "unit": "count",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "requests",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    },
+    {
+      "metric": "request_bytes",
+      "kind": "bytes",
+      "value": 2736331,
+      "unit": "bytes",
+      "host": "host-0bc00939",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "requests",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      }
+    }
+  ],
+  "notTaken": [
+    {
+      "metric": "p50",
+      "cell": {
+        "arm": "directory",
+        "scenario": "decode_root",
+        "cell": "2048x2048@256+gradient",
+        "source": "gradient",
+        "scale": 93
+      },
+      "note": "failed: a directory tree has no root directory to decode; its index work happens in the kernel one path resolution at a time"
+    },
+    {
+      "metric": "wall",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      },
+      "note": "refused: allocated_bytes differs between reps"
+    },
+    {
+      "metric": "tiles_per_s",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      },
+      "note": "refused: allocated_bytes differs between reps"
+    },
+    {
+      "metric": "p50",
+      "cell": {
+        "arm": "directory",
+        "scenario": "decode_root",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      },
+      "note": "failed: a directory tree has no root directory to decode; its index work happens in the kernel one path resolution at a time"
+    },
+    {
+      "metric": "p50",
+      "cell": {
+        "arm": "directory",
+        "scenario": "decode_root",
+        "cell": "4096x6256@46+gradient",
+        "source": "gradient",
+        "scale": 16369
+      },
+      "note": "failed: a directory tree has no root directory to decode; its index work happens in the kernel one path resolution at a time"
+    },
+    {
+      "metric": "wall",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      },
+      "note": "refused: allocated_bytes differs between reps"
+    },
+    {
+      "metric": "tiles_per_s",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      },
+      "note": "refused: allocated_bytes differs between reps"
+    },
+    {
+      "metric": "p50",
+      "cell": {
+        "arm": "directory",
+        "scenario": "decode_root",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      },
+      "note": "failed: a directory tree has no root directory to decode; its index work happens in the kernel one path resolution at a time"
+    },
+    {
+      "metric": "p50",
+      "cell": {
+        "arm": "directory",
+        "scenario": "decode_root",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      },
+      "note": "failed: a directory tree has no root directory to decode; its index work happens in the kernel one path resolution at a time"
+    },
+    {
+      "metric": "p50",
+      "cell": {
+        "arm": "directory",
+        "scenario": "decode_root",
+        "cell": "4096x6256@46+noise",
+        "source": "noise",
+        "scale": 16369
+      },
+      "note": "failed: a directory tree has no root directory to decode; its index work happens in the kernel one path resolution at a time"
+    }
+  ],
+  "combinedAt": "2026-09-14T14:58:47.139Z",
+  "integrity": {
+    "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "document": "sha256:b7d086dfd1e171aabc14a8b68170e50b835c7332cd4d6cda032baae0fb16c713"
+  }
+}

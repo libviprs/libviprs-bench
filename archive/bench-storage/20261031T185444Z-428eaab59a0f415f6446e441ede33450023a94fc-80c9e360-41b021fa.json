@@ -1,0 +1,401 @@
+{
+  "schema": "bench-run",
+  "schemaVersion": 1,
+  "family": "bench-run",
+  "suite": "bench.storage",
+  "role": "candidate",
+  "startedAt": "2026-10-31T18:54:44.848Z",
+  "finishedAt": "2026-10-31T18:57:07.992Z",
+  "legacy": false,
+  "disturbed": false,
+  "source": {
+    "repo": "libviprs/libviprs-bench",
+    "family": "libviprs-storage",
+    "runner": "libviprs-storage",
+    "runId": "20261031T185444Z-428eaab59a0f415f6446e441ede33450023a94fc-80c9e360",
+    "documentDigest": "sha256:41b021fa129b36f6c17542d7af679cad3aed5d1c2e3dd11389fe2447433cc2cd",
+    "profile": "full"
+  },
+  "provenance": {
+    "hostName": "host-80c9e360",
+    "os": "linux",
+    "arch": "x86_64",
+    "cpuModel": "Intel(R) Core(TM) i7-14700F",
+    "ncpu": 28,
+    "kernel": null,
+    "containerLimits": {
+      "cpu": null,
+      "memoryBytes": null
+    },
+    "emulated": false,
+    "emulationEvidence": [
+      {
+        "source": "proc-self-maps",
+        "verdict": "native",
+        "detail": "read 34 mappings, none of them a translator"
+      },
+      {
+        "source": "binfmt-misc",
+        "verdict": "inconclusive",
+        "detail": "the directory exists and lists no handlers, which inside a Docker Desktop container is what it says whether or not translation is happening"
+      },
+      {
+        "source": "daemon-arch",
+        "verdict": "inconclusive",
+        "detail": "BENCH_DAEMON_ARCH was not set, so the runner supplied no daemon architecture to compare against"
+      },
+      {
+        "source": "uname",
+        "verdict": "inconclusive",
+        "detail": "the kernel reports machine x86_64, matching this binary, which a personality-mangling translator would also produce"
+      }
+    ],
+    "commit": "428eaab59a0f415f6446e441ede33450023a94fc",
+    "dirty": false,
+    "allowDirty": false,
+    "library": {
+      "name": "libviprs",
+      "version": "0.6.1",
+      "commit": "428eaab59a0f415f6446e441ede33450023a94fc",
+      "dirty": false,
+      "gitNote": "clean read",
+      "mainCommit": "428eaab59a0f415f6446e441ede33450023a94fc",
+      "mainRelation": "at-main",
+      "commitsBehindMain": 0
+    },
+    "node": {
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+      "buildProfile": "release",
+      "buildFlags": "",
+      "rustflags": "",
+      "debugAssertions": false
+    },
+    "filesystem": {
+      "scratchDir": "/scratch/libviprs-storage",
+      "fsType": "ext4",
+      "mountSource": "/dev/sdd",
+      "bindMount": true,
+      "declaredTmpfs": false
+    },
+    "lockfileHash": "sha256:feaf379ecd407c1bf2ec981d3e2a5281584df2c616d1d2a50c899cf1aa8c6ca9"
+  },
+  "load": {
+    "before": {
+      "cores": 28,
+      "loadAvg1m": 2.99,
+      "contentionPerCore": 0.10678571428571429,
+      "quiet": true
+    },
+    "during": [
+      {
+        "cores": 28,
+        "loadAvg1m": 2.99,
+        "contentionPerCore": 0.10678571428571429,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 2.83,
+        "contentionPerCore": 0.10107142857142858,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 2.55,
+        "contentionPerCore": 0.09107142857142857,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 2.77,
+        "contentionPerCore": 0.09892857142857144,
+        "quiet": true
+      }
+    ]
+  },
+  "harness": {
+    "name": "libviprs-storage",
+    "version": "0.6.1",
+    "commit": "8d1c4e459f4db3f29409e13a6de1c3ba2460f479",
+    "driver": "unrecorded",
+    "queueJob": null,
+    "ticket": null
+  },
+  "fixtures": [
+    {
+      "id": "bench.storage/scan@18720x13240",
+      "digest": "0ba6fabafd95e0a5"
+    }
+  ],
+  "corpusLockDigest": null,
+  "protocol": {
+    "warmups": null,
+    "runs": {
+      "generate": 7
+    },
+    "statistic": "median"
+  },
+  "rows": [
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 8196.298295,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "throughput",
+      "kind": "time",
+      "value": 159.5842358248383,
+      "unit": "1/s",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 650137600,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 378279440,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 109605291,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 8309.525106000001,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "pvec",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "throughput",
+      "kind": "time",
+      "value": 157.40971756081964,
+      "unit": "1/s",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "pvec",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 761065472,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "pvec",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 587611589,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "pvec",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 111570160,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "pvec",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1960.7957379999998,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "gdal-cog",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (deflate strips, predictor 2, not PNG)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "throughput",
+      "kind": "time",
+      "value": 667.0761133610747,
+      "unit": "1/s",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "gdal-cog",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (deflate strips, predictor 2, not PNG)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 427085824,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "gdal-cog",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (deflate strips, predictor 2, not PNG)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 5674192,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "gdal-cog",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (deflate strips, predictor 2, not PNG)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1612.190681,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "libvips-zip",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "throughput",
+      "kind": "time",
+      "value": 811.3184224515437,
+      "unit": "1/s",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "libvips-zip",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 381108224,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "libvips-zip",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 3785992,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "libvips-zip",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    }
+  ],
+  "notTaken": [],
+  "combinedAt": "2026-10-31T18:57:08.618Z",
+  "integrity": {
+    "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "document": "sha256:620a31e98558fdc71c1703d7e4f88afcf86146e478aa59a3a33764c87f7de2e2"
+  }
+}

@@ -63,20 +63,20 @@ test('the archive index the report walks names the new suite directory', () => {
   assert.deepEqual(readJson(join(root, 'index.json')), [{ suite: 'bench-storage' }]);
 });
 
-test('a measured storage cell keeps its median, with wall in seconds', () => {
+test('a measured storage cell keeps its median and its unit', () => {
   const { doc, legacy } = converted('storage', STORAGE_FULL);
   const cell = measured(legacy).find((c) => c.key === 'generate.wall' && c.backend === 'pmtiles');
   const row = doc.rows.find(
     (r) =>
-      r.metric === 'wall_s' &&
+      r.metric === 'wall' &&
       r.cell.arm === 'pmtiles' &&
       r.cell.scenario === 'generate' &&
       r.cell.cell === cell.cell &&
       r.cell.source === cell.source,
   );
   assert.ok(row, 'the generate wall row of the first pmtiles cell is in the document');
-  assert.equal(row.value, cell.median / 1000);
-  assert.equal(row.unit, 's');
+  assert.equal(row.value, cell.median);
+  assert.equal(row.unit, 'ms');
 });
 
 test('a storage metric with no inventory counterpart keeps its name, unit and value', () => {
@@ -127,7 +127,7 @@ test('the first engines document, which predates the starting load, converts too
 test('the converted run is written into the history under its own family', () => {
   const { history, row } = converted('storage', STORAGE_FULL);
   const entries = readJson(history);
-  assert.deepEqual(entries.map((e) => e.family).sort(), ['bench-storage', 'storage']);
+  assert.deepEqual(entries.map((e) => e.family), ['bench-storage']);
   assert.ok(entries.some((e) => e.runId === row.runId && e.family === 'bench-storage'));
 });
 

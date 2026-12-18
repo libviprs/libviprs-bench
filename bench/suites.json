@@ -831,6 +831,78 @@
           "unit": "bytes",
           "direction": "exact",
           "kind": "bytes"
+        },
+        {
+          "name": "tiles_per_s",
+          "unit": "1/s",
+          "direction": "higher",
+          "kind": "time"
+        },
+        {
+          "name": "p50",
+          "unit": "us",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "p99",
+          "unit": "us",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "max",
+          "unit": "us",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "lookups_per_s",
+          "unit": "1/s",
+          "direction": "higher",
+          "kind": "time"
+        },
+        {
+          "name": "ns_per_entry",
+          "unit": "ratio",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "requests_declared",
+          "unit": "count",
+          "direction": "lower",
+          "kind": "count"
+        },
+        {
+          "name": "request_bytes_declared",
+          "unit": "bytes",
+          "direction": "lower",
+          "kind": "bytes"
+        },
+        {
+          "name": "requests",
+          "unit": "count",
+          "direction": "lower",
+          "kind": "count"
+        },
+        {
+          "name": "request_bytes",
+          "unit": "bytes",
+          "direction": "lower",
+          "kind": "bytes"
+        },
+        {
+          "name": "throughput",
+          "unit": "1/s",
+          "direction": "higher",
+          "kind": "time"
+        },
+        {
+          "name": "wall",
+          "unit": "ms",
+          "direction": "lower",
+          "kind": "time"
         }
       ],
       "queueJobPrefix": "libviprs-g-bench-storage"
@@ -870,6 +942,36 @@
           "unit": "bytes",
           "direction": "lower",
           "kind": "peak"
+        },
+        {
+          "name": "tracked_memory_mb",
+          "unit": "MB",
+          "direction": "lower",
+          "kind": "peak"
+        },
+        {
+          "name": "tiles_per_second",
+          "unit": "1/s",
+          "direction": "higher",
+          "kind": "time"
+        },
+        {
+          "name": "tiles_per_second_per_mb",
+          "unit": "1/s/MB",
+          "direction": "higher",
+          "kind": "time"
+        },
+        {
+          "name": "resource_cost",
+          "unit": "MB*s/tile",
+          "direction": "lower",
+          "kind": "time"
+        },
+        {
+          "name": "wall",
+          "unit": "ms",
+          "direction": "lower",
+          "kind": "time"
         }
       ],
       "queueJobPrefix": "libviprs-g-bench-engines"

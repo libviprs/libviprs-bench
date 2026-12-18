@@ -1,5 +1,11 @@
 [
   {
+    "suite": "bench-engines"
+  },
+  {
+    "suite": "bench-storage"
+  },
+  {
     "suite": "engines"
   },
   {

@@ -1,0 +1,7652 @@
+{
+  "schema": "bench-run",
+  "schemaVersion": 1,
+  "family": "bench-run",
+  "suite": "bench.storage",
+  "role": "candidate",
+  "startedAt": "2026-10-24T07:18:03.374Z",
+  "finishedAt": "2026-10-24T07:48:35.812Z",
+  "legacy": false,
+  "disturbed": false,
+  "source": {
+    "repo": "libviprs/libviprs-bench",
+    "family": "libviprs-storage",
+    "runner": "libviprs-storage",
+    "runId": "20261024T071803Z-46991fe5db33256237e21fb6139b5296bb756c09-80c9e360",
+    "documentDigest": "sha256:ca8550ee781b3a8c589fffaf9a1da6c704ea29edd3f133dde385839d5f477bff",
+    "profile": "full"
+  },
+  "provenance": {
+    "hostName": "host-80c9e360",
+    "os": "linux",
+    "arch": "x86_64",
+    "cpuModel": "Intel(R) Core(TM) i7-14700F",
+    "ncpu": 28,
+    "kernel": null,
+    "containerLimits": {
+      "cpu": null,
+      "memoryBytes": null
+    },
+    "emulated": false,
+    "emulationEvidence": [
+      {
+        "source": "proc-self-maps",
+        "verdict": "native",
+        "detail": "read 28 mappings, none of them a translator"
+      },
+      {
+        "source": "binfmt-misc",
+        "verdict": "inconclusive",
+        "detail": "the directory exists and lists no handlers, which inside a Docker Desktop container is what it says whether or not translation is happening"
+      },
+      {
+        "source": "daemon-arch",
+        "verdict": "native",
+        "detail": "the runner says the daemon runs on x86_64, matching this binary"
+      },
+      {
+        "source": "uname",
+        "verdict": "inconclusive",
+        "detail": "the kernel reports machine x86_64, matching this binary, which a personality-mangling translator would also produce"
+      }
+    ],
+    "commit": "46991fe5db33256237e21fb6139b5296bb756c09",
+    "dirty": false,
+    "allowDirty": false,
+    "library": {
+      "name": "libviprs",
+      "version": "0.6.1",
+      "commit": "46991fe5db33256237e21fb6139b5296bb756c09",
+      "dirty": false,
+      "gitNote": "clean read",
+      "mainCommit": null,
+      "mainRelation": "unknown",
+      "commitsBehindMain": null
+    },
+    "node": {
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+      "buildProfile": "release",
+      "buildFlags": "",
+      "rustflags": "",
+      "debugAssertions": false
+    },
+    "filesystem": {
+      "scratchDir": "/scratch/libviprs-storage",
+      "fsType": "ext4",
+      "mountSource": "/dev/sdd",
+      "bindMount": true,
+      "declaredTmpfs": false
+    },
+    "lockfileHash": "sha256:3a59b2500090a6a225cfce1f439e05b978525bb1683ce7d76f7e9e65d173f270"
+  },
+  "load": {
+    "before": {
+      "cores": 28,
+      "loadAvg1m": 1.56,
+      "contentionPerCore": 0.055714285714285716,
+      "quiet": true
+    },
+    "during": [
+      {
+        "cores": 28,
+        "loadAvg1m": 1.56,
+        "contentionPerCore": 0.055714285714285716,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 1.52,
+        "contentionPerCore": 0.054285714285714284,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 1.48,
+        "contentionPerCore": 0.05285714285714286,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 1.44,
+        "contentionPerCore": 0.05142857142857143,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 1.32,
+        "contentionPerCore": 0.047142857142857146,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 1.3,
+        "contentionPerCore": 0.04642857142857143,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 1.27,
+        "contentionPerCore": 0.04535714285714286,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 0.9,
+        "contentionPerCore": 0.03214285714285715,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 1,
+        "contentionPerCore": 0.03571428571428571,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 0.83,
+        "contentionPerCore": 0.02964285714285714,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 0.93,
+        "contentionPerCore": 0.03321428571428572,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 0.86,
+        "contentionPerCore": 0.030714285714285715,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 0.87,
+        "contentionPerCore": 0.031071428571428573,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 0.99,
+        "contentionPerCore": 0.03535714285714286,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 0.92,
+        "contentionPerCore": 0.032857142857142856,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 0.88,
+        "contentionPerCore": 0.03142857142857143,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 0.81,
+        "contentionPerCore": 0.028928571428571432,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 0.84,
+        "contentionPerCore": 0.03,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 0.78,
+        "contentionPerCore": 0.027857142857142858,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 0.8,
+        "contentionPerCore": 0.028571428571428574,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 0.76,
+        "contentionPerCore": 0.027142857142857142,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 0.94,
+        "contentionPerCore": 0.03357142857142857,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 0.82,
+        "contentionPerCore": 0.029285714285714283,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 0.79,
+        "contentionPerCore": 0.028214285714285716,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 0.85,
+        "contentionPerCore": 0.030357142857142857,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 0.98,
+        "contentionPerCore": 0.034999999999999996,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 0.97,
+        "contentionPerCore": 0.03464285714285714,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 1.08,
+        "contentionPerCore": 0.038571428571428576,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 1.14,
+        "contentionPerCore": 0.04071428571428571,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 1.07,
+        "contentionPerCore": 0.038214285714285715,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 1.13,
+        "contentionPerCore": 0.040357142857142855,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 1.12,
+        "contentionPerCore": 0.04,
+        "quiet": true
+      },
+      {
+        "cores": 28,
+        "loadAvg1m": 1.11,
+        "contentionPerCore": 0.039642857142857146,
+        "quiet": true
+      }
+    ]
+  },
+  "harness": {
+    "name": "libviprs-storage",
+    "version": "0.6.1",
+    "commit": "5c7e2a6aee369a212e9353a96d368df7bcb96527",
+    "driver": "unrecorded",
+    "queueJob": null,
+    "ticket": null
+  },
+  "fixtures": [
+    {
+      "id": "bench.storage/8192x8192@256+gradient",
+      "digest": "19ac8aba6c3b1fe3"
+    },
+    {
+      "id": "bench.storage/8192x8192@64+gradient",
+      "digest": "cd719d1253147ebe"
+    },
+    {
+      "id": "bench.storage/8192x8192@64+noise",
+      "digest": "2a839d81402302aa"
+    },
+    {
+      "id": "bench.storage/synthetic@z9",
+      "digest": "c76c3ee7f751217c"
+    },
+    {
+      "id": "bench.storage/synthetic@z10",
+      "digest": "493374f7c0bc779e"
+    },
+    {
+      "id": "bench.storage/synthetic@z11",
+      "digest": "c404bc3a128aa970"
+    }
+  ],
+  "corpusLockDigest": null,
+  "protocol": {
+    "warmups": null,
+    "runs": {
+      "build": 7,
+      "write": 7
+    },
+    "statistic": "median"
+  },
+  "rows": [
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 933.422407,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 251963694,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 780.877254,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 251963694,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130160333,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 456728576,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 935.6934660000001,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 252749934,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 908.0888209999999,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 252749934,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130160333,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 457650176,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 938.340368,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 260089747,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 832.796077,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 260089747,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130160333,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 464875520,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 931.142282,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 251888903,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 351.714003,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 251888903,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130175855,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 456966144,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 932.8308910000001,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 252475559,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 400.399766,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 252475559,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130175855,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 457531392,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 929.400289,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 257952179,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 228.487934,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 257952179,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130175855,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 462835712,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 927.999697,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 269320530,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 639.580847,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 269320530,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130160333,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 473788416,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 927.4232810000001,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 270106770,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 853.02376,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 270106770,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130160333,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 474636288,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 927.8580629999999,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 277446570,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 559.319987,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 277446570,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130160333,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 481923072,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 928.61871,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 269245739,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 420.381344,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 269245739,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130175855,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 473800704,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 928.328339,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 269832395,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 477.843094,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 269832395,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130175855,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 474382336,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 922.373519,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 275309015,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 452.928555,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 275309015,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130175855,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 479682560,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 697.596254,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 527875,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130160117,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 4296704,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1320.884978,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 1253940,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130160117,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 4612096,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 680.0936039999999,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 8593747,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130160117,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 11575296,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 306.119279,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 471797,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130175639,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 4222976,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 299.48174700000004,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 979565,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130175639,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 4440064,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 271.862227,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 6456185,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130175639,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 9347072,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 612.054223,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 527875,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130160117,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 4087808,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 803.690575,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 1222643,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130160117,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 4554752,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 680.533899,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 8562443,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130160117,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 11444224,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 305.641999,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 461059,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130175639,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 4276224,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 295.953331,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 948268,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130175639,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 4661248,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 306.498419,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 6424888,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130175639,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 9519104,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 274.33408399999996,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "go-pmtiles",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 130160220,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "go-pmtiles",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 51281920,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "go-pmtiles",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@256+gradient",
+        "source": "gradient",
+        "scale": 1373
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1024.0200180000002,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 252332347,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 819.0826420000001,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 252332347,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133758825,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 456916992,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1029.292009,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 253118587,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 869.821463,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 253118587,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133758825,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 457650176,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1023.5351909999999,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 260458387,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 950.3854120000001,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 260458387,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133758825,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 465059840,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1028.134272,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 252257555,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 457.66269900000003,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 252257555,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133840724,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 456818688,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1025.933577,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 252844211,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 446.397626,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 252844211,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133840724,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 457515008,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1031.5225939999998,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 258320831,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 262.626688,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 258320831,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133840724,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 462848000,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1072.6432619999998,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 268749347,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 873.129567,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 268749347,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133758825,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 473460736,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1068.266786,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 269535587,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 947.146892,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 269535587,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133758825,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 474284032,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1074.246425,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 276875387,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1397.503459,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 276875387,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133758825,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 481456128,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1069.911911,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 268674555,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 396.445249,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 268674555,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133775030,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 473501696,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1066.636916,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 269261211,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 328.271771,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 269261211,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133775030,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 474021888,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1066.7167399999998,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 274737831,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 492.629006,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 274737831,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133775030,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 479371264,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 780.858551,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 1375981,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133758609,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 4677632,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1223.509886,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 2122245,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133758609,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 5398528,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 846.551427,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 9462045,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133758609,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 12591104,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 383.421492,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 1341409,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133860880,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 4702208,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 414.019096,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 1847869,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133860880,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 5120000,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 406.946768,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 7324489,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133860880,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 10493952,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 733.337207,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 1375981,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133758609,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 4771840,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1021.262658,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 2120123,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133758609,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 5378048,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1105.663363,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 9459923,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133758609,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 12566528,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 376.110099,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 1309065,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133774814,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 4616192,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 374.890654,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 1845747,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133774814,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 5316608,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 374.90287900000004,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 7322367,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133774814,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 10588160,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 371.57421400000004,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "go-pmtiles",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 133758740,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "go-pmtiles",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 60035072,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "go-pmtiles",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+gradient",
+        "source": "gradient",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1102.604937,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 252332347,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 2380.105485,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 252332347,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270444322,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 456818688,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1098.740738,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 253118587,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 2455.182688,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 253118587,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270444322,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 457773056,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1113.44083,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 260458387,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 2663.851936,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 260458387,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270444322,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 465031168,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1108.6485289999998,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 252257555,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 932.443518,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 252257555,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270522983,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 456638464,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1092.049253,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 252844211,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1330.293212,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 252844211,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270522983,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 457244672,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1115.471977,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 258320831,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 778.848459,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 258320831,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270522983,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 462925824,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1126.173686,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 268757405,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 2248.4746480000003,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 268757405,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270444322,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 473415680,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1137.086294,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 269543645,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1259.57477,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 269543645,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270444322,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 474251264,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1132.643951,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 276883445,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 2573.4256760000003,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 276883445,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270444322,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 481763328,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1132.004735,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 268682613,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 797.9108,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 268682613,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270460533,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 473190400,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1132.3581840000002,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 269269297,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 837.45687,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 269269297,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270460533,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 474046464,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1131.602511,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 274745917,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "write_ingest",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 743.351149,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 274745917,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "write_finalize",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270460533,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 479449088,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "write_output",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 2796.482778,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 1371577,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270444106,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 4689920,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 2762.051942,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 2126666,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270444106,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 5447680,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1872.197329,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 9466466,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270444106,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 12619776,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 937.141882,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 1337159,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270546660,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 4587520,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 784.6806349999999,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 1852290,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270546660,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 4980736,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 659.356989,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 7328910,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270546660,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 10518528,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 2383.668299,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 1371577,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270444106,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 4726784,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1924.003844,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 2126666,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270444106,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 5423104,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 2101.552502,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 9466466,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270444106,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 12705792,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 992.94279,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 1304661,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270460317,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 4599808,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 800.759401,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 1852290,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270460317,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 5099520,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 673.084828,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 7328910,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270460317,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 10403840,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 695.001223,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "go-pmtiles",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 270444244,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "go-pmtiles",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 59957248,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "go-pmtiles",
+        "scenario": "build_from_tiles",
+        "cell": "8192x8192@64+noise",
+        "source": "noise",
+        "scale": 21851
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 263.308113,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 6876933,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 12587495,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 10010624,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 259.645644,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 7356788,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 12587495,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 10223616,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 261.129863,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 14696588,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 12587495,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 17477632,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 191.658635,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 6833817,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 13361334,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 9682944,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 195.501634,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 7082412,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 13361334,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 9986048,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 196.960592,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 12559032,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 13361334,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 15413248,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 250.02929600000002,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 6876933,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 12587495,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 9814016,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 240.25698300000002,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 7356788,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 12587495,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 10055680,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 235.932277,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 14696588,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 12587495,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 17518592,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 164.833411,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 6810017,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 12603682,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 9764864,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 165.531723,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 7082412,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 12603682,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 9895936,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 174.47987,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 12559032,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 12603682,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 15450112,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 1200.381077,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "go-pmtiles",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 12587854,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "go-pmtiles",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 130355200,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "go-pmtiles",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z9",
+        "source": "synthetic-distinct",
+        "scale": 262144
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 976.5539170000001,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 25755909,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 50349430,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 28884992,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 982.4814670000001,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 26231180,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 50349430,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 29089792,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 991.407423,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 33570980,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 50349430,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 36253696,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 719.6703180000001,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 25714721,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 53620745,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 28684288,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 707.972489,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 25956804,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 53620745,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 28876800,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 723.407383,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 31433424,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 53620745,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 34361344,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 869.5985440000001,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 25755909,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 50349430,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 28762112,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 867.076065,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 26231180,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 50349430,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 29077504,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 879.20969,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 33570980,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 50349430,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 36519936,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 625.928054,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 25688993,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 50365588,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 28532736,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 630.696248,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 25956804,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 50365588,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 28872704,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 634.716705,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 31433424,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 50365588,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 34234368,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 4842.514496,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "go-pmtiles",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 50350679,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "go-pmtiles",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 329035776,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "go-pmtiles",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z10",
+        "source": "synthetic-distinct",
+        "scale": 1048576
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 3997.3994589999998,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 25774343,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 201397581,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 28868608,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 4055.3003639999997,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 26231220,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 201397581,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 29040640,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 4065.3052379999995,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 33571020,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 201397581,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 36413440,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 2792.640293,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 25735171,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 215585423,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 28528640,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 2796.612994,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 25956844,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 215585423,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 28827648,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 2801.961577,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 31433464,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 215585423,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 34324480,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 3358.294688,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 25774343,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 201397581,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 28749824,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 3362.573022,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 26231220,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 201397581,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 29106176,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 3366.3961329999997,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 33571020,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 201397581,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 36298752,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "tile-id+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 2430.837355,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 25707427,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 201413598,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 28729344,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@256KiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 2509.071405,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 25956844,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 201413598,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 28897280,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@1MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 2490.071251,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 31433464,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 201413598,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 34328576,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "arrival+ordered@8MiB",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 19788.965862,
+      "unit": "ms",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "go-pmtiles",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 201402673,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "go-pmtiles",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 1172242432,
+      "unit": "bytes",
+      "host": "host-80c9e360",
+      "cell": {
+        "arm": "go-pmtiles",
+        "scenario": "build_from_tiles",
+        "cell": "synthetic@z11",
+        "source": "synthetic-distinct",
+        "scale": 4194304
+      }
+    }
+  ],
+  "notTaken": [],
+  "combinedAt": "2026-10-24T07:48:36.506Z",
+  "integrity": {
+    "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "document": "sha256:b63c16a729a2cc3a4d9c5103d6437b03db2b255a3c25184c7adf042c83501e1d"
+  }
+}
