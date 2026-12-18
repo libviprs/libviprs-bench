@@ -3,7 +3,7 @@ use std::path::PathBuf;
 use libviprs_bench::storage::archive::{admit, seal};
 use serde_json::Value;
 
-const EPIC_E_TIP: &str = "1fe51533390ab1774ea88f61e1bbdfc9e5b184af";
+const ARCHIVED_RUN_LIBRARY_COMMIT: &str = "1fe51533390ab1774ea88f61e1bbdfc9e5b184af";
 const A0_CELL: &str = "scan@18720x13240";
 
 fn repo(path: &str) -> PathBuf {
@@ -65,7 +65,10 @@ fn ci_and_storage_measured_pin_the_epic_e_tip() {
             .find_map(|line| line.trim().strip_prefix("LIBVIPRS_REV:"))
             .map(|rev| rev.trim().to_string())
             .unwrap_or_else(|| panic!("{workflow} declares no LIBVIPRS_REV"));
-        assert_eq!(pinned, EPIC_E_TIP, "{workflow}");
+        assert_eq!(
+            pinned, "bddb557cc7d2b010546aa46e9928eab9c686e2e7",
+            "{workflow}"
+        );
     }
 }
 
@@ -84,7 +87,7 @@ fn an_arm64_pvec_sink_document_with_real_commits_is_archived() {
     }
     assert_eq!(provenance["dirty"], false);
     assert_eq!(provenance["library"]["dirty"], false);
-    assert_eq!(provenance["library"]["commit"], EPIC_E_TIP);
+    assert_eq!(provenance["library"]["commit"], ARCHIVED_RUN_LIBRARY_COMMIT);
     assert_eq!(provenance["emulated"], false);
     assert_eq!(provenance["os"], "linux");
 }
@@ -103,7 +106,7 @@ fn the_archived_document_is_admitted_and_its_digests_hold() {
         row["documentDigest"].as_str().unwrap()
     );
     assert_eq!(doc["integrity"]["document"], row["documentDigest"]);
-    assert_eq!(row["libraryCommit"], EPIC_E_TIP);
+    assert_eq!(row["libraryCommit"], ARCHIVED_RUN_LIBRARY_COMMIT);
     assert_eq!(row["emulated"], false);
 }
 
