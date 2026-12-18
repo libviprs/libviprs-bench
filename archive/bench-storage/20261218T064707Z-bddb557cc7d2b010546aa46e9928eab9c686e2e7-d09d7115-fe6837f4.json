@@ -1,0 +1,395 @@
+{
+  "schema": "bench-run",
+  "schemaVersion": 1,
+  "family": "bench-run",
+  "suite": "bench.storage",
+  "role": "candidate",
+  "startedAt": "2026-12-18T06:47:07.936Z",
+  "finishedAt": "2026-12-18T06:50:28.208Z",
+  "legacy": true,
+  "disturbed": false,
+  "source": {
+    "repo": "libviprs/libviprs-bench",
+    "family": "libviprs-storage",
+    "runner": "libviprs-storage",
+    "runId": "20261218T064707Z-bddb557cc7d2b010546aa46e9928eab9c686e2e7-d09d7115",
+    "documentDigest": "sha256:fe6837f477486e731394b501387e45b7904876a80f2ebf93a21d01bf69d07c30",
+    "profile": "full"
+  },
+  "provenance": {
+    "hostName": "host-d09d7115",
+    "os": "linux",
+    "arch": "aarch64",
+    "cpuModel": "aarch64 CPU implementer=0x61 CPU architecture=8 CPU part=0x000 CPU variant=0x0",
+    "ncpu": 5,
+    "kernel": null,
+    "containerLimits": {
+      "cpu": 5,
+      "memoryBytes": 10737418240
+    },
+    "emulated": false,
+    "emulationEvidence": [
+      {
+        "source": "proc-self-maps",
+        "verdict": "native",
+        "detail": "read 27 mappings, none of them a translator"
+      },
+      {
+        "source": "binfmt-misc",
+        "verdict": "inconclusive",
+        "detail": "the directory exists and lists no handlers, which inside a Docker Desktop container is what it says whether or not translation is happening"
+      },
+      {
+        "source": "daemon-arch",
+        "verdict": "inconclusive",
+        "detail": "BENCH_DAEMON_ARCH was not set, so the runner supplied no daemon architecture to compare against"
+      },
+      {
+        "source": "uname",
+        "verdict": "inconclusive",
+        "detail": "the kernel reports machine aarch64, matching this binary, which a personality-mangling translator would also produce"
+      }
+    ],
+    "commit": "bddb557cc7d2b010546aa46e9928eab9c686e2e7",
+    "dirty": false,
+    "allowDirty": false,
+    "library": {
+      "name": "libviprs",
+      "version": "0.7.0",
+      "commit": "bddb557cc7d2b010546aa46e9928eab9c686e2e7",
+      "dirty": false,
+      "gitNote": "clean read",
+      "mainCommit": "ba9c3a3fa64e46930ef90e810b37d9a9fc53bac3",
+      "mainRelation": "diverged",
+      "commitsBehindMain": 0
+    },
+    "node": {
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+      "buildProfile": "release",
+      "buildFlags": "",
+      "rustflags": "",
+      "debugAssertions": false
+    },
+    "filesystem": {
+      "scratchDir": "/tmp/libviprs-storage",
+      "fsType": "overlay",
+      "mountSource": "overlay",
+      "bindMount": false,
+      "declaredTmpfs": false
+    },
+    "lockfileHash": "sha256:a7459b9b1780426cf01c53264aa6f93c367e8c55aa780599cd31058869381412"
+  },
+  "load": {
+    "before": {
+      "cores": 5,
+      "loadAvg1m": 0.94,
+      "contentionPerCore": 0.188,
+      "quiet": true
+    },
+    "during": [
+      {
+        "cores": 5,
+        "loadAvg1m": 1.36,
+        "contentionPerCore": 0.272,
+        "quiet": true
+      },
+      {
+        "cores": 5,
+        "loadAvg1m": 1.31,
+        "contentionPerCore": 0.262,
+        "quiet": true
+      },
+      {
+        "cores": 5,
+        "loadAvg1m": 1.33,
+        "contentionPerCore": 0.266,
+        "quiet": true
+      }
+    ]
+  },
+  "harness": {
+    "name": "libviprs-storage",
+    "version": "0.7.0",
+    "commit": "fff3322d0179964f54c42b2c1993fc4f1759250f",
+    "driver": "unrecorded",
+    "queueJob": null,
+    "ticket": null
+  },
+  "fixtures": [
+    {
+      "id": "bench.storage/scan@18720x13240",
+      "digest": "0ba6fabafd95e0a5"
+    }
+  ],
+  "corpusLockDigest": null,
+  "protocol": {
+    "warmups": null,
+    "runs": {
+      "generate": 7
+    },
+    "statistic": "median"
+  },
+  "rows": [
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 11731.456624,
+      "unit": "ms",
+      "host": "host-d09d7115",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "throughput",
+      "kind": "time",
+      "value": 111.49510601472262,
+      "unit": "1/s",
+      "host": "host-d09d7115",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 649674752,
+      "unit": "bytes",
+      "host": "host-d09d7115",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 378279404,
+      "unit": "bytes",
+      "host": "host-d09d7115",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 109605290,
+      "unit": "bytes",
+      "host": "host-d09d7115",
+      "cell": {
+        "arm": "pmtiles",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 11484.571648,
+      "unit": "ms",
+      "host": "host-d09d7115",
+      "cell": {
+        "arm": "pvec",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "throughput",
+      "kind": "time",
+      "value": 113.89192736916608,
+      "unit": "1/s",
+      "host": "host-d09d7115",
+      "cell": {
+        "arm": "pvec",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 760537088,
+      "unit": "bytes",
+      "host": "host-d09d7115",
+      "cell": {
+        "arm": "pvec",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "heap_peak_bytes",
+      "kind": "bytes",
+      "value": 587611609,
+      "unit": "bytes",
+      "host": "host-d09d7115",
+      "cell": {
+        "arm": "pvec",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 111570160,
+      "unit": "bytes",
+      "host": "host-d09d7115",
+      "cell": {
+        "arm": "pvec",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 3637.732583,
+      "unit": "ms",
+      "host": "host-d09d7115",
+      "cell": {
+        "arm": "gdal-cog",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (deflate strips, predictor 2, not PNG)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "throughput",
+      "kind": "time",
+      "value": 359.56463817945246,
+      "unit": "1/s",
+      "host": "host-d09d7115",
+      "cell": {
+        "arm": "gdal-cog",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (deflate strips, predictor 2, not PNG)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 425304064,
+      "unit": "bytes",
+      "host": "host-d09d7115",
+      "cell": {
+        "arm": "gdal-cog",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (deflate strips, predictor 2, not PNG)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 5674192,
+      "unit": "bytes",
+      "host": "host-d09d7115",
+      "cell": {
+        "arm": "gdal-cog",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (deflate strips, predictor 2, not PNG)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "wall",
+      "kind": "time",
+      "value": 923.25881,
+      "unit": "ms",
+      "host": "host-d09d7115",
+      "cell": {
+        "arm": "libvips-zip",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "throughput",
+      "kind": "time",
+      "value": 1416.7208434220086,
+      "unit": "1/s",
+      "host": "host-d09d7115",
+      "cell": {
+        "arm": "libvips-zip",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "kind": "bytes",
+      "value": 360845312,
+      "unit": "bytes",
+      "host": "host-d09d7115",
+      "cell": {
+        "arm": "libvips-zip",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    },
+    {
+      "metric": "output_bytes",
+      "kind": "bytes",
+      "value": 3785992,
+      "unit": "bytes",
+      "host": "host-d09d7115",
+      "cell": {
+        "arm": "libvips-zip",
+        "scenario": "generate_scan",
+        "cell": "scan@18720x13240",
+        "source": "scan-gray8 (png tiles)",
+        "scale": 1308
+      }
+    }
+  ],
+  "notTaken": [],
+  "combinedAt": "2026-12-18T06:51:33.362Z",
+  "integrity": {
+    "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "document": "sha256:bf5eafb839c3f47a03060607850eb45d5177b55fc75703c7d30fff08865931a8"
+  }
+}

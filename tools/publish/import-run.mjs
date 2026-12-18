@@ -71,6 +71,7 @@ import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { canonicalJson, computeDigests, CanonicalError } from './canonical-json.mjs';
+import { convertLegacyRun } from './bench-run-from-legacy.mjs';
 import { importBenchRun } from './import-bench-run.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -87,7 +88,7 @@ const flag = (name) => {
 };
 const has = (name) => argv.includes(`--${name}`);
 
-const KNOWN = new Set(['document', 'archive', 'history', 'config', 'baseline', 'dry-run', 'help']);
+const KNOWN = new Set(['document', 'archive', 'history', 'config', 'baseline', 'bench-run-archive', 'dry-run', 'help']);
 const unknown = argv
   .filter((a) => a.startsWith('--'))
   .map((a) => a.slice(2).split('=')[0])
@@ -102,7 +103,7 @@ if (has('help') || !flag('document')) {
   console.error(
     'usage: node tools/publish/import-run.mjs --document <document.json> [--archive <dir>]\n' +
       '                                        [--history <history.json>] [--config <config.json>]\n' +
-      '                                        [--baseline <baseline.json>] [--dry-run]',
+      '                                        [--baseline <baseline.json>] [--bench-run-archive <dir>] [--dry-run]',
   );
   process.exit(EXIT.USAGE);
 }
@@ -229,6 +230,26 @@ if (doc.schema === 'bench-run') {
   console.log(`family    ${result.entry.family} (${result.entry.familyName}), ${result.entry.rows} rows`);
   console.log(`history   ${result.before} → ${result.after} entries`);
   console.log(has('dry-run') ? '\n--dry-run: nothing written' : `\nwrote ${historyPath}`);
+  process.exit(EXIT.OK);
+}
+
+if (flag('bench-run-archive')) {
+  const result = convertLegacyRun({
+    doc,
+    documentPath,
+    legacyArchiveDir: resolve(flag('archive') ?? dirname(documentPath)),
+    benchRunDir: resolve(flag('bench-run-archive')),
+    historyPath,
+    dryRun: has('dry-run'),
+  });
+  if (result.refusals.length > 0) {
+    console.error('REFUSED. This run may not be converted:\n');
+    for (const why of result.refusals) console.error(`  · ${why}\n`);
+    process.exit(EXIT.REFUSED);
+  }
+  console.log(`run       ${result.runId}`);
+  console.log(`bench-run ${result.benchRun.suite} · ${result.benchRun.rows.length} rows · ${result.benchRun.notTaken.length} not taken`);
+  console.log(has('dry-run') ? '\n--dry-run: nothing written' : `\nwrote ${join(resolve(flag('bench-run-archive')), result.file)}`);
   process.exit(EXIT.OK);
 }
 
