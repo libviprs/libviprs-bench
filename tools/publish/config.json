@@ -94,6 +94,7 @@
     "outcomes": {
       "measured": ["ok"],
       "structural": ["failed", "refused"],
+      "skipped": ["skipped"],
       "refusing": []
     },
     "_outcomes": [

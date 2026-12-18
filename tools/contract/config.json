@@ -220,6 +220,9 @@
         "failed",
         "refused"
       ],
+      "skipped": [
+        "skipped"
+      ],
       "refusing": []
     },
     "hostFingerprintFrom": [
