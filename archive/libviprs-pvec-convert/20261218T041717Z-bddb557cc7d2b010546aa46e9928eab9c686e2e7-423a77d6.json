@@ -1,0 +1,897 @@
+{
+  "corpusLockDigest": null,
+  "family": "bench-run",
+  "finishedAt": "2026-12-18T04:17:17.529Z",
+  "fixtures": [
+    {
+      "digest": "sha256:64c7fabb919fd9e7c793d6d3bab38b976ba86582dd7ca97b2d783587e8a80be9",
+      "id": "libviprs.pvec-convert/block_heavy"
+    },
+    {
+      "digest": "sha256:68b0e8c0674a07fd41e13ac1f2b33b510fdf71fdd1d4062538e7386b58cd20a4",
+      "id": "libviprs.pvec-convert/large_industrial"
+    },
+    {
+      "digest": "sha256:4122864067d7592cd5fc4dd9eb0d674fe559d6092b10f0fe4f62c7d124d4c303",
+      "id": "libviprs.pvec-convert/paper_space"
+    },
+    {
+      "digest": "sha256:7da75e309fa538a31ae8ca7754c45fc8df412fa404e8c53ce243a2d63fdac3e2",
+      "id": "libviprs.pvec-convert/simple"
+    },
+    {
+      "digest": "sha256:cd8f961c481041d17583b996907645d9f07f706b7946e66968118a1f3086861a",
+      "id": "libviprs.pvec-convert/spline_heavy"
+    }
+  ],
+  "harness": {
+    "commit": "bddb557cc7d2b010546aa46e9928eab9c686e2e7",
+    "driver": "tests/pvec_normalization_bench.rs",
+    "name": "pvec-bench",
+    "queueJob": "libviprs-g38-libviprs-pvec-convert-r3",
+    "ticket": null,
+    "version": "0.7.0"
+  },
+  "load": {
+    "after": {
+      "at": "2026-12-18T04:17:17.555Z",
+      "cores": 4,
+      "loadAvg1m": 0.68
+    },
+    "before": {
+      "at": "2026-12-18T04:17:17.529Z",
+      "cores": 4,
+      "loadAvg1m": 0.68
+    },
+    "during": [
+      {
+        "at": "2026-12-18T04:17:17.529Z",
+        "cores": 4,
+        "loadAvg1m": 0.68
+      }
+    ]
+  },
+  "protocol": {
+    "runs": 3,
+    "statistic": "median",
+    "warmups": 1
+  },
+  "provenance": {
+    "allowDirty": false,
+    "arch": "aarch64",
+    "commit": "bddb557cc7d2b010546aa46e9928eab9c686e2e7",
+    "containerLimits": {
+      "cpus": "4",
+      "memory": "8g"
+    },
+    "cpuModel": "unknown",
+    "dirty": false,
+    "emulated": false,
+    "hostName": "MERCURY",
+    "kernel": "6.8.0-117-generic",
+    "library": {
+      "commit": "bddb557cc7d2b010546aa46e9928eab9c686e2e7",
+      "dirty": false
+    },
+    "lockfileHash": "sha256:be63440437160be249b3923189bd5642898766449be5f241544c3a4610f0accd",
+    "ncpu": 4,
+    "node": {
+      "buildFlags": "",
+      "buildProfile": "release",
+      "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+      "debugAssertions": false,
+      "features": [
+        "pvec-convert",
+        "dwg-acadrust"
+      ],
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "rustflags": ""
+    },
+    "os": "linux",
+    "pvec": null
+  },
+  "role": "candidate",
+  "rows": [
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "block_heavy",
+        "mix": 0
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 0.055773141,
+      "metric": "pass_secs",
+      "min": 0.053957695750000007,
+      "samples": [
+        0.053957695750000007,
+        0.054718054999999995,
+        0.055773141
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 0.054718054999999995
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "block_heavy",
+        "mix": 0
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "leaves",
+      "unit": "count",
+      "value": 22440.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "block_heavy",
+        "mix": 0
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "kept",
+      "unit": "count",
+      "value": 22440.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "block_heavy",
+        "mix": 0
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "promoted",
+      "unit": "count",
+      "value": 22440.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "block_heavy",
+        "mix": 50
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 0.0506475196,
+      "metric": "pass_secs",
+      "min": 0.050460229,
+      "samples": [
+        0.050460229,
+        0.0505550536,
+        0.0506475196
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 0.0505550536
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "block_heavy",
+        "mix": 50
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "leaves",
+      "unit": "count",
+      "value": 22440.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "block_heavy",
+        "mix": 50
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "kept",
+      "unit": "count",
+      "value": 11220.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "block_heavy",
+        "mix": 50
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "promoted",
+      "unit": "count",
+      "value": 11220.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "block_heavy",
+        "mix": 90
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 0.047595679,
+      "metric": "pass_secs",
+      "min": 0.04722118866666667,
+      "samples": [
+        0.04722118866666667,
+        0.047288271666666666,
+        0.047595679
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 0.047288271666666666
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "block_heavy",
+        "mix": 90
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "leaves",
+      "unit": "count",
+      "value": 22440.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "block_heavy",
+        "mix": 90
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "kept",
+      "unit": "count",
+      "value": 2244.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "block_heavy",
+        "mix": 90
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "promoted",
+      "unit": "count",
+      "value": 2244.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "paper_space",
+        "mix": 0
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 0.003010285453608247,
+      "metric": "pass_secs",
+      "min": 0.0026492185051546395,
+      "samples": [
+        0.0026492185051546395,
+        0.002657551752577319,
+        0.003010285453608247
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 0.002657551752577319
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "paper_space",
+        "mix": 0
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "leaves",
+      "unit": "count",
+      "value": 2000.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "paper_space",
+        "mix": 0
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "kept",
+      "unit": "count",
+      "value": 2000.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "paper_space",
+        "mix": 0
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "promoted",
+      "unit": "count",
+      "value": 2000.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "paper_space",
+        "mix": 50
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 0.002121120285714286,
+      "metric": "pass_secs",
+      "min": 0.002080194773109244,
+      "samples": [
+        0.002080194773109244,
+        0.0020813082689075633,
+        0.002121120285714286
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 0.0020813082689075633
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "paper_space",
+        "mix": 50
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "leaves",
+      "unit": "count",
+      "value": 2000.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "paper_space",
+        "mix": 50
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "kept",
+      "unit": "count",
+      "value": 990.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "paper_space",
+        "mix": 50
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "promoted",
+      "unit": "count",
+      "value": 990.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "paper_space",
+        "mix": 90
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 0.0015736881146496814,
+      "metric": "pass_secs",
+      "min": 0.0015698823312101913,
+      "samples": [
+        0.0015698823312101913,
+        0.0015721322993630573,
+        0.0015736881146496814
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 0.0015721322993630573
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "paper_space",
+        "mix": 90
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "leaves",
+      "unit": "count",
+      "value": 2000.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "paper_space",
+        "mix": 90
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "kept",
+      "unit": "count",
+      "value": 196.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "paper_space",
+        "mix": 90
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "promoted",
+      "unit": "count",
+      "value": 196.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "mix": 0
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 2.250246541,
+      "metric": "pass_secs",
+      "min": 2.12845283,
+      "samples": [
+        2.12845283,
+        2.155369472,
+        2.250246541
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 2.155369472
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "mix": 0
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "leaves",
+      "unit": "count",
+      "value": 1025000.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "mix": 0
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "kept",
+      "unit": "count",
+      "value": 1025000.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "mix": 0
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "promoted",
+      "unit": "count",
+      "value": 1025000.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "class": "identity"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 379.44748,
+      "metric": "ns_per_entity",
+      "min": 378.18748999999997,
+      "samples": [
+        378.18748999999997,
+        378.38561500000003,
+        379.44748
+      ],
+      "unit": "ns/entity",
+      "unstable": false,
+      "value": 378.38561500000003
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "class": "identity"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 200000.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "class": "translation"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 378.61499000000003,
+      "metric": "ns_per_entity",
+      "min": 378.44207499999993,
+      "samples": [
+        378.44207499999993,
+        378.58228,
+        378.61499000000003
+      ],
+      "unit": "ns/entity",
+      "unstable": false,
+      "value": 378.58228
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "class": "translation"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 200000.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "class": "rotation"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 415.75555499999996,
+      "metric": "ns_per_entity",
+      "min": 414.37598,
+      "samples": [
+        414.37598,
+        415.28743000000003,
+        415.75555499999996
+      ],
+      "unit": "ns/entity",
+      "unstable": false,
+      "value": 415.28743000000003
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "class": "rotation"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 200000.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "class": "uniform_scale"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 378.74436499999996,
+      "metric": "ns_per_entity",
+      "min": 378.250615,
+      "samples": [
+        378.250615,
+        378.60082,
+        378.74436499999996
+      ],
+      "unit": "ns/entity",
+      "unstable": false,
+      "value": 378.60082
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "class": "uniform_scale"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 200000.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "class": "non_uniform_scale"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 381.61413500000003,
+      "metric": "ns_per_entity",
+      "min": 379.1929,
+      "samples": [
+        379.1929,
+        379.63373,
+        381.61413500000003
+      ],
+      "unit": "ns/entity",
+      "unstable": false,
+      "value": 379.63373
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "class": "non_uniform_scale"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 200000.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "class": "reflection"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 387.339715,
+      "metric": "ns_per_entity",
+      "min": 386.88180500000004,
+      "samples": [
+        386.88180500000004,
+        387.18055,
+        387.339715
+      ],
+      "unit": "ns/entity",
+      "unstable": false,
+      "value": 387.18055
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "class": "reflection"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 200000.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "class": "shear"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 437.02144,
+      "metric": "ns_per_entity",
+      "min": 435.77707499999997,
+      "samples": [
+        435.77707499999997,
+        436.790405,
+        437.02144
+      ],
+      "unit": "ns/entity",
+      "unstable": false,
+      "value": 436.790405
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "class": "shear"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 200000.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "class": "singular"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 67.68764,
+      "metric": "ns_per_entity",
+      "min": 67.42993,
+      "samples": [
+        67.42993,
+        67.52618,
+        67.68764
+      ],
+      "unit": "ns/entity",
+      "unstable": false,
+      "value": 67.52618
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "class": "singular"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 200000.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "mix": 50
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 1.6115753320000001,
+      "metric": "pass_secs",
+      "min": 1.600449703,
+      "samples": [
+        1.600449703,
+        1.607076031,
+        1.6115753320000001
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 1.607076031
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "mix": 50
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "leaves",
+      "unit": "count",
+      "value": 1025000.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "mix": 50
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "kept",
+      "unit": "count",
+      "value": 462536.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "mix": 50
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "promoted",
+      "unit": "count",
+      "value": 462536.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "mix": 90
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 1.287424617,
+      "metric": "pass_secs",
+      "min": 1.238078931,
+      "samples": [
+        1.238078931,
+        1.2528501570000001,
+        1.287424617
+      ],
+      "unit": "s",
+      "unstable": false,
+      "value": 1.2528501570000001
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "mix": 90
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "leaves",
+      "unit": "count",
+      "value": 1025000.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "mix": 90
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "kept",
+      "unit": "count",
+      "value": 92516.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "large_industrial",
+        "mix": 90
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "promoted",
+      "unit": "count",
+      "value": 92516.0
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "pdf_clip"
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 129.27407000000002,
+      "metric": "ns_per_entity",
+      "min": 109.19963,
+      "samples": [
+        109.19963,
+        109.72129,
+        129.27407000000002
+      ],
+      "unit": "ns/entity",
+      "unstable": false,
+      "value": 109.72129
+    },
+    {
+      "cell": {
+        "bench": "normalization",
+        "cell": "pdf_clip"
+      },
+      "host": "MERCURY",
+      "kind": "count",
+      "metric": "entities",
+      "unit": "count",
+      "value": 20200.0
+    }
+  ],
+  "schema": "bench-run",
+  "schemaVersion": 1,
+  "startedAt": "2026-12-18T04:17:17.529Z",
+  "suite": "libviprs.pvec-convert",
+  "combinedAt": "2026-12-18T05:33:21.327Z",
+  "integrity": {
+    "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "document": "sha256:9be92fffc8f153096a5c7ad0a4f4f0d3065fbcbd00e2d08131f6f176185bad3e"
+  }
+}

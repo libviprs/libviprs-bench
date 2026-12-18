@@ -54,5 +54,53 @@
     "hostName": "MERCURY",
     "legacy": true,
     "disturbed": false
+  },
+  {
+    "runId": "20261218T041558Z-bddb557cc7d2b010546aa46e9928eab9c686e2e7-423a77d6",
+    "documentDigest": "sha256:470461836fb58db5f68f0c0a1fe444570b7b0560a266fb25fd3e7165f4479b0d",
+    "startedAt": "2026-12-18T04:15:58.012Z",
+    "libraryCommit": "bddb557cc7d2b010546aa46e9928eab9c686e2e7",
+    "emulated": false,
+    "fsType": null,
+    "file": "20261218T041558Z-bddb557cc7d2b010546aa46e9928eab9c686e2e7-423a77d6.json",
+    "suite": "libviprs.pvec-convert",
+    "role": "candidate",
+    "hostName": "MERCURY"
+  },
+  {
+    "runId": "20261218T041717Z-bddb557cc7d2b010546aa46e9928eab9c686e2e7-423a77d6",
+    "documentDigest": "sha256:9be92fffc8f153096a5c7ad0a4f4f0d3065fbcbd00e2d08131f6f176185bad3e",
+    "startedAt": "2026-12-18T04:17:17.529Z",
+    "libraryCommit": "bddb557cc7d2b010546aa46e9928eab9c686e2e7",
+    "emulated": false,
+    "fsType": null,
+    "file": "20261218T041717Z-bddb557cc7d2b010546aa46e9928eab9c686e2e7-423a77d6.json",
+    "suite": "libviprs.pvec-convert",
+    "role": "candidate",
+    "hostName": "MERCURY"
+  },
+  {
+    "runId": "20261218T041852Z-bddb557cc7d2b010546aa46e9928eab9c686e2e7-423a77d6",
+    "documentDigest": "sha256:6e1bc3afb72b3799c5f957342c0458bf8f9670df0aaa2c07ed328609b405a229",
+    "startedAt": "2026-12-18T04:18:52.732Z",
+    "libraryCommit": "bddb557cc7d2b010546aa46e9928eab9c686e2e7",
+    "emulated": false,
+    "fsType": null,
+    "file": "20261218T041852Z-bddb557cc7d2b010546aa46e9928eab9c686e2e7-423a77d6.json",
+    "suite": "libviprs.pvec-convert",
+    "role": "candidate",
+    "hostName": "MERCURY"
+  },
+  {
+    "runId": "20261218T042513Z-bddb557cc7d2b010546aa46e9928eab9c686e2e7-423a77d6",
+    "documentDigest": "sha256:f70ae72dd561b774aa66fdde7f4b6934393da6460dfaa227ade037bfc0c97fbb",
+    "startedAt": "2026-12-18T04:25:13.253Z",
+    "libraryCommit": "bddb557cc7d2b010546aa46e9928eab9c686e2e7",
+    "emulated": false,
+    "fsType": null,
+    "file": "20261218T042513Z-bddb557cc7d2b010546aa46e9928eab9c686e2e7-423a77d6.json",
+    "suite": "libviprs.pvec-convert",
+    "role": "candidate",
+    "hostName": "MERCURY"
   }
 ]

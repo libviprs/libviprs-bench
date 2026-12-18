@@ -1,0 +1,145 @@
+{
+  "corpusLockDigest": null,
+  "family": "bench-run",
+  "finishedAt": "2026-12-18T04:29:43.429Z",
+  "fixtures": [
+    {
+      "digest": "sha256:6d9cc5ecdf3eafede730266e98e24820dd9d39a3ef4bf323803dbfa28f0fdc80",
+      "id": "libviprs.conv-fixed/rgb8-4096x4096-lcg"
+    }
+  ],
+  "harness": {
+    "commit": "bddb557cc7d2b010546aa46e9928eab9c686e2e7",
+    "driver": "examples/conv_fixed_row.rs",
+    "name": "conv-fixed-row",
+    "queueJob": "libviprs-g38-libviprs-conv-fixed",
+    "ticket": null,
+    "version": "0.7.0"
+  },
+  "load": {
+    "after": {
+      "at": "2026-12-18T04:29:43.447Z",
+      "cores": 4,
+      "loadAvg1m": 0.46
+    },
+    "before": {
+      "at": "2026-12-18T04:29:43.429Z",
+      "cores": 4,
+      "loadAvg1m": 0.46
+    },
+    "during": [
+      {
+        "at": "2026-12-18T04:29:43.429Z",
+        "cores": 4,
+        "loadAvg1m": 0.46
+      }
+    ]
+  },
+  "protocol": {
+    "runs": 9,
+    "statistic": "median",
+    "warmups": 1
+  },
+  "provenance": {
+    "allowDirty": false,
+    "arch": "aarch64",
+    "commit": "bddb557cc7d2b010546aa46e9928eab9c686e2e7",
+    "containerLimits": {
+      "cpus": "4",
+      "memory": "8g"
+    },
+    "cpuModel": "unknown",
+    "dirty": false,
+    "emulated": false,
+    "hostName": "MERCURY",
+    "kernel": "6.8.0-117-generic",
+    "library": {
+      "commit": "bddb557cc7d2b010546aa46e9928eab9c686e2e7",
+      "dirty": false
+    },
+    "lockfileHash": "sha256:be63440437160be249b3923189bd5642898766449be5f241544c3a4610f0accd",
+    "ncpu": 4,
+    "node": {
+      "buildFlags": "",
+      "buildProfile": "release",
+      "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+      "debugAssertions": false,
+      "features": [
+        "pvec-convert",
+        "dwg-acadrust"
+      ],
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+      "rustflags": ""
+    },
+    "os": "linux",
+    "pvec": null
+  },
+  "role": "candidate",
+  "rows": [
+    {
+      "cell": {
+        "format": "Rgb8",
+        "height": 4096,
+        "kernel": "gauss_s1.4",
+        "width": 4096
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 885.9865420000001,
+      "metric": "conv_ms",
+      "min": 853.977481,
+      "samples": [
+        860.189224,
+        858.977853,
+        853.977481,
+        858.742218,
+        884.2968639999999,
+        860.106101,
+        885.9865420000001,
+        858.284699,
+        868.717587
+      ],
+      "unit": "ms",
+      "unstable": false,
+      "value": 860.106101
+    },
+    {
+      "cell": {
+        "format": "Rgb8",
+        "height": 4096,
+        "kernel": "box5",
+        "width": 4096
+      },
+      "host": "MERCURY",
+      "kind": "time",
+      "max": 516.588379,
+      "metric": "conv_ms",
+      "min": 512.789053,
+      "samples": [
+        513.607202,
+        515.782344,
+        515.071702,
+        516.588379,
+        516.355406,
+        514.32092,
+        516.283055,
+        512.789053,
+        513.0823350000001
+      ],
+      "unit": "ms",
+      "unstable": false,
+      "value": 515.071702
+    }
+  ],
+  "schema": "bench-run",
+  "schemaVersion": 1,
+  "startedAt": "2026-12-18T04:29:43.429Z",
+  "suite": "libviprs.conv-fixed",
+  "combinedAt": "2026-12-18T04:30:17.264Z",
+  "integrity": {
+    "cells": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "runners": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "measurements": "sha256:74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "document": "sha256:cdb63dfab5cb3fc7135a0ef63e9830b32c29aad36079eb9f94b4b0fe4f8ae16f"
+  }
+}

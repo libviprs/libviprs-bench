@@ -1,0 +1,14 @@
+[
+  {
+    "runId": "20261218T042730Z-bddb557cc7d2b010546aa46e9928eab9c686e2e7-423a77d6",
+    "documentDigest": "sha256:4b0044179ddb3a564fb0c75600f3d21c4ad311582a961edeed2869a6ba274a39",
+    "startedAt": "2026-12-18T04:27:30.533Z",
+    "libraryCommit": "bddb557cc7d2b010546aa46e9928eab9c686e2e7",
+    "emulated": false,
+    "fsType": null,
+    "file": "20261218T042730Z-bddb557cc7d2b010546aa46e9928eab9c686e2e7-423a77d6.json",
+    "suite": "libviprs.pmtiles",
+    "role": "candidate",
+    "hostName": "MERCURY"
+  }
+]
