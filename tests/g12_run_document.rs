@@ -179,7 +179,21 @@ fn a_time_row_from_a_pass_with_a_load_sample_above_two_is_refused_and_not_archiv
         dir.join("archive").to_str().unwrap(),
     ]);
     assert_eq!(out.status.code(), Some(1));
-    assert!(!dir.join("archive").join("libviprs-pmtiles").exists());
+    let suite = dir.join("archive").join("libviprs-pmtiles");
+    let filed: Vec<String> = std::fs::read_dir(&suite)
+        .expect("the refusal is recorded in the suite directory")
+        .map(|e| e.expect("entry").file_name().to_string_lossy().into_owned())
+        .collect();
+    assert_eq!(filed, vec!["refused.json".to_string()]);
+    let recorded: Value = serde_json::from_str(
+        &std::fs::read_to_string(suite.join("refused.json")).expect("refused.json"),
+    )
+    .expect("json");
+    let refused = recorded["refused"].as_array().expect("refused list");
+    assert_eq!(refused.len(), 1);
+    assert_eq!(refused[0]["runId"], archive::run_id(&doc).expect("run id").as_str());
+    assert_eq!(refused[0]["class"], "time-load");
+    assert_eq!(refused[0]["codes"], json!(["time-load"]));
 }
 
 #[test]
