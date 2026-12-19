@@ -2003,6 +2003,7 @@ dependencies = [
  "libvips-rs",
  "polars",
  "pvec-capabilities",
+ "pvec-components",
  "pvec-container",
  "pvec-facade",
  "pvec-geometry",

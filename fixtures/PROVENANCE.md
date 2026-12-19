@@ -47,3 +47,47 @@ shasum -a 256 fixtures/cc_licenses_mapping.pdf
 `tests/pdfium_provenance.rs` pins the PDFium binary digests against the
 Dockerfile. If the fixture is ever intentionally replaced, update the bytes,
 the `FIXTURE_SHA256` constant in that test, and this table together.
+
+## `pvec/`: the counter fixtures (#221)
+
+These four are generated, not downloaded, and they are committed because they are small (the four together
+come to about 125 KB). They exist so planviewer's straight walk has something to count for the paint kinds
+that no earlier fixture carries: dashes, text, pattern hatches and damaged blocks (iasbuilt/planviewer#2067).
+
+| File | Size in bytes | SHA-256 |
+| --- | --- | --- |
+| `dash-phase.pvec` | 21688 | `bf3aa481345c64ce6539fda9b067a353157a14fe86e606aace9dc58763ed5fec` |
+| `text-runs.pvec` | 98504 | `4ebc340023e7c359499af7416c3bfe5ff6f8c9755ca2a952779d51c6c3c3532b` |
+| `pattern-hatch.pvec` | 3424 | `d4a511450a72ff2029470c08f3c3ba56eb64d23d1276edccb9ee1e065518fe9b` |
+| `damaged.pvec` | 3424 | `3ba23cd48aaa39c74c714820dbc6f4fce3aad02a5db84df6a5fc46e6867ab05d` |
+
+Every one of them was written by `cargo run --features pvec --bin pvec-fixtures`, which is
+`src/pvec_fixtures.rs`, against the PVec crates this crate pins in `Cargo.toml`: libviprs/pvec at
+rev `911ac257a2a88c099e0916c8df7fdba36038e09f`. Each file has a `<name>.manifest.json` beside it with the entities per kind, the block
+count, the primitive counts, the same rev and the same sha256. Nothing in the generator is random: the only
+noise is a fixed-seed mix, so the same rev gives the same bytes.
+
+- `dash-phase.pvec`: 256 dashed polylines with corners in two phases (0 and 2.5), plus one dashed line that
+  spans the whole sheet and so runs across the block boundaries.
+- `text-runs.pvec`: 2,000 texts in two orientations and three heights over 1,250 anchor entities (1,000 with
+  one text, 250 with a run of four), with a paint order that interleaves strokes and texts.
+- `pattern-hatch.pvec`: 24 hatches over 24 boundary polylines in three blocks, 18 of them angled pattern
+  hatches and 6 of them a tiled fill.
+- `damaged.pvec`: a copy of `pattern-hatch.pvec` with one block failing its checksum, one hot block cut
+  short and the component block cut inside a record. The manifest names the three blocks and the rule each one
+  is refused with, and the other blocks read.
+
+The pinned rev has no varints in its hot or component encodings (only the identity pages use them), so the
+third cut lands inside a component record instead of inside a varint.
+
+### Regenerating and checking
+
+```sh
+cargo run --features pvec --bin pvec-fixtures
+cargo test --features pvec --test pvec_fixtures
+```
+
+`tests/pvec_fixtures.rs` regenerates each fixture and compares it byte for byte with the committed file and
+manifest, checks that this note names the pinned rev and every sha256 above, and opens each file to check the
+manifest counts. If the pvec pin moves, regenerate, then update the bytes, the manifests and this table
+together.

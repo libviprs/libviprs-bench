@@ -1,0 +1,32 @@
+{
+  "fixture": "damaged",
+  "pvecRev": "911ac257a2a88c099e0916c8df7fdba36038e09f",
+  "sha256": "3ba23cd48aaa39c74c714820dbc6f4fce3aad02a5db84df6a5fc46e6867ab05d",
+  "bytes": 3424,
+  "source": "pattern-hatch",
+  "blocks": 5,
+  "readable": 2,
+  "refused": [
+    {
+      "block": 0,
+      "kind": "hot",
+      "cell": 1,
+      "cause": "the block checksum does not match",
+      "rule": "INTEGRITY-03"
+    },
+    {
+      "block": 1,
+      "kind": "hot",
+      "cell": 2,
+      "cause": "the block is cut short, so it does not decompress",
+      "rule": "CODEC-01"
+    },
+    {
+      "block": 3,
+      "kind": "components",
+      "cell": 0,
+      "cause": "the block is cut inside a record",
+      "rule": "STREAM-04"
+    }
+  ]
+}

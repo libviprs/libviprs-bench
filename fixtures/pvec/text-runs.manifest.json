@@ -1,0 +1,21 @@
+{
+  "fixture": "text-runs",
+  "pvecRev": "911ac257a2a88c099e0916c8df7fdba36038e09f",
+  "sha256": "4ebc340023e7c359499af7416c3bfe5ff6f8c9755ca2a952779d51c6c3c3532b",
+  "bytes": 98504,
+  "blocks": 12,
+  "cells": 10,
+  "entities": {
+    "polyline": 1250,
+    "total": 1250
+  },
+  "primitives": {
+    "texts": 2000,
+    "anchors": 1250,
+    "soloAnchors": 1000,
+    "runAnchors": 250,
+    "orientations": 2,
+    "heights": 3,
+    "paintRuns": 4
+  }
+}

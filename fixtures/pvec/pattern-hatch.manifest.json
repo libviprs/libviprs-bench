@@ -1,0 +1,20 @@
+{
+  "fixture": "pattern-hatch",
+  "pvecRev": "911ac257a2a88c099e0916c8df7fdba36038e09f",
+  "sha256": "d4a511450a72ff2029470c08f3c3ba56eb64d23d1276edccb9ee1e065518fe9b",
+  "bytes": 3424,
+  "blocks": 5,
+  "cells": 3,
+  "entities": {
+    "polyline": 24,
+    "total": 24
+  },
+  "primitives": {
+    "hatches": 24,
+    "patternHatches": 18,
+    "patternAngles": 18,
+    "tiledHatches": 6,
+    "tilings": 1,
+    "boundaryEntities": 24
+  }
+}
