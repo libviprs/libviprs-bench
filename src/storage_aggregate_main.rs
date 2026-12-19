@@ -116,7 +116,7 @@ fn run(args: &[String]) -> Result<u8, String> {
     match mode {
         Some("provenance") => provenance(&scratch),
         Some("list") => list(root.as_deref(), suite.as_deref()),
-        Some("check") => check(&document.expect("parsed with the mode")),
+        Some("check") => check(&document.expect("parsed with the mode"), root.as_deref()),
         Some("archive") => do_archive(&document.expect("parsed with the mode"), root.as_deref()),
         Some("verify") => verify(&document.expect("parsed with the mode")),
         Some("compare") => compare(&runs[0], &runs[1], root.as_deref(), &inventory),
@@ -157,10 +157,26 @@ fn read_document(path: &Path) -> Result<String, String> {
         .map_err(|err| format!("{} could not be read: {err}", path.display()))
 }
 
-fn check(path: &Path) -> Result<u8, String> {
+fn check(path: &Path, root: Option<&Path>) -> Result<u8, String> {
     let text = read_document(path)?;
-    let refusals =
-        archive::admit_text(&text).map_err(|err| format!("{}: {err}", path.display()))?;
+    let value =
+        integrity::parse_document(&text).map_err(|err| format!("{}: {err}", path.display()))?;
+    let hosts_dir = if archive::is_bench_run(&value) {
+        let suite = value
+            .get("suite")
+            .and_then(Value::as_str)
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .unwrap_or("unknown");
+        archive::suite_dir(root.unwrap_or(Path::new(archive::ARCHIVE_ROOT)), suite)
+    } else {
+        root.map(Path::to_path_buf)
+            .unwrap_or_else(|| archive::dir_for_document(&value))
+    };
+    let hosts =
+        archive::time_hosts(&hosts_dir).map_err(|err| format!("{}: {err}", path.display()))?;
+    let refusals = archive::admit_text_with(&text, &hosts)
+        .map_err(|err| format!("{}: {err}", path.display()))?;
     if refusals.is_empty() {
         println!("{}: admissible", path.display());
         return Ok(OK);
