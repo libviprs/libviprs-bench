@@ -20,7 +20,7 @@ pdfium = ["libviprs/pdfium"]
 # compiled), kept off by default so the everyday bench builds stay
 # light. Gates the `cross_version` binary.
 polars = ["dep:polars"]
-pvec = ["libviprs/pvec-raster", "dep:pvec-facade", "dep:pvec-geometry"]
+pvec = ["libviprs/pvec-raster", "dep:pvec-facade", "dep:pvec-geometry", "dep:pvec-capabilities", "dep:pvec-components", "dep:pvec-container"]
 
 # Pinned measurement profile. Benchmark numbers are only meaningful under
 # a fixed optimizer configuration; this is THE config the committed
@@ -35,6 +35,9 @@ codegen-units = 1
 libviprs = { path = "../libviprs" }
 pvec-facade = { package = "pvec-facade", git = "https://github.com/libviprs/pvec", rev = "911ac257a2a88c099e0916c8df7fdba36038e09f", features = ["unstable-stream"], optional = true }
 pvec-geometry = { git = "https://github.com/libviprs/pvec", rev = "911ac257a2a88c099e0916c8df7fdba36038e09f", optional = true }
+pvec-capabilities = { git = "https://github.com/libviprs/pvec", rev = "911ac257a2a88c099e0916c8df7fdba36038e09f", optional = true }
+pvec-components = { git = "https://github.com/libviprs/pvec", rev = "911ac257a2a88c099e0916c8df7fdba36038e09f", optional = true }
+pvec-container = { git = "https://github.com/libviprs/pvec", rev = "911ac257a2a88c099e0916c8df7fdba36038e09f", optional = true }
 chrono = { version = "0.4", features = ["serde"] }
 # NOTE: criterion is deliberately a [dev-dependency] ONLY (below), never a
 # normal dependency. Nothing under src/ uses it — it is consumed solely by
@@ -237,6 +240,15 @@ pdfium-render = { git = "https://github.com/libviprs/pdfium-render", tag = "v0.9
 
 [[test]]
 name = "pvec_sweep"
+required-features = ["pvec"]
+
+[[test]]
+name = "pvec_fixtures"
+required-features = ["pvec"]
+
+[[bin]]
+name = "pvec-fixtures"
+path = "src/pvec_fixtures_main.rs"
 required-features = ["pvec"]
 
 # The `format` family (#102): tile codecs against bytes, time and fidelity.

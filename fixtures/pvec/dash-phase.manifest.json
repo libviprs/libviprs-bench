@@ -1,0 +1,43 @@
+{
+  "fixture": "dash-phase",
+  "pvecRev": "911ac257a2a88c099e0916c8df7fdba36038e09f",
+  "sha256": "bf3aa481345c64ce6539fda9b067a353157a14fe86e606aace9dc58763ed5fec",
+  "bytes": 21688,
+  "blocks": 11,
+  "cells": 9,
+  "entities": {
+    "polyline": 257,
+    "total": 257
+  },
+  "primitives": {
+    "dashedPolylines": 257,
+    "dashSegments": 1026,
+    "styles": [
+      {
+        "name": "dash-phase-0",
+        "dashes": [
+          6.0,
+          3.0,
+          1.0,
+          3.0
+        ],
+        "phase": 0.0
+      },
+      {
+        "name": "dash-phase-2.5",
+        "dashes": [
+          6.0,
+          3.0,
+          1.0,
+          3.0
+        ],
+        "phase": 2.5
+      }
+    ],
+    "acrossBlocks": {
+      "entity": 256,
+      "cellsMet": 5,
+      "extent": 980.0
+    }
+  }
+}
