@@ -100,7 +100,12 @@ pub fn time_hosts(root: &Path) -> Result<Vec<TimeHost>, ArchiveError> {
     let text = match std::fs::read_to_string(&path) {
         Ok(text) => text,
         Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(default_time_hosts()),
-        Err(err) => return Err(ArchiveError::Io(err)),
+        Err(err) => {
+            return Err(ArchiveError::Rules {
+                path,
+                detail: err.to_string(),
+            });
+        }
     };
     let bad = |detail: String| ArchiveError::Rules {
         path: path.clone(),
@@ -561,6 +566,7 @@ fn check_bench_run(doc: &Value, time_hosts: &[TimeHost], refusals: &mut Vec<Refu
             return;
         }
     };
+    let host_name = non_empty_str(doc, "provenance.hostName").unwrap_or("");
     let mut time_rows = 0;
     let mut foreign_time_hosts = Vec::new();
     for (i, row) in rows.iter().enumerate() {
@@ -591,9 +597,10 @@ fn check_bench_run(doc: &Value, time_hosts: &[TimeHost], refusals: &mut Vec<Refu
         match non_empty_str(row, "kind") {
             Some("time") => {
                 time_rows += 1;
-                if let Some(host) =
-                    host.filter(|h| !time_hosts.iter().any(|t| t.name.eq_ignore_ascii_case(h)))
-                {
+                if let Some(host) = host.filter(|h| {
+                    !h.eq_ignore_ascii_case(host_name)
+                        || !time_hosts.iter().any(|t| t.name.eq_ignore_ascii_case(h))
+                }) {
                     foreign_time_hosts.push(format!("rows[{i}] on {host}"));
                 }
             }
@@ -647,7 +654,6 @@ fn check_bench_run(doc: &Value, time_hosts: &[TimeHost], refusals: &mut Vec<Refu
     if time_rows == 0 {
         return;
     }
-    let host_name = non_empty_str(doc, "provenance.hostName").unwrap_or("");
     let run_host = time_hosts
         .iter()
         .find(|t| t.name.eq_ignore_ascii_case(host_name));

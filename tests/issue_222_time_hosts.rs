@@ -255,7 +255,13 @@ fn check_and_archive_agree_through_the_suite_hosts_file() {
     let doc = timed_run("MARS", "x86_64", "2026-12-14T10:00:00.000Z");
     std::fs::write(&document, doc.to_string()).expect("write document");
     let args = |mode: &'static str| {
-        [mode, document.to_str().unwrap(), "--root", store.to_str().unwrap()].map(str::to_string)
+        [
+            mode,
+            document.to_str().unwrap(),
+            "--root",
+            store.to_str().unwrap(),
+        ]
+        .map(str::to_string)
     };
     let run = |mode: &'static str| {
         let owned = args(mode);
