@@ -28,6 +28,8 @@ pub mod git_trap;
 pub mod harness;
 pub mod pin_check;
 pub mod provenance;
+#[cfg(feature = "pvec")]
+pub mod pvec_fixtures;
 /// SHA-256 over `sha2`, shared with `build.rs` by `include!`.
 pub mod sha256;
 /// PMTiles against a directory tree, with repetitions (issue #65).

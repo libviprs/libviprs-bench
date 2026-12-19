@@ -2002,6 +2002,8 @@ dependencies = [
  "libviprs",
  "libvips-rs",
  "polars",
+ "pvec-capabilities",
+ "pvec-container",
  "pvec-facade",
  "pvec-geometry",
  "serde",
