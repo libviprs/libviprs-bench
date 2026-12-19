@@ -4,7 +4,7 @@ This is the one place the benchmark rules live. `archive/storage/README.md` here
 
 ## Host
 
-Anything that prints a timing runs on MERCURY, and only there. MARS, the NAS and the MacBook never produce a timing row. Builds, tests, peaks, counts, bytes and digests run in a fenced container on whichever host has room, and the row says which host it came from. An emulated run is never a measurement, so an arm64 image on an amd64 host or the other way round is refused.
+Anything that prints a timing runs on a time host the store admits. The store reads them from `hosts.json` next to the suite's `rules.json`, as `{ "schema": "libviprs-bench.hosts", "time": [ { "name": "MERCURY", "arch": "aarch64" } ] }`. Without that file the list is MERCURY on aarch64, which is what this repository's own store uses. A time row is admitted when its host and the run's `provenance.hostName` match a listed name (case-insensitive) and the run's arch matches that host's arch, so an emulated or mislabelled run cannot sneak in under a listed name. A host that is not listed never produces a timing row, and the `time-host` refusal names the list it checked. A malformed `hosts.json` is an error, never a silent fall back to the default. Another host's rows form their own era, because host is part of the era key. Builds, tests, peaks, counts, bytes and digests run in a fenced container on whichever host has room, and the row says which host it came from. An emulated run is never a measurement, so an arm64 image on an amd64 host or the other way round is refused.
 
 ## Queue
 

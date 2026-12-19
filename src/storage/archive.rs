@@ -82,14 +82,64 @@ fn non_empty_str<'a>(doc: &'a Value, path: &str) -> Option<&'a str> {
         .filter(|s| !s.is_empty())
 }
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TimeHost {
+    pub name: String,
+    pub arch: String,
+}
+
+fn default_time_hosts() -> Vec<TimeHost> {
+    vec![TimeHost {
+        name: "MERCURY".to_string(),
+        arch: "aarch64".to_string(),
+    }]
+}
+
+pub fn time_hosts(root: &Path) -> Result<Vec<TimeHost>, ArchiveError> {
+    let path = root.join("hosts.json");
+    let text = match std::fs::read_to_string(&path) {
+        Ok(text) => text,
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(default_time_hosts()),
+        Err(err) => return Err(ArchiveError::Io(err)),
+    };
+    let bad = |detail: String| ArchiveError::Rules {
+        path: path.clone(),
+        detail,
+    };
+    let value: Value = serde_json::from_str(&text).map_err(|e| bad(format!("not JSON: {e}")))?;
+    if value.get("schema").and_then(Value::as_str) != Some("libviprs-bench.hosts") {
+        return Err(bad("schema is not libviprs-bench.hosts".to_string()));
+    }
+    let listed = value
+        .get("time")
+        .and_then(Value::as_array)
+        .filter(|a| !a.is_empty())
+        .ok_or_else(|| bad("time has to list at least one host".to_string()))?;
+    listed
+        .iter()
+        .enumerate()
+        .map(|(i, host)| {
+            let field = |key: &str| non_empty_str(host, key).map(str::to_string);
+            match (field("name"), field("arch")) {
+                (Some(name), Some(arch)) => Ok(TimeHost { name, arch }),
+                _ => Err(bad(format!("time[{i}] needs a non-empty name and arch"))),
+            }
+        })
+        .collect()
+}
+
 pub fn admit(doc: &Value) -> Vec<Refusal> {
+    admit_with(doc, &default_time_hosts())
+}
+
+pub fn admit_with(doc: &Value, time_hosts: &[TimeHost]) -> Vec<Refusal> {
     let mut refusals = Vec::new();
     check_emulation(doc, &mut refusals);
     check_host_and_arch(doc, &mut refusals);
     check_source_trees(doc, &mut refusals);
     check_build(doc, &mut refusals);
     if is_bench_run(doc) {
-        check_bench_run(doc, &mut refusals);
+        check_bench_run(doc, time_hosts, &mut refusals);
         return refusals;
     }
     check_filesystem(doc, &mut refusals);
@@ -100,8 +150,15 @@ pub fn admit(doc: &Value) -> Vec<Refusal> {
 }
 
 pub fn admit_text(text: &str) -> Result<Vec<Refusal>, CanonicalError> {
+    admit_text_with(text, &default_time_hosts())
+}
+
+pub fn admit_text_with(
+    text: &str,
+    time_hosts: &[TimeHost],
+) -> Result<Vec<Refusal>, CanonicalError> {
     let value = integrity::parse_document(text)?;
-    let mut refusals = admit(&value);
+    let mut refusals = admit_with(&value, time_hosts);
     refusals.extend(integrity_refusals(&value));
     Ok(refusals)
 }
@@ -415,11 +472,17 @@ fn check_invocation_and_reps(doc: &Value, refusals: &mut Vec<Refusal>) {
     }
 }
 
-fn check_bench_run(doc: &Value, refusals: &mut Vec<Refusal>) {
-    let run_roles = ["aa-1", "aa-2", "baseline", "candidate", "release", "history"];
+fn check_bench_run(doc: &Value, time_hosts: &[TimeHost], refusals: &mut Vec<Refusal>) {
+    let run_roles = [
+        "aa-1",
+        "aa-2",
+        "baseline",
+        "candidate",
+        "release",
+        "history",
+    ];
     let legacy = at(doc, "legacy").and_then(Value::as_bool) == Some(true);
     let row_kinds = ["time", "count", "bytes", "peak"];
-    let time_host = "MERCURY";
     for path in [
         "suite",
         "startedAt",
@@ -528,7 +591,9 @@ fn check_bench_run(doc: &Value, refusals: &mut Vec<Refusal>) {
         match non_empty_str(row, "kind") {
             Some("time") => {
                 time_rows += 1;
-                if let Some(host) = host.filter(|h| !h.eq_ignore_ascii_case(time_host)) {
+                if let Some(host) =
+                    host.filter(|h| !time_hosts.iter().any(|t| t.name.eq_ignore_ascii_case(h)))
+                {
                     foreign_time_hosts.push(format!("rows[{i}] on {host}"));
                 }
             }
@@ -583,12 +648,26 @@ fn check_bench_run(doc: &Value, refusals: &mut Vec<Refusal>) {
         return;
     }
     let host_name = non_empty_str(doc, "provenance.hostName").unwrap_or("");
-    if !foreign_time_hosts.is_empty() || !host_name.eq_ignore_ascii_case(time_host) {
+    let run_host = time_hosts
+        .iter()
+        .find(|t| t.name.eq_ignore_ascii_case(host_name));
+    let run_arch = non_empty_str(doc, "provenance.arch").unwrap_or("");
+    let arch_mismatch = run_host.filter(|t| !t.arch.eq_ignore_ascii_case(run_arch));
+    if !foreign_time_hosts.is_empty() || run_host.is_none() || arch_mismatch.is_some() {
+        let listed: Vec<&str> = time_hosts.iter().map(|t| t.name.as_str()).collect();
+        let mut reasons = foreign_time_hosts;
+        if let Some(t) = arch_mismatch {
+            reasons.push(format!(
+                "the run says {run_arch:?} and {} is listed as {:?}",
+                t.name, t.arch
+            ));
+        }
         refusals.push(refuse(
             "time-host",
             format!(
-                "a time row is only admitted from {time_host} (the run's host is {host_name:?}; {})",
-                foreign_time_hosts.join(", ")
+                "a time row is only admitted from {} (the run's host is {host_name:?}; {})",
+                listed.join(", "),
+                reasons.join(", ")
             ),
         ));
     }
@@ -925,7 +1004,7 @@ impl From<std::io::Error> for ArchiveError {
 }
 
 pub fn archive_text(text: &str, root: &Path) -> Result<ArchiveEntry, ArchiveError> {
-    let refusals = admit_text(text).map_err(ArchiveError::Canonical)?;
+    let refusals = admit_text_with(text, &time_hosts(root)?).map_err(ArchiveError::Canonical)?;
     if !refusals.is_empty() {
         return Err(ArchiveError::Refused(refusals));
     }

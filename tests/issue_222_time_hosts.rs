@@ -1,4 +1,4 @@
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use libviprs_bench::storage::archive::{self, ArchiveError};
 use serde_json::{Value, json};
@@ -81,7 +81,7 @@ fn scratch(name: &str) -> PathBuf {
     dir
 }
 
-fn list_hosts(root: &PathBuf, hosts: &[(&str, &str)]) {
+fn list_hosts(root: &Path, hosts: &[(&str, &str)]) {
     let time: Vec<Value> = hosts
         .iter()
         .map(|(name, arch)| json!({"name": name, "arch": arch}))
@@ -110,15 +110,21 @@ fn without_a_hosts_file_a_mars_time_row_is_refused_naming_mercury() {
         &timed_run("MARS", "x86_64", "2026-12-14T10:00:00.000Z"),
         &root,
     ));
-    assert!(detail.contains("a time row is only admitted from MERCURY"), "{detail}");
+    assert!(
+        detail.contains("a time row is only admitted from MERCURY"),
+        "{detail}"
+    );
 }
 
 #[test]
 fn a_listed_mars_run_archives_verifies_and_indexes_under_mars() {
     let root = scratch("listed");
     list_hosts(&root, &[("MERCURY", "aarch64"), ("MARS", "x86_64")]);
-    let entry = archive::archive(&timed_run("MARS", "x86_64", "2026-12-14T10:00:00.000Z"), &root)
-        .expect("a listed host archives");
+    let entry = archive::archive(
+        &timed_run("MARS", "x86_64", "2026-12-14T10:00:00.000Z"),
+        &root,
+    )
+    .expect("a listed host archives");
     assert!(entry.written);
     let index = archive::read_index(&root).expect("index reads");
     assert_eq!(index.len(), 1);
@@ -165,8 +171,11 @@ fn a_mercury_run_still_archives_with_the_file_present() {
 fn the_host_name_is_matched_case_insensitively() {
     let root = scratch("case");
     list_hosts(&root, &[("mars", "X86_64")]);
-    archive::archive(&timed_run("MARS", "x86_64", "2026-12-14T10:00:00.000Z"), &root)
-        .expect("case does not matter");
+    archive::archive(
+        &timed_run("MARS", "x86_64", "2026-12-14T10:00:00.000Z"),
+        &root,
+    )
+    .expect("case does not matter");
 }
 
 #[test]
