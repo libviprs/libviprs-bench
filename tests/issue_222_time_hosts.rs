@@ -1,6 +1,9 @@
 use std::path::{Path, PathBuf};
 
+use std::process::{Command, Output};
+
 use libviprs_bench::storage::archive::{self, ArchiveError};
+use libviprs_bench::storage::integrity;
 use serde_json::{Value, json};
 
 fn clean_run() -> Value {
@@ -126,6 +129,8 @@ fn a_listed_mars_run_archives_verifies_and_indexes_under_mars() {
     )
     .expect("a listed host archives");
     assert!(entry.written);
+    let archived = std::fs::read_to_string(&entry.path).expect("archived document reads");
+    integrity::verify_text(&archived).expect("the archived document verifies");
     let index = archive::read_index(&root).expect("index reads");
     assert_eq!(index.len(), 1);
     assert_eq!(index[0]["hostName"], "MARS");
@@ -208,4 +213,58 @@ fn a_malformed_hosts_file_is_an_error_naming_the_file() {
         Err(err) => assert!(err.to_string().contains("hosts.json"), "{err}"),
         Ok(_) => panic!("a malformed hosts.json must not be read as the default"),
     }
+}
+
+#[test]
+fn a_time_row_naming_another_listed_host_than_its_run_is_refused() {
+    let root = scratch("row-host");
+    list_hosts(&root, &[("MERCURY", "aarch64"), ("MARS", "x86_64")]);
+    let mut doc = timed_run("MARS", "x86_64", "2026-12-14T10:00:00.000Z");
+    doc["rows"][0]["host"] = json!("MERCURY");
+    let detail = refusal_text(archive::archive(&doc, &root));
+    assert!(detail.contains("rows[0] on MERCURY"), "{detail}");
+}
+
+#[test]
+fn a_hosts_path_that_cannot_be_read_names_the_path() {
+    let root = scratch("unreadable");
+    std::fs::create_dir(root.join("hosts.json")).expect("directory in the way");
+    match archive::archive(
+        &timed_run("MERCURY", "aarch64", "2026-12-14T10:00:00.000Z"),
+        &root,
+    ) {
+        Err(err) => assert!(err.to_string().contains("hosts.json"), "{err}"),
+        Ok(_) => panic!("an unreadable hosts.json must not be read as the default"),
+    }
+}
+
+fn aggregate(args: &[&str]) -> Output {
+    Command::new(env!("CARGO_BIN_EXE_storage-aggregate"))
+        .args(args)
+        .output()
+        .expect("storage-aggregate runs")
+}
+
+#[test]
+fn check_and_archive_agree_through_the_suite_hosts_file() {
+    let dir = scratch("cli");
+    let store = dir.join("store");
+    let suite = store.join("libviprs-pmtiles");
+    std::fs::create_dir_all(&suite).expect("suite directory");
+    let document = dir.join("run.json");
+    let doc = timed_run("MARS", "x86_64", "2026-12-14T10:00:00.000Z");
+    std::fs::write(&document, doc.to_string()).expect("write document");
+    let args = |mode: &'static str| {
+        [mode, document.to_str().unwrap(), "--root", store.to_str().unwrap()].map(str::to_string)
+    };
+    let run = |mode: &'static str| {
+        let owned = args(mode);
+        let borrowed: Vec<&str> = owned.iter().map(String::as_str).collect();
+        aggregate(&borrowed).status.code()
+    };
+    assert_eq!(run("--check"), Some(1));
+    assert_eq!(run("--archive"), Some(1));
+    list_hosts(&suite, &[("MARS", "x86_64")]);
+    assert_eq!(run("--check"), Some(0));
+    assert_eq!(run("--archive"), Some(0));
 }
