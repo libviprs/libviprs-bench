@@ -12,7 +12,7 @@ use pvec_facade::components::{
     FillPaintStream, HatchStream, ItemKind, LineStyleStream, PaintOrderStream, Stream, TextStream,
 };
 use pvec_facade::unstable::Aabb;
-use pvec_facade::{Curve, PvecReader};
+use pvec_facade::{Curve, PvecError, PvecReader};
 use serde_json::Value;
 
 const NAMES: [&str; 4] = ["dash-phase", "text-runs", "pattern-hatch", "damaged"];
@@ -39,11 +39,16 @@ fn refusals(bytes: &[u8]) -> Vec<(u32, String)> {
                 }
             }
             Ok(_) if entry.block_kind() == Some(BlockKind::Components) => {
-                if PvecReader::open(bytes.to_vec())
-                    .and_then(|r| r.streams().map(drop))
-                    .is_err()
+                if let Err(e) =
+                    PvecReader::open(bytes.to_vec()).and_then(|r| r.streams().map(drop))
                 {
-                    refused.push((i as u32, "components".to_string()));
+                    refused.push((
+                        i as u32,
+                        match e {
+                            PvecError::Read { rule } => rule,
+                            other => other.to_string(),
+                        },
+                    ));
                 }
             }
             Ok(_) => {}
@@ -224,6 +229,16 @@ fn issue_221_dash_phase_has_dashed_corners_in_two_phases_and_a_line_across_a_blo
         manifest["primitives"]["dashedPolylines"],
         styles.assignments.len()
     );
+    let edges: usize = styles
+        .assignments
+        .iter()
+        .map(|(entity, _)| match by_id(*entity) {
+            Curve::Polyline(p) => p.vertices().len() - 1,
+            _ => 0,
+        })
+        .sum();
+    assert_eq!(manifest["primitives"]["polylineEdges"], edges);
+    assert!(manifest["primitives"].get("dashSegments").is_none());
     assert_eq!(manifest["entities"]["polyline"], entities.len());
     let across = &manifest["primitives"]["acrossBlocks"];
     assert!(across["cellsMet"].as_u64().unwrap() >= 2);
@@ -377,12 +392,19 @@ fn issue_221_damaged_refuses_exactly_the_three_named_blocks_and_reads_every_othe
         blocks(&named),
         "#221: the reader refuses exactly the named blocks"
     );
-    for ((_, seen), (_, written)) in found.iter().zip(&named) {
-        assert!(
-            seen == "components" || seen == written,
-            "#221: {seen} is not {written}"
-        );
-    }
+    assert_eq!(found, named, "#221: each block is refused with the rule the manifest names");
+    let causes: Vec<(&str, &str)> = manifest["refused"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|r| (r["rule"].as_str().unwrap(), r["cause"].as_str().unwrap()))
+        .collect();
+    assert!(
+        causes
+            .iter()
+            .any(|(rule, cause)| *rule == "CODEC-01" && cause.contains("more to write than")),
+        "#221: the CODEC-01 cause says what CODEC-01 refuses, got {causes:?}"
+    );
     let reader = container(bytes.clone());
     let kinds: Vec<Option<BlockKind>> = reader.entries().iter().map(|e| e.block_kind()).collect();
     let refused: BTreeSet<u32> = named.iter().map(|(b, _)| *b).collect();

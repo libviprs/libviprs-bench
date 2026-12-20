@@ -342,7 +342,10 @@ pub fn manifest_json(name: &str, bytes: &[u8]) -> String {
             let (kind, cause) = match (entry.block_kind(), rule.starts_with("INTEGRITY")) {
                 (Some(BlockKind::Hot), true) => ("hot", "the block checksum does not match"),
                 (Some(BlockKind::Hot), false) => {
-                    ("hot", "the block is cut short, so it does not decompress")
+                    (
+                        "hot",
+                        "the block is cut short and its declared length with it, so it has more to write than that length",
+                    )
                 }
                 _ => ("components", "the block is cut inside a record"),
             };
@@ -378,7 +381,7 @@ pub fn manifest_json(name: &str, bytes: &[u8]) -> String {
             "dash-phase" => {
                 let styles = LineStyleStream::decode(&stream(LineStyleStream::CAPABILITY))
                     .expect("line styles");
-                let mut segments = 0;
+                let mut edges = 0;
                 let mut widest = (0, 0, 0.0);
                 for (entity, _) in &styles.assignments {
                     let curve = &entities
@@ -387,7 +390,7 @@ pub fn manifest_json(name: &str, bytes: &[u8]) -> String {
                         .expect("a dashed entity")
                         .1;
                     let points = vertices(curve);
-                    segments += points.len() - 1;
+                    edges += points.len() - 1;
                     let low = [
                         points.iter().map(|p| p.x).fold(f64::MAX, f64::min),
                         points.iter().map(|p| p.y).fold(f64::MAX, f64::min),
@@ -405,7 +408,7 @@ pub fn manifest_json(name: &str, bytes: &[u8]) -> String {
                 }
                 json!({
                     "dashedPolylines": styles.assignments.len(),
-                    "dashSegments": segments,
+                    "polylineEdges": edges,
                     "styles": styles.styles.iter().map(|s| json!({"name": s.name, "dashes": s.dashes, "phase": s.phase})).collect::<Vec<_>>(),
                     "acrossBlocks": {"entity": widest.0, "cellsMet": widest.1, "extent": widest.2},
                 })

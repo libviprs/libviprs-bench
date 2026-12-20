@@ -18,7 +18,7 @@
       "block": 1,
       "kind": "hot",
       "cell": 2,
-      "cause": "the block is cut short, so it does not decompress",
+      "cause": "the block is cut short and its declared length with it, so it has more to write than that length",
       "rule": "CODEC-01"
     },
     {
